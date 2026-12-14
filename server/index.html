@@ -384,6 +384,40 @@
   #mooseEventOverlay { z-index: 501; }
   .evt-form-row { display: flex; gap: 10px; flex-wrap: wrap; }
   .evt-form-row > .field { flex: 1; min-width: 130px; margin-bottom: 10px; }
+
+  /* Loading and sign-in */
+  #appLoading { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); transition: opacity .3s; }
+  #appLoading.fade-out { opacity: 0; pointer-events: none; }
+  .app-loading-club { font-family: var(--serif); font-size: 28px; font-weight: 600; }
+  .signin-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: safe center; justify-content: center; overflow-y: auto; background: var(--bg); }
+  .signin { width: 100%; max-width: 420px; padding: 48px 24px; }
+  .signin-club { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.2; }
+  .signin-lede { margin: 8px 0 24px; font-size: 17px; }
+  .signin-note { margin-bottom: 16px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius); font-size: 15px; }
+  .btn-google { width: 100%; background: #fff; color: #1f1f1f; border-color: var(--rule-strong); }
+  .btn-google:hover { background: var(--sunk); }
+  .signin-dim { margin-top: 12px; font-size: 15px; color: var(--dim); }
+  .signin-error { margin-top: 12px; font-size: 15px; color: var(--danger); }
+  .signin-alt { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .inline-field { display: flex; gap: 8px; }
+  .inline-field input { flex: 1; min-width: 0; }
+  #requestAccessSection { margin-top: 24px; }
+  #requestAccessSection .signin-dim:first-child { margin: 0 0 16px; }
+  #requestAccessSection .btn { margin-top: 12px; }
+
+  /* Admin inner nav */
+  .admin-nav { display: flex; gap: 2px; margin-bottom: 20px; border-bottom: 2px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .admin-nav-btn { background: none; border: none; font-family:var(--ui); font-size: 13px; font-weight: 500; color: var(--text-dim); cursor: pointer; padding: 9px 18px; border-radius: 4px 4px 0 0; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color .15s; white-space: nowrap; }
+  .admin-nav-btn:hover { color: var(--text); background: var(--surface2); }
+  .admin-nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Admin day card */
+  .admin-day-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; background: var(--surface2); transition: opacity .15s; }
+  .admin-day-card.disabled { opacity: .45; }
+  .admin-day-card textarea { min-height: 48px; font-size: 13px; resize: vertical; margin-bottom: 0; }
+  @media (max-width: 520px) {
+    .admin-nav-btn { padding: 8px 12px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>

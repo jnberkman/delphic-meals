@@ -21,6 +21,7 @@ app.use('/health', require('./routes/health'));
 app.use('/groupme', require('./routes/groupme'));
 
 // Serve frontend
+app.use('/assets', express.static(path.resolve(__dirname, '../assets'), { maxAge: '7d', index: false }));
 app.get('/', (req, res) => {
   res.sendFile(path.resolve(__dirname, '../index.html'));
 });

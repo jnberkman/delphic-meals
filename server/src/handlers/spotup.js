@@ -12,15 +12,16 @@ const { checkClaimAllowed } = require('../services/claimRules');
  */
 async function spotUp(monday, dayIndex, name, time) {
   const timeNorm = normalizeTime(time);
-  const signup = await signupsDb.findSignup(monday, dayIndex, name, timeNorm);
+  const signup = await signupsDb.findSignup(monday, dayIndex, name, timeNorm, '');
   if (!signup) return { error: 'Signup not found' };
 
-  await signupsDb.update(signup.id, {
+  const offered = await signupsDb.updateBooking(signup, {
     spot_up_status: 'spotup',
     spot_up_orig_name: name,
     spot_up_claimed_by: '',
     spotted_up_at: new Date()
   });
+  if (!offered) return { error: 'This booking has changed. Refresh and try again.' };
 
   sheetsSync.syncWeek(monday).catch(e => console.error('Sheets sync error (week):', e.message));
 
@@ -146,17 +147,18 @@ async function unclaimSpotUp(monday, dayIndex, originalName, time) {
  */
 async function cancelSpotUp(monday, dayIndex, name, time) {
   const timeNorm = normalizeTime(time);
-  const signup = await signupsDb.findSignup(monday, dayIndex, name, timeNorm);
+  const signup = await signupsDb.findSignup(monday, dayIndex, name, timeNorm, 'spotup');
   if (!signup || signup.spot_up_status !== 'spotup') {
     return { error: 'Spot up not found or already claimed' };
   }
 
-  await signupsDb.update(signup.id, {
+  const withdrawn = await signupsDb.updateBooking(signup, {
     spot_up_status: '',
     spot_up_orig_name: '',
     spot_up_claimed_by: '',
     spotted_up_at: null
   });
+  if (!withdrawn) return { error: 'Spot up not found or already claimed' };
 
   sheetsSync.syncWeek(monday).catch(e => console.error('Sheets sync error (week):', e.message));
 

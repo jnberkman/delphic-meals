@@ -33,7 +33,7 @@ function getCapForEntry(weekCfg, caps, dayIdx, timeStr) {
   }
 
   const weekCaps = (weekCfg && weekCfg.caps) || {};
-  const capFor = key => caps[key] || weekCaps[key] || DEFAULT_CAPS[key] || 50;
+  const capFor = key => weekCaps[key] || caps[key] || DEFAULT_CAPS[key] || 50;
 
   if (timeStr === '7:30 PM') return capFor('dinner');
   const lunch = getLunchSlot(timeStr);
@@ -79,7 +79,7 @@ async function getWeek(monday, audience) {
     });
   }
 
-  return presentWeek({
+  const week = presentWeek({
     monday,
     config,
     signups,
@@ -87,6 +87,7 @@ async function getWeek(monday, audience) {
     freezeDate: freeze.override,
     freezeAt: freeze.at.toISOString()
   }, audience);
+  return { ...week, spotUpEnabled: audience?.spotUpEnabled !== false };
 }
 
 /**
@@ -107,6 +108,8 @@ async function addSignups(monday, entries, caps, actor) {
   const now = Date.now();
 
   let added = 0, updated = 0, full = 0, frozen = 0, guestLimit = 0;
+  const savedDays = [];
+  const changedDays = [];
 
   for (const entry of entries) {
     const dayIdx = entry.dayIndex;
@@ -126,16 +129,16 @@ async function addSignups(monday, entries, caps, actor) {
     // Check capacity
     const timeStr = normalizeTime(entry.time);
     const existing = await signupsDb.findSignupByDayAndName(monday, dayIdx, entry.name);
+    if (entry.previousTime !== undefined && entry.previousTime !== (existing?.time || '')) {
+      changedDays.push(dayIdx);
+      continue;
+    }
     const timeCount = await signupsDb.countPartyByTime(monday, dayIdx, timeStr, existing ? existing.id : null);
     const cap = getCapForEntry(weekCfg, caps, dayIdx, timeStr);
 
     if (timeCount + partySize > cap) { full++; continue; }
 
-    // Delete existing signup for this name+day after capacity is known to be available.
-    const deleted = await signupsDb.deleteByDayAndName(monday, dayIdx, entry.name);
-    if (deleted > 0) updated++;
-
-    await signupsDb.insert({
+    const fields = {
       monday,
       day_index: dayIdx,
       name: entry.name,
@@ -146,25 +149,45 @@ async function addSignups(monday, entries, caps, actor) {
       notes: entry.notes || '',
       guests: JSON.stringify(guests),
       grad_gasman: entry.gradGasman || false
-    });
+    };
+    if (existing) {
+      // Member rosters deliberately omit diet and allergies. A time change must
+      // not replace these private fields with a blank browser profile.
+      if (entry.keepDietary) {
+        delete fields.diet;
+        const extra = String(entry.accommodations || '').trim();
+        fields.allergies = [...new Set([existing.allergies, extra].filter(Boolean))].join(', ');
+      }
+      if (!await signupsDb.updateBooking(existing, fields)) {
+        changedDays.push(dayIdx);
+        continue;
+      }
+      updated++;
+    } else {
+      await signupsDb.insert(fields);
+    }
     added++;
+    savedDays.push(dayIdx);
   }
 
   sheetsSync.syncWeek(monday).catch(e => console.error('Sheets sync error (week):', e.message));
   if (frozen > 0 && added === 0 && full === 0 && guestLimit === 0) {
     return { added, updated, full, frozen, guestLimit, error: 'Sign-ups are closed for this week' };
   }
-  return { added, updated, full, frozen, guestLimit };
+  return { added, updated, full, frozen, guestLimit, savedDays, changedDays };
 }
 
 /**
  * Port of removeSignup() from Code.gs:932-948.
  */
-async function removeSignup(monday, dayIndex, name, time, actor) {
+async function removeSignup(monday, dayIndex, name, time, actor, status = '', originalName = '') {
   const closed = mealFreeze.forWeek(monday, await weeksDb.getConfig(monday))
     .closedReason(dayIndex, actor, Date.now());
   if (closed) return { error: closed };
-  await signupsDb.deleteByDayAndName(monday, dayIndex, name);
+  const removed = await signupsDb.removeBooking(
+    monday, dayIndex, name, normalizeTime(time), actor?.isAdmin ? status : '', originalName
+  );
+  if (!removed) return { error: 'This booking has changed. Refresh the week and try again.' };
   sheetsSync.syncWeek(monday).catch(e => console.error('Sheets sync error (week):', e.message));
   return { removed: true };
 }

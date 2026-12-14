@@ -43,8 +43,9 @@ function mealActor(req) {
 }
 
 async function weekAudience(req, data) {
-  const openAccess = !!(await settingsDb.getAll()).openAccess;
+  const { openAccess, spotUpEnabled } = await settingsDb.getAll();
   return {
+    spotUpEnabled,
     roster: !!(req.user && req.user.isMember) || hasValidAccessCode(data) || openAccess,
     kitchen: !!(req.user && req.user.isAdmin)
   };
@@ -56,7 +57,7 @@ const handlers = {
   // Meals
   getWeek:            async (d, req) => mealsHandler.getWeek(d.monday, await weekAudience(req, d)),
   addSignups:         (d, req) => mealsHandler.addSignups(d.monday, d.entries, d.caps || {}, mealActor(req)),
-  removeSignup:       (d, req) => mealsHandler.removeSignup(d.monday, d.dayIndex, d.name, d.time, mealActor(req)),
+  removeSignup:       (d, req) => mealsHandler.removeSignup(d.monday, d.dayIndex, d.name, d.time, mealActor(req), d.status, d.originalName),
   setWeekConfig:      (d) => mealsHandler.setWeekConfig(d.monday, d.config, d.caps || {}, d.freezeDate || ''),
   adminAddSignup:     (d, req) => mealsHandler.adminAddSignup(d.monday, d.dayIndex, d.name, d.time, mealActor(req)),
   // Spot Up

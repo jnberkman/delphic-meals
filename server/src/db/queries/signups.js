@@ -8,19 +8,34 @@ async function getByMondayAndDay(monday, dayIndex) {
   return db('signups').where({ monday, day_index: dayIndex }).orderBy('id');
 }
 
-async function findSignup(monday, dayIndex, name, time) {
-  return db('signups')
+async function findSignup(monday, dayIndex, name, time, status) {
+  const query = db('signups')
     .where({ monday, day_index: dayIndex })
     .whereRaw('LOWER(name) = ?', [name.toLowerCase()])
-    .where('time', time)
-    .first();
+    .where('time', time);
+  if (status !== undefined) query.where('spot_up_status', status);
+  return query.first();
 }
 
 async function findSignupByDayAndName(monday, dayIndex, name) {
   return db('signups')
-    .where({ monday, day_index: dayIndex })
+    .where({ monday, day_index: dayIndex, spot_up_status: '' })
     .whereRaw('LOWER(name) = ?', [name.toLowerCase()])
     .first();
+}
+
+// A member can have an ordinary booking and separate lunch claims on the same day.
+async function updateBooking(existing, fields) {
+  return db('signups').where({
+    id: existing.id, time: existing.time, spot_up_status: existing.spot_up_status
+  }).update(fields);
+}
+
+async function removeBooking(monday, dayIndex, name, time, status, originalName) {
+  const query = db('signups').where({ monday, day_index: dayIndex, time, spot_up_status: status })
+    .whereRaw('LOWER(name) = ?', [name.toLowerCase()]);
+  if (status === 'claimed') query.where('spot_up_orig_name', originalName);
+  return query.del();
 }
 
 async function insert(signup) {
@@ -133,7 +148,7 @@ async function findSpotUpByIdForUpdate(trx, id) {
 
 module.exports = {
   getByMonday, getByMondayAndDay, findSignup, findSignupByDayAndName,
-  insert, deleteByDayAndName, update, countByTime, countPartyByTime,
+  insert, deleteByDayAndName, updateBooking, removeBooking, update, countByTime, countPartyByTime,
   findSpotUpForUpdate, findClaimedForUpdate, findOldestSpotUpForUpdate,
   findAllAvailableSpotUps, findSpotUpByIdForUpdate
 };

@@ -10,9 +10,6 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: 'Cormorant Garamond'; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/cormorant-garamond.woff2') format('woff2'); }
-  @font-face { font-family: 'Crimson Pro'; font-weight: 200 900; font-display: swap; src: url('/assets/fonts/crimson-pro.woff2') format('woff2'); }
-  @font-face { font-family: 'Crimson Pro'; font-weight: 200 900; font-style: italic; font-display: swap; src: url('/assets/fonts/crimson-pro-italic.woff2') format('woff2'); }
   @font-face { font-family: 'Jost'; font-weight: 100 900; font-display: swap; src: url('/assets/fonts/jost.woff2') format('woff2'); }
 
   :root {
@@ -45,7 +42,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: rgba(40, 70, 107, 0.14); }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--ui);
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -73,7 +70,7 @@
   .account-menu-head { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
   .account-menu-name { font: 400 18px var(--serif); color: var(--text-bright); line-height: 1.2; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .account-menu-sub { font-size: 12px; color: var(--text-dim); margin-top: 2px; overflow-wrap: anywhere; }
-  .account-menu-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; min-height: 40px; border: none; border-radius: 4px; background: transparent; color: var(--text); font-family: 'Jost', sans-serif; font-size: 13px; cursor: pointer; text-align: left; transition: background .15s; }
+  .account-menu-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; min-height: 40px; border: none; border-radius: 4px; background: transparent; color: var(--text); font-family: var(--ui); font-size: 13px; cursor: pointer; text-align: left; transition: background .15s; }
   .account-menu-item:hover { background: var(--surface2); }
   .account-menu-item .ami-meta { font-size: 11px; color: var(--text-dim); text-align: right; max-width: 115px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .account-menu-item.ami-danger { color: var(--red); }
@@ -93,9 +90,9 @@
   .field-label .req { color: var(--red); }
 
   input[type="text"], input[type="number"], input[type="date"], input[type="datetime-local"], input[type="search"], textarea, select {
-    width: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--text-bright); font-family: 'Crimson Pro', serif; font-size: 16px; transition: border-color .2s, box-shadow .2s; outline: none;
+    width: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--text-bright); font-family: var(--ui); font-size: 16px; transition: border-color .2s, box-shadow .2s; outline: none;
   }
-  input[type="datetime-local"], input[type="date"] { font-family: 'Jost', sans-serif; font-size: 14px; }
+  input[type="datetime-local"], input[type="date"] { font-size: 14px; }
   input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
   textarea { resize: vertical; min-height: 72px; }
   select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23686258' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
@@ -104,7 +101,7 @@
   .option-grid { display: flex; flex-wrap: wrap; gap: 8px; }
   .option-pill { position: relative; cursor: pointer; display: inline-block; }
   .option-pill input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-  .option-pill .pill-label { display: inline-block; padding: 9px 16px; border-radius: 3px; border: 1px solid var(--border); background: var(--surface); font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 400; color: var(--text-dim); transition: all .2s; user-select: none; letter-spacing: .3px; }
+  .option-pill .pill-label { display: inline-block; padding: 9px 16px; border-radius: 3px; border: 1px solid var(--border); background: var(--surface); font-family: var(--ui); font-size: 13px; font-weight: 400; color: var(--text-dim); transition: all .2s; user-select: none; letter-spacing: .3px; }
   .option-pill input:checked + .pill-label { border-color: var(--accent); background: var(--accent-glow2); color: var(--accent); font-weight: 500; }
   .option-pill input:focus-visible + .pill-label { outline: 2px solid var(--accent); outline-offset: 2px; }
   .option-pill:hover .pill-label { border-color: var(--border-light); color: var(--text); }
@@ -115,7 +112,6 @@
     --ui: 'Jost', -apple-system, sans-serif;
     --ink: #443c31;
     --quiet: #726854;
-    --link: #415f80;
     --rule: #e3e2da;
     --paper: #fffefa;
     --action: #28466b;
@@ -130,8 +126,8 @@
   #appLoading, .signin-overlay, #guestPaymentOverlay, .spotup-overlay,
   .app:has(#tab-signup.active, #tab-view.active) {
     --bg: #faf8f2; --text: var(--ink); --text-bright: var(--ink); --text-dim: var(--quiet);
-    --accent: var(--action-text); --accent-hover: var(--action); --accent-muted: var(--link);
-    --accent-glow: #28466b1a; --accent-glow2: var(--soft); --border: var(--rule); --red: #83422c;
+    --accent: var(--action-text); --accent-hover: var(--action); --accent-muted: var(--action);
+    --accent-glow: color-mix(in srgb, var(--action) 10%, transparent); --accent-glow2: var(--soft); --border: var(--rule); --red: #83422c;
     --surface: var(--paper); --surface2: #f7f4ec; --surface3: #f0eee9;
     color: var(--text);
   }
@@ -146,10 +142,10 @@
   .tabs { display: flex; gap: 20px; margin-left: auto; }
   .tab, .account-trigger { min-height: 48px; background: none; display: inline-flex; align-items: center; color: var(--action-text); border: 0; font: 500 15px var(--ui); cursor: pointer; white-space: nowrap; }
   .tab.active { display: none; }
-  .tab:hover, .week-choice:hover { color: var(--link); }
+  .tab:hover, .week-choice:hover { color: var(--action); }
   .account-trigger { min-width: 44px; justify-content: center; }
   .account-initials { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--edge); border-radius: 50%; font: 400 14px var(--serif); color: var(--ink); }
-  .account-trigger:is(:hover,[aria-expanded=true]) .account-initials { border-color: var(--link); }
+  .account-trigger:is(:hover,[aria-expanded=true]) .account-initials { border-color: var(--action); }
   .app:not(:has(#tab-signup.active)) .topbar { position: sticky; top: 0; background: var(--bg); }
   .app:not(:has(#tab-signup.active)) .topbar-title { font-size: 24px; }
   .app:not(:has(#tab-signup.active)) .club-mark { display: none; }
@@ -158,7 +154,7 @@
 
   .week-switcher { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 18px; }
   .view-wide .week-switcher { padding-block: 14px; }
-  .week-pair { display: flex; gap: 18px; }
+  .week-pair { display: flex; gap: 18px; margin-left: auto; }
   .week-choice, .week-calendar { display: flex; align-items: center; gap: 8px; font: 500 15px var(--ui); padding: 0; cursor: pointer; background: none; border: 0; min-height: 48px; color: var(--action-text); white-space: nowrap; }
   .week-choice::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); margin-right: 3px; }
   .week-choice.back::after { order: -1; transform: rotate(225deg); margin: 0 0 0 3px; }
@@ -218,13 +214,12 @@
   #tab-signup .card { border-radius: 10px; box-shadow: none; }
   #yourInfoCard { margin-top: 16px; }
   #tab-signup .card-title { font: 400 23px var(--serif); }
-  #tab-signup .card-sub { font: 400 14px/1.45 var(--ui); }
   #tab-signup .field-label { font: 550 14px var(--ui); text-transform: none; letter-spacing: 0; }
   .meal-editor { padding-bottom: 16px; }
   .meal-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; justify-content: space-between; padding-bottom: 8px; }
   .meal-actions span { font-size: 15px; overflow-wrap: anywhere; }
   .meal-actions small { display: block; color: var(--text-dim); font-size: 13px; }
-  .text-action, .day-extras-btn, .notes-toggle-btn { border: 0; background: none; color: var(--accent-hover); cursor: pointer; font: 500 14px 'Jost', sans-serif; min-height: 44px; }
+  .text-action, .day-extras-btn, .notes-toggle-btn { border: 0; background: none; color: var(--accent-hover); cursor: pointer; font: 500 14px var(--ui); min-height: 44px; }
   .text-action.danger { color: var(--red); }
   .day-extras-btn { display: flex; align-items: center; gap: 10px; margin-top: 6px; min-height: 48px; text-align: left; }
   .day-extras-btn .chevron { width: 7px; height: 7px; border-color: currentColor; }
@@ -258,7 +253,6 @@
   .repeat-times { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; font-size: 14px; }
   .repeat-days { display: flex; gap: 6px; }
   .repeat-days button { min-width: 54px; }
-  .text-action, .day-extras-btn, .notes-toggle-btn, #tab-signup .btn { font-family: var(--ui); }
   .day-extras-panel .claim-line { padding-block: 12px 0; justify-content: start; }
   .claim-line { display: flex; align-items: center; justify-content: end; gap: 8px; flex-wrap: wrap; padding-bottom: 22px; }
   .day-card:not(:has(.available)) ~ .claim-line .signup-option.member-action { display: none; }
@@ -266,7 +260,7 @@
   .day-card:has(~ .claim-line):not(:has(.booked, .offered, .pending)) { padding-bottom: 12px; }
   .meal-prompt strong { font: 400 21px/1.25 var(--serif); }
   .meal-prompt { padding: 18px 0 22px; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; scroll-margin-block: 130px 92px; }
-  .meal-prompt p { margin-top: 4px; color: var(--quiet); font-size: 14px; white-space: pre-line; }
+  .meal-prompt p { margin-top: 4px; color: var(--quiet); font: 400 15px/1.5 var(--serif); white-space: pre-line; }
   .claim-line:has(+ .meal-prompt), .meal-actions:has(+ .meal-prompt) { display: none; }
   .meal-prompt .claim-person { margin-top: 3px; color: var(--ink); font-size: 14px; }
   .claim-person button { background: none; color: var(--action-text); border: 0; min-height: 48px; padding-inline: 8px; font: 550 14px var(--ui); cursor: pointer; }
@@ -274,7 +268,7 @@
   .meal-prompt .claim-person:not([hidden]) ~ .prompt-controls { margin-top: 0; }
   .meal-prompt label:not([hidden]) { line-height: 2; }
   .meal-prompt label { font-size: 13px; color: var(--quiet); }
-  .meal-prompt input { margin-top: 5px; font: 16px var(--ui); }
+  .meal-prompt input { margin-top: 5px; }
   .prompt-controls { display: flex; justify-content: end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   @media (hover:hover) {
     .day-card:hover .meal-date { color: var(--action); }
@@ -307,7 +301,7 @@
   }
   @media (max-width: 370px) {
     .app:has(.topbar) { padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
-    .week-calendar { font-size: 23px; gap: 8px; }
+    .week-calendar { font-size: 22px; gap: 8px; }
     .app-shell, .with-admin .tabs { gap: 8px; }
     .topbar-title { font-size: 20px; }
     .app .with-admin .topbar-title { font-size: 18px; }
@@ -320,20 +314,20 @@
   .member-roster .view-slot-card { background: none; border: 0; padding: 0; margin-top: 16px; scroll-margin-top: calc(148px + env(safe-area-inset-top)); }
   .member-roster .view-slot-head { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
   .member-roster .view-slot-title { color: var(--text); font: 550 16px var(--ui); }
+  .member-roster .info-banner { background: var(--paper); border-color: var(--edge); color: var(--text-dim); }
   .member-roster > .card { padding: 18px; border-radius: 8px; box-shadow: none; }
   .member-roster .card-title { font: 400 23px var(--serif); letter-spacing: -.35px; }
-  .member-roster .card-sub { font: 400 14px var(--ui); margin-top: 5px; }
+  .member-roster .card-sub { margin-top: 5px; }
   .member-roster .menu-disclosure > summary::before { display: none; }
   .member-roster .view-day-col-meal { font: 500 13px var(--ui); text-transform: none; letter-spacing: 0; color: var(--quiet); }
   .member-roster .view-day-grid-scroll { margin-top: 18px; }
-  .member-roster .guest-display-item, .member-roster .guest-display-item span { font-family: var(--ui); }
   .member-roster .meal-prompt { padding: 12px 0; margin-top: 4px; }
   .member-roster .meal-prompt .prompt-controls { gap: 6px; }
   .member-roster .meal-prompt input { min-width: 0; width: 100%; }
   .member-roster .signup-list { margin-top: 0; }
-  .roster-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 0; font: 400 14px/1.45 var(--ui); overflow-wrap: anywhere; }
+  .roster-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 0; font: 400 14px/1.45 var(--serif); overflow-wrap: anywhere; }
   .roster-row > span { min-width: 0; }
-  .roster-row.own { color: var(--action-text); font-weight: 600; background: #28466b0d; margin-inline: -6px; padding-inline: 6px; border-radius: 5px; }
+  .roster-row.own { color: var(--action-text); font-weight: 600; background: var(--soft); margin-inline: -6px; padding-inline: 6px; border-radius: 5px; }
   .roster-jump { flex-shrink: 0; }
   @media (max-width: 899px) {
     .view-controls-shell { position: sticky; top: calc(68px + env(safe-area-inset-top)); z-index: 30; background: var(--bg); }
@@ -357,30 +351,30 @@
   .member-roster .menu-disclosure-preview, .guest-display-item, .spotup-modal { overflow-wrap: anywhere; }
   .member-roster .view-slot-count { font-size: 13px; }
   .confirm-overlay:not(.show), .spotup-overlay:not(.show) { visibility: hidden; }
-  #guestPaymentOverlay .confirm-modal { background: white; padding: 22px; text-align: left; border: 0; border-radius: 14px; color: var(--ink); }
+  #guestPaymentOverlay .confirm-modal { background: var(--paper); padding: 22px; text-align: left; border: 0; border-radius: 14px; color: var(--ink); }
   #guestPaymentOverlay .confirm-days { font: 600 16px var(--ui); color: var(--ink); letter-spacing: 0; text-transform: none; }
   #guestPaymentOverlay .confirm-btn { flex: 1; }
   .week-nav-btn { min-width: 44px; min-height: 44px; padding: 8px 14px; }
 
   /* Subtle collapsible menu in View Signups */
   .menu-disclosure { margin: 6px 0 12px; }
-  .menu-disclosure > summary { list-style: none; cursor: pointer; font-family: 'Crimson Pro', serif; font-size: 14px; font-style: italic; color: var(--text-dim); padding: 4px 0; display: flex; align-items: baseline; gap: 6px; }
+  .menu-disclosure > summary { list-style: none; cursor: pointer; font-family: var(--serif); font-size: 14px; color: var(--text-dim); padding: 4px 0; display: flex; align-items: baseline; gap: 6px; }
   .menu-disclosure > summary::-webkit-scrollbar, .menu-disclosure > summary::-webkit-details-marker { display: none; }
-  .menu-disclosure > summary::before { content: 'Menu'; font-family: 'Jost', sans-serif; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); flex-shrink: 0; }
+  .menu-disclosure > summary::before { content: 'Menu'; font-family: var(--ui); font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); flex-shrink: 0; }
   .menu-disclosure:not([open]) .menu-disclosure-preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
   .menu-disclosure[open] .menu-disclosure-preview { white-space: normal; line-height: 1.5; color: var(--text); }
-  .view-col-no-sups, .empty-slots-note, .roster-note { font: 400 14px/1.5 var(--ui); color: var(--text-dim); }
+  .view-col-no-sups, .empty-slots-note, .roster-note { font: 400 14px/1.5 var(--serif); color: var(--text-dim); }
   .view-col-no-sups { padding-block: 12px; }
   .empty-slots-note { margin-top: 10px; text-align: center; }
   .roster-note { margin-top: 16px; text-align: center; }
   .signup-item.mine-item { border-color: #8B691445; border-left: 3px solid var(--accent); background: #8B691408; }
-  .you-badge { display: inline-block; padding: 1px 6px; border-radius: 2px; font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; background: var(--accent-glow2); color: var(--accent); margin-left: 6px; vertical-align: middle; }
+  .you-badge { display: inline-block; padding: 1px 6px; border-radius: 2px; font-family: var(--ui); font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; background: var(--accent-glow2); color: var(--accent); margin-left: 6px; vertical-align: middle; }
 
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
-  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
-  .card-sub { font-family: 'Crimson Pro', serif; color: var(--text-dim); font-size: 14px; font-style: italic; margin-bottom: 20px; }
+  .card-title { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+  .card-sub { font: 400 14px/1.45 var(--serif); color: var(--text-dim); margin-bottom: 20px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 28px; min-height: 44px; border-radius: 3px; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background .18s, border-color .18s, transform .1s, opacity .18s; border: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 28px; min-height: 44px; border-radius: 3px; font-family: var(--ui); font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background .18s, border-color .18s, transform .1s, opacity .18s; border: none; }
   .btn:active:not(:disabled) { transform: scale(.985); }
   .btn-primary { background: var(--accent); color: #FFFFFF; width: 100%; }
   .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
@@ -399,28 +393,28 @@
   .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
   .setting-row:last-child { border-bottom: none; }
   .setting-info { flex: 1; min-width: 0; }
-  .setting-name { font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 15px; color: var(--text-bright); }
+  .setting-name { font-family: var(--serif); font-weight: 600; font-size: 15px; color: var(--text-bright); }
   .setting-desc { font-size: 12px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
   .setting-row input[type="number"] { width: 72px; text-align: center; font-size: 14px; }
 
-  .info-banner { background: var(--slate-bg); border: 1px solid #4A6FA530; border-radius: 4px; padding: 13px 16px; font-family: 'Crimson Pro', serif; font-size: 14px; color: #355482; margin-bottom: 18px; line-height: 1.5; }
-  .menu-display { background: var(--surface2); border-radius: 4px; padding: 12px 16px; margin-bottom: 16px; font-family: 'Crimson Pro', serif; font-size: 14px; line-height: 1.6; color: var(--text-dim); border-left: 2px solid var(--accent-muted); }
+  .info-banner { background: var(--slate-bg); border: 1px solid #4A6FA530; border-radius: 4px; padding: 13px 16px; font-family: var(--serif); font-size: 14px; color: #355482; margin-bottom: 18px; line-height: 1.5; }
+  .menu-display { background: var(--surface2); border-radius: 4px; padding: 12px 16px; margin-bottom: 16px; font-family: var(--serif); font-size: 14px; line-height: 1.6; color: var(--text-dim); border-left: 2px solid var(--accent-muted); }
   .menu-display strong { color: var(--text-bright); }
 
   .signup-list { margin-top: 6px; }
   .signup-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 6px; font-size: 13px; }
-  .signup-item .name { font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 15px; }
+  .signup-item .name { font-family: var(--serif); font-weight: 600; font-size: 15px; }
   .signup-item .meta { color: var(--text-dim); font-size: 12px; }
   .guest-builder:has(.guest-row) { margin-top: 16px; }
   .guest-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
   .guest-row input { flex: 1; min-width: 0; margin: 0; }
   .guest-add-btn { min-height: 48px; }
   .guest-add-btn span { color: var(--quiet); font-weight: 400; }
-  .guest-remove-btn { flex-shrink: 0; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--border); border-radius: 3px; color: var(--red); cursor: pointer; font-size: 16px; line-height: 1; }
+  .guest-remove-btn { flex-shrink: 0; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--border); border-radius: 3px; color: var(--red); cursor: pointer; font: 16px/1 var(--ui); }
   .guest-remove-btn:hover { border-color: var(--red); background: #A8383810; }
   .guest-section-label { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin: 10px 0 4px; }
   .guest-display-item { display: flex; align-items: baseline; gap: 5px; padding: 7px 12px; border-radius: 4px; background: var(--slate-bg); border: 1px solid #4A6FA528; margin-bottom: 5px; font-size: 13px; }
-  .guest-display-item .guest-name { font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 15px; color: var(--text-bright); }
+  .guest-display-item .guest-name { font-family: var(--serif); font-weight: 600; font-size: 15px; color: var(--text-bright); }
   .guest-display-item .guest-host { color: var(--text-dim); font-size: 12px; }
   .remove-btn { background: none; border: none; color: var(--red); cursor: pointer; font-size: 18px; min-width: 34px; min-height: 34px; display: inline-flex; align-items: center; justify-content: center; opacity: .7; transition: opacity .2s, background .15s; border-radius: 4px; line-height: 1; flex-shrink: 0; }
   .remove-btn:hover { opacity: 1; background: #A8383812; }
@@ -440,7 +434,7 @@
   /* View slot card (mobile) */
   .view-slot-card { margin-top: 16px; padding: 13px 15px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border); border-left: 3px solid var(--slate); }
   .view-slot-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .view-slot-title { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 17px; color: var(--slate); }
+  .view-slot-title { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--slate); }
   .view-slot-count { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 
   /* Confirmation Modal */
@@ -450,9 +444,9 @@
   .confirm-overlay.show .confirm-modal { transform: scale(1) translateY(0); }
 
   .confirm-title { font: 400 23px var(--serif); color: var(--text-bright); margin-bottom: 8px; line-height: 1.2; }
-  .confirm-sub { font: 400 15px/1.5 var(--ui); overflow-wrap: anywhere; color: var(--text-dim); margin-bottom: 6px; }
-  .confirm-days { font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin: 16px 0 24px; line-height: 1.8; }
-  .confirm-btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 28px; border-radius: 3px; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all .2s; border: 1px solid var(--border); background: transparent; color: var(--text); }
+  .confirm-sub { font: 400 15px/1.5 var(--serif); overflow-wrap: anywhere; color: var(--text-dim); margin-bottom: 6px; }
+  .confirm-days { font-family: var(--ui); font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin: 16px 0 24px; line-height: 1.8; }
+  .confirm-btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 28px; border-radius: 3px; font-family: var(--ui); font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all .2s; border: 1px solid var(--border); background: transparent; color: var(--text); }
   .confirm-btn:hover { border-color: var(--accent-muted); color: var(--accent); background: var(--accent-glow2); }
 
   /* Spot Up styles */
@@ -460,9 +454,9 @@
   .spotup-claimed-badge { display: inline-block; padding: 2px 7px; border-radius: 2px; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: var(--green); color: #fff; margin-left: 6px; vertical-align: middle; }
   .signup-item.spotup-item { border-color: #C2501A44; background: var(--terracotta-bg); border-left: 3px solid var(--terracotta); }
   .signup-item.claimed-item { border-color: #336B4344; background: #EDF5EF; border-left: 3px solid var(--green); }
-  .spotup-claim-btn { background: var(--terracotta); color: #fff; border: none; border-radius: 3px; padding: 6px 13px; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all .2s; }
+  .spotup-claim-btn { background: var(--terracotta); color: #fff; border: none; border-radius: 3px; padding: 6px 13px; font-family: var(--ui); font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all .2s; }
   .spotup-claim-btn:where(:hover) { background: #A34012; }
-  .spotup-action-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 4px 10px; font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; color: var(--text-dim); transition: all .2s; margin-left: 4px; white-space: nowrap; }
+  .spotup-action-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 4px 10px; font-family: var(--ui); font-size: 10px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; color: var(--text-dim); transition: all .2s; margin-left: 4px; white-space: nowrap; }
   .spotup-action-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow2); }
   .spotup-offer-btn { background: transparent; border: 1px solid #C2501A55; color: var(--terracotta); }
   .spotup-offer-btn:hover { border-color: var(--terracotta); background: var(--terracotta-bg); color: var(--terracotta); }
@@ -482,10 +476,11 @@
   .spotup-modal { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 30px 26px 26px; max-width: 390px; width: 100%; max-height: 90dvh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.08); transform: scale(.94) translateY(10px); transition: transform .28s cubic-bezier(.36,.66,.04,1); }
   .spotup-overlay.show .spotup-modal { transform: scale(1) translateY(0); }
   .spotup-modal-title { font: 400 23px/1.25 var(--serif); color: var(--text-bright); margin-bottom: 4px; }
-  .spotup-modal-sub { font: 400 15px/1.5 var(--ui); color: var(--text-dim); margin-bottom: 16px; }
+  .spotup-modal-sub { font: 400 15px/1.5 var(--serif); color: var(--text-dim); margin-bottom: 16px; }
   .claim-info { margin-bottom: 14px; font-size: 15px; line-height: 1.4; }
   .spotup-modal-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-  .spotup-modal-actions .btn { flex: 1; font-size: 12px; padding: 11px 16px; }
+  .spotup-modal-actions .btn { flex: 1; }
+  body:has(#tab-admin.active) .spotup-modal-actions .btn-danger { color: white; background: var(--red); border-color: var(--red); }
 
   /* App loading overlay */
   #appLoading { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity .35s; }
@@ -495,23 +490,23 @@
   .signin-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; display: flex; align-items: safe center; justify-content: center; overflow-y: auto; }
   .signin-modal { text-align: center; padding: 48px 36px; max-width: 400px; width: 90%; }
   .signin-modal input, .spotup-modal input[type="text"], .meal-prompt input,
-  #tab-signup input[type="text"], #tab-signup textarea { font-family: var(--ui); border-radius: var(--control-radius); }
+  #tab-signup input[type="text"], #tab-signup textarea { border-radius: var(--control-radius); }
   .signin-logo { font: 400 34px var(--serif); color: var(--action-text); margin-bottom: 12px; line-height: 1.1; }
   .signin-sub { font-family: var(--serif); font-size: 15px; color: var(--text-dim); margin-bottom: 28px; line-height: 1.5; }
   .signin-error { font-size: 13px; color: var(--red); margin-top: 16px; font-family: var(--serif); line-height: 1.5; }
   .signin-gsi { display: flex; justify-content: center; }
-  .google-signin-btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #3c4043; border: 1px solid #dadce0; border-radius: var(--control-radius); min-height: 48px; padding: 10px 20px; font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; letter-spacing: .25px; transition: box-shadow .15s, border-color .15s; white-space: nowrap; }
+  .google-signin-btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #3c4043; border: 1px solid #dadce0; border-radius: var(--control-radius); min-height: 48px; padding: 10px 20px; font-family: var(--ui); font-size: 14px; font-weight: 500; cursor: pointer; letter-spacing: .25px; transition: box-shadow .15s, border-color .15s; white-space: nowrap; }
   .google-signin-btn:hover { border-color: #bdc1c6; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   .google-signin-btn:active { background: #f8f9fa; }
   /* In-app browser warning */
-  .inapp-warn { background: #FFF8E7; border: 1px solid #D99528; border-radius: 6px; padding: 14px 16px; margin-bottom: 20px; text-align: left; }
-  .inapp-warn-title { font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7C5200; margin-bottom: 8px; }
+  .inapp-warn { background: var(--paper); border: 1px solid var(--edge); border-radius: 6px; padding: 14px 16px; margin-bottom: 20px; text-align: left; }
+  .inapp-warn-title { font-family: var(--ui); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--action-text); margin-bottom: 8px; }
   .inapp-warn-body { font-family: var(--serif); font-size: 15px; color: var(--text); line-height: 1.6; }
-  .inapp-warn-steps { font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; color: #5A3D00; background: #FBE59B; border-radius: 4px; padding: 8px 12px; margin-top: 10px; text-align: center; letter-spacing: .2px; }
+  .inapp-warn-steps { font-family: var(--ui); font-size: 12px; font-weight: 500; color: var(--action-text); background: var(--soft); border-radius: 4px; padding: 8px 12px; margin-top: 10px; text-align: center; letter-spacing: .2px; }
 
   /* Admin inner nav */
   .admin-nav { display: flex; gap: 2px; margin-bottom: 20px; border-bottom: 2px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .admin-nav-btn { background: none; border: none; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; color: var(--text-dim); cursor: pointer; padding: 9px 18px; border-radius: 4px 4px 0 0; letter-spacing: .3px; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color .15s; white-space: nowrap; }
+  .admin-nav-btn { background: none; border: none; font-family: var(--ui); font-size: 13px; font-weight: 500; color: var(--text-dim); cursor: pointer; padding: 9px 18px; border-radius: 4px 4px 0 0; letter-spacing: .3px; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color .15s; white-space: nowrap; }
   .admin-nav-btn:hover { color: var(--text); background: var(--surface2); }
   .admin-nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -520,7 +515,7 @@
   .admin-day-card.disabled { opacity: .55; }
   .admin-day-card textarea { min-height: 48px; font-size: 13px; resize: vertical; margin-bottom: 0; }
   .admin-save-bar { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--accent-muted); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.1); }
-  .admin-save-bar-note { font-family: 'Crimson Pro', serif; font-size: 14px; font-style: italic; color: var(--accent); }
+  .admin-save-bar-note { font-family: var(--serif); font-size: 14px; color: var(--accent); }
   .admin-caps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 16px; }
   .admin-caps-grid label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text); }
   .admin-caps-grid input[type="number"] { width: 72px; text-align: center; padding: 8px 6px; }
@@ -535,9 +530,9 @@
 
   /* Member row */
   .member-row { display: flex; align-items: center; padding: 10px 12px; border-radius: 4px; background: var(--surface2); border: 1px solid var(--border); margin-bottom: 6px; gap: 10px; }
-  .member-row .member-email { font-family: 'Crimson Pro', serif; font-size: 14px; font-weight: 600; color: var(--text-bright); overflow-wrap: anywhere; }
+  .member-row .member-email { font-family: var(--serif); font-size: 14px; font-weight: 600; color: var(--text-bright); overflow-wrap: anywhere; }
   .member-row .member-name { font-size: 12px; color: var(--text-dim); }
-  .member-admin-btn { background: transparent; border: 1px solid var(--border); border-radius: 3px; padding: 4px 9px; font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; color: var(--text-dim); flex-shrink: 0; transition: all .15s; }
+  .member-admin-btn { background: transparent; border: 1px solid var(--border); border-radius: 3px; padding: 4px 9px; font-family: var(--ui); font-size: 10px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; color: var(--text-dim); flex-shrink: 0; transition: all .15s; }
   .member-admin-btn:hover { border-color: var(--accent); color: var(--accent); }
   .member-admin-btn.is-admin { border-color: #A36B1F60; background: #A36B1F14; color: var(--orange); font-weight: 600; }
   .member-search-wrap { width: 220px; max-width: 100%; }
@@ -597,19 +592,22 @@
     .view-day-col:last-child { border-right: none; }
     .view-day-col-header { padding: 11px 12px 10px; background: var(--surface2); border-bottom: 1px solid var(--border); }
     .view-day-col-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
-    .view-day-col-dayname { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--text-bright); line-height: 1.1; }
+    .view-day-col-dayname { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--text-bright); line-height: 1.1; }
     .view-day-col-date { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
     .view-day-col-sub { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; }
     .view-day-col-meal { font-size: 9px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); }
-    .view-day-col-count { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 2px; letter-spacing: .3px; }
-    .view-day-col-menu { width: 100%; background: none; border: none; text-align: left; font-family: 'Crimson Pro', serif; font-size: 12px; font-style: italic; color: var(--text-dim); margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; cursor: pointer; }
+    .view-day-col-count { color: var(--action-text); background: var(--soft); display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 2px; letter-spacing: .3px; }
+    .view-day-col-count.full { color: var(--paper); background: var(--action); }
+    #viewContent:not(.member-roster) .view-day-col-count.full { color: var(--red); background: #A8383814; }
+    #viewContent:not(.member-roster) .view-day-col-count.nearly-full { color: var(--orange); background: #A36B1F14; }
+    .view-day-col-menu { width: 100%; background: none; border: none; text-align: left; font-family: var(--serif); font-size: 12px; color: var(--text-dim); margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; cursor: pointer; }
     .view-day-col-menu.expanded { display: block; -webkit-line-clamp: unset; color: var(--text); }
     .view-day-col-body { padding: 10px 12px; flex: 1; }
     .view-col-slot-label { font-size: 10px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: .8px; margin: 10px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #4A6FA530; }
     .view-col-slot-label:first-child { margin-top: 0; }
-    .view-col-name { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text-bright); padding: 2px 0; line-height: 1.3; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .view-col-name { font-family: var(--serif); font-size: 14px; color: var(--text-bright); padding: 2px 0; line-height: 1.3; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .view-col-name .vn { min-width: 0; word-break: break-word; }
-    .view-col-name .vtag { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 600; color: var(--text-dim); letter-spacing: .3px; flex-shrink: 0; white-space: nowrap; background: var(--surface3); padding: 0 4px; border-radius: 2px; }
+    .view-col-name .vtag { font-family: var(--ui); font-size: 9px; font-weight: 600; color: var(--text-dim); letter-spacing: .3px; flex-shrink: 0; white-space: nowrap; background: var(--surface3); padding: 0 4px; border-radius: 2px; }
     .view-col-name.vn-mine .vn { font-weight: 700; color: var(--accent); }
     .view-col-name.vn-grad .vn { font-weight: 800; color: var(--accent); }
     .view-col-name.vn-spotted .vn { text-decoration: line-through; color: var(--terracotta); opacity: .75; }
@@ -627,21 +625,21 @@
     .vn-entry-wrap.vn-clickable { cursor: pointer; }
     .vn-entry-wrap.vn-clickable:hover { background: rgba(0,0,0,.04); }
     .vn-entry-wrap.vn-flagged.vn-clickable:hover { background: #EFE1EC; }
-    .vn-admin-note { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 600; color: var(--plum); white-space: normal; word-break: break-word; }
-    .vn-admin-notes-text { font-family: 'Crimson Pro', serif; font-size: 11px; font-style: italic; color: var(--text-dim); margin: 1px 0 0; padding-left: 1px; }
-    .vn-spot-mini { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--terracotta); background: transparent; border: 1px solid #C2501A55; border-radius: 2px; padding: 1px 5px; cursor: pointer; margin-left: auto; }
+    .vn-admin-note { font-family: var(--ui); font-size: 9px; font-weight: 600; color: var(--plum); white-space: normal; word-break: break-word; }
+    .vn-admin-notes-text { font-family: var(--serif); font-size: 11px; color: var(--text-dim); margin: 1px 0 0; padding-left: 1px; }
+    .vn-spot-mini { font-family: var(--ui); font-size: 9px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--terracotta); background: transparent; border: 1px solid #C2501A55; border-radius: 2px; padding: 1px 5px; cursor: pointer; margin-left: auto; }
     .vn-spot-mini:hover { background: var(--terracotta-bg); border-color: var(--terracotta); }
-    .view-admin-legend { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 10px; font-family: 'Jost', sans-serif; font-size: 11px; color: var(--text-dim); }
+    .view-admin-legend { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 10px; font-family: var(--ui); font-size: 11px; color: var(--text-dim); }
     .view-admin-legend span { background: var(--surface2); border: 1px solid var(--border); padding: 2px 7px; border-radius: 3px; }
     .view-admin-legend strong { color: var(--text-bright); }
   }
 
   /* ── Moose Tab ─────────────────────────────────────────────────────────── */
-  .moose-sect-lbl { font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
+  .moose-sect-lbl { font-family: var(--ui); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
   .moose-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
   .moose-toolbar .moose-sect-lbl { margin-bottom: 0; }
   .moose-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: var(--surface); }
-  .moose-seg button { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .5px; padding: 6px 12px; border: none; background: none; color: var(--text-dim); cursor: pointer; }
+  .moose-seg button { font-family: var(--ui); font-size: 11px; font-weight: 500; letter-spacing: .5px; padding: 6px 12px; border: none; background: none; color: var(--text-dim); cursor: pointer; }
   .moose-seg button + button { border-left: 1px solid var(--border); }
   .moose-seg button.active { background: var(--accent-glow2); color: var(--accent); font-weight: 600; }
 
@@ -652,59 +650,59 @@
   .moose-row:hover { background: var(--surface2); }
   .moose-row.mr-past { opacity: .6; }
   .moose-date { flex-shrink: 0; width: 46px; text-align: center; border-left: 3px solid var(--cat, #5B8DEF); padding: 2px 0 2px 2px; }
-  .moose-date-mo { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); }
-  .moose-date-day { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; line-height: 1; color: var(--text-bright); font-variant-numeric: tabular-nums; }
+  .moose-date-mo { font-family: var(--ui); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); }
+  .moose-date-day { font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1; color: var(--text-bright); font-variant-numeric: tabular-nums; }
   .moose-row-body { flex: 1; min-width: 0; }
   .moose-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .moose-row-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--text-bright); line-height: 1.2; min-width: 0; }
-  .moose-row-meta { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text-dim); margin-top: 2px; }
+  .moose-row-title { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--text-bright); line-height: 1.2; min-width: 0; }
+  .moose-row-meta { font-family: var(--serif); font-size: 14px; color: var(--text-dim); margin-top: 2px; }
   .moose-row-foot { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-  .moose-kicker { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cat, #5B8DEF); }
-  .moose-count { font-family: 'Jost', sans-serif; font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .moose-kicker { font-family: var(--ui); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cat, #5B8DEF); }
+  .moose-count { font-family: var(--ui); font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
   .moose-count strong { font-weight: 600; color: var(--text); }
   .moose-count.mc-open strong { color: #3B6BC4; }
   .moose-faces { display: inline-flex; align-items: center; }
-  .moose-face { width: 22px; height: 22px; border-radius: 50%; background: var(--surface3); border: 2px solid var(--surface); color: var(--text-dim); font-family: 'Jost', sans-serif; font-size: 8px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-left: -6px; }
+  .moose-face { width: 22px; height: 22px; border-radius: 50%; background: var(--surface3); border: 2px solid var(--surface); color: var(--text-dim); font-family: var(--ui); font-size: 8px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-left: -6px; }
   .moose-face:first-child { margin-left: 0; }
   .moose-face.mf-me { background: var(--accent); color: #fff; }
   .moose-face.mf-more { background: none; border-color: transparent; width: auto; padding-left: 6px; font-size: 10px; font-weight: 500; }
-  .moose-chip { flex-shrink: 0; font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .3px; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .moose-chip { flex-shrink: 0; font-family: var(--ui); font-size: 10px; font-weight: 600; letter-spacing: .3px; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
   .moose-chip.ch-going { background: #3D7A4E14; color: var(--green); }
   .moose-chip.ch-int { background: #5B8DEF15; color: #3B6BC4; }
   .moose-chip.ch-warn { background: #B07A2A14; color: var(--orange); }
   .moose-chip.ch-full { background: #B1424212; color: var(--red); }
   .moose-chip.ch-muted { background: var(--surface3); color: var(--text-dim); }
   .moose-earlier { margin-bottom: 28px; }
-  .moose-earlier > summary { list-style: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; color: var(--text-dim); padding: 8px 2px; }
+  .moose-earlier > summary { list-style: none; cursor: pointer; font-family: var(--ui); font-size: 11px; font-weight: 500; color: var(--text-dim); padding: 8px 2px; }
   .moose-earlier > summary::-webkit-details-marker { display: none; }
   .moose-earlier > summary::before { content: '\25B8'; display: inline-block; margin-right: 6px; transition: transform .15s; }
   .moose-earlier[open] > summary::before { transform: rotate(90deg); }
   .moose-empty { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 28px 20px; text-align: center; margin-bottom: 12px; }
-  .moose-empty-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
-  .moose-empty-sub { font-family: 'Crimson Pro', serif; font-size: 15px; font-style: italic; color: var(--text-dim); }
-  .moose-link { font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .moose-empty-title { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+  .moose-empty-sub { font-family: var(--serif); font-size: 15px; color: var(--text-dim); }
+  .moose-link { font-family: var(--ui); font-size: 12px; font-weight: 500; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .moose-link.ml-danger { color: var(--red); }
 
   /* Month calendar */
   .moose-cal-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin: 28px 0 8px; }
   .moose-cal-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: var(--surface2); border-bottom: 1px solid var(--border); }
-  .moose-cal-mlbl { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--text-bright); flex: 1; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
-  .moose-cal-today-btn { font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: var(--accent); background: var(--accent-glow2); border: 1px solid #8B691440; border-radius: 3px; padding: 3px 8px; cursor: pointer; }
+  .moose-cal-mlbl { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--text-bright); flex: 1; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .moose-cal-today-btn { font-family: var(--ui); font-size: 10px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: var(--accent); background: var(--accent-glow2); border: 1px solid #8B691440; border-radius: 3px; padding: 3px 8px; cursor: pointer; }
   .moose-cal-today-btn:hover { background: var(--accent); color: #fff; }
   .moose-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
-  .moose-cal-dow { padding: 6px 2px; text-align: center; font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); background: var(--surface2); border-bottom: 1px solid var(--border); }
+  .moose-cal-dow { padding: 6px 2px; text-align: center; font-family: var(--ui); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); background: var(--surface2); border-bottom: 1px solid var(--border); }
   .moose-cal-cell { padding: 5px 4px 5px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-height: 62px; box-sizing: border-box; overflow: hidden; min-width: 0; cursor: default; transition: background .12s; }
   .moose-cal-cell:nth-child(7n) { border-right: none; }
   .moose-cal-cell.mc-click { cursor: pointer; }
   .moose-cal-cell.mc-click:hover { background: var(--accent-glow); }
   .moose-cal-cell.mc-other { background: var(--surface2); opacity: .35; pointer-events: none; }
   .moose-cal-cell.mc-today .mc-num { background: var(--accent); color: #fff; border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
-  .moose-cal-cell .mc-num { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 600; color: var(--text); }
+  .moose-cal-cell .mc-num { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--text); }
   .moose-cal-cell.mc-past .mc-num { color: var(--text-dim); font-weight: 400; }
-  .mc-pill { display: block; font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .1px; padding: 2px 4px; border-radius: 3px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: color-mix(in srgb, var(--cat, #4A6FA5) 12%, transparent); color: var(--cat, #4A6FA5); border: 1px solid color-mix(in srgb, var(--cat, #4A6FA5) 25%, transparent); }
+  .mc-pill { display: block; font-family: var(--ui); font-size: 10px; font-weight: 600; letter-spacing: .1px; padding: 2px 4px; border-radius: 3px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: color-mix(in srgb, var(--cat, #4A6FA5) 12%, transparent); color: var(--cat, #4A6FA5); border: 1px solid color-mix(in srgb, var(--cat, #4A6FA5) 25%, transparent); }
   .mc-pill.mp-mine { background: var(--cat, #4A6FA5); color: #fff; }
   .mc-pill.mp-past { opacity: .45; }
-  .mc-more { display: block; font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 600; color: var(--text-dim); margin-top: 2px; padding-left: 2px; }
+  .mc-more { display: block; font-family: var(--ui); font-size: 9px; font-weight: 600; color: var(--text-dim); margin-top: 2px; padding-left: 2px; }
   .mc-dots { display: none; }
   @media (max-width: 520px) {
     .moose-cal-cell { min-height: 52px; padding: 5px 2px; text-align: center; }
@@ -723,38 +721,38 @@
   .moose-handle { width: 36px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 14px; }
   .sheet-close-btn { position: absolute; top: 12px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-dim); font-size: 18px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all .15s; }
   .sheet-close-btn:hover { color: var(--text-bright); border-color: var(--border-light); background: var(--surface2); }
-  .moose-sheet-title { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 600; color: var(--text-bright); line-height: 1.15; margin: 4px 36px 10px 0; }
-  .moose-sheet-sect { display: flex; align-items: center; justify-content: space-between; font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); margin: 22px 0 8px; }
-  .moose-facts { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text); line-height: 1.7; }
+  .moose-sheet-title { font-family: var(--serif); font-size: 25px; font-weight: 600; color: var(--text-bright); line-height: 1.15; margin: 4px 36px 10px 0; }
+  .moose-sheet-sect { display: flex; align-items: center; justify-content: space-between; font-family: var(--ui); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); margin: 22px 0 8px; }
+  .moose-facts { font-family: var(--serif); font-size: 15px; color: var(--text); line-height: 1.7; }
   .moose-facts .mf-dim { color: var(--text-dim); }
-  .moose-desc { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text); line-height: 1.6; margin-top: 12px; white-space: pre-line; }
+  .moose-desc { font-family: var(--serif); font-size: 15px; color: var(--text); line-height: 1.6; margin-top: 12px; white-space: pre-line; }
   .moose-me { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-top: 18px; }
   .moose-me.mm-going { border-color: #3D7A4E40; background: #3D7A4E08; }
-  .moose-me-head { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--text-bright); }
+  .moose-me-head { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--text-bright); }
   .moose-me.mm-going .moose-me-head { color: var(--green); }
-  .moose-me-sub { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text-dim); margin-top: 2px; }
+  .moose-me-sub { font-family: var(--serif); font-size: 14px; color: var(--text-dim); margin-top: 2px; }
   .moose-me-actions { display: flex; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
   .moose-btn-row { display: flex; gap: 10px; margin-top: 6px; }
   .moose-btn-row .btn { flex: 1; }
-  .moose-as { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text); margin-bottom: 16px; }
+  .moose-as { font-family: var(--serif); font-size: 15px; color: var(--text); margin-bottom: 16px; }
   .moose-stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
   .moose-stepper button { width: 34px; height: 34px; border: none; background: none; font-size: 18px; color: var(--text); cursor: pointer; }
   .moose-stepper button:disabled { color: var(--border); cursor: default; }
-  .moose-stepper span { min-width: 24px; text-align: center; font-family: 'Jost', sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .moose-stepper span { min-width: 24px; text-align: center; font-family: var(--ui); font-weight: 600; font-variant-numeric: tabular-nums; }
   .moose-guest-input { margin-top: 8px; }
   .moose-names { display: flex; flex-wrap: wrap; gap: 6px; }
-  .moose-name { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 3px 9px; }
+  .moose-name { font-family: var(--serif); font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 3px 9px; }
   .moose-name.mn-me { border-color: var(--accent-muted); color: var(--accent); font-weight: 600; }
-  .moose-name small { font-family: 'Jost', sans-serif; font-size: 10px; color: var(--text-dim); margin-left: 3px; }
-  .moose-roster-row { padding: 8px 0; border-bottom: 1px solid var(--border); font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text-bright); }
+  .moose-name small { font-family: var(--ui); font-size: 10px; color: var(--text-dim); margin-left: 3px; }
+  .moose-roster-row { padding: 8px 0; border-bottom: 1px solid var(--border); font-family: var(--serif); font-size: 15px; color: var(--text-bright); }
   .moose-roster-row:last-child { border-bottom: none; }
   .moose-roster-row .mr-detail { font-size: 13px; color: var(--text-dim); }
-  .moose-none { font-family: 'Crimson Pro', serif; font-size: 14px; font-style: italic; color: var(--text-dim); }
+  .moose-none { font-family: var(--serif); font-size: 14px; color: var(--text-dim); }
   #mooseEventOverlay { z-index: 501; }
   .evt-form-row { display: flex; gap: 10px; flex-wrap: wrap; }
   .evt-form-row > .field { flex: 1; min-width: 130px; margin-bottom: 10px; }
   /* Shared controls for meals, roster, profile and guest payment. */
-  .app .member-action, .signin-modal .member-action, #guestPaymentOverlay .member-action,
+  .app .member-action, .signin-modal .member-action, #guestPaymentOverlay .member-action, .spotup-modal-actions .btn,
   #tab-signup .option-pill .pill-label {
     background: var(--soft); border: 1px solid var(--edge); border-radius: var(--control-radius); color: var(--action-text);
     min-height: 48px; padding: 10px 17px; font: 500 15px/1.35 var(--ui); text-align: center;
@@ -769,17 +767,19 @@
   .app .member-action.time-chip:disabled { color: var(--quiet); background: var(--surface3); border-color: var(--rule); cursor: default; }
   #tab-signup .option-pill .pill-label { display: flex; align-items: center; background: var(--paper); }
   .app .member-action:is([aria-pressed=true],[aria-selected=true],.primary),
-  #guestPaymentOverlay .member-action.primary, #tab-signup .option-pill input:checked + .pill-label {
+  .spotup-modal-actions :is(.btn-primary,.btn-danger), #guestPaymentOverlay .member-action.primary,
+  #tab-signup .option-pill input:checked + .pill-label {
     color: white; background: var(--action); border-color: var(--action);
   }
   .app .member-action.danger:not(.primary) { background: transparent; color: var(--quiet); border-color: var(--rule); }
   #tab-signup #submitBtn { width: 100%; font-size: 17px; min-height: 54px; }
   @media (hover:hover) {
     .app .member-action:enabled:hover, .app .day-card:hover .member-action,
-    #guestPaymentOverlay .member-action:hover, .signin-modal .member-action:hover,
+    #guestPaymentOverlay .member-action:hover, .signin-modal .member-action:hover, .spotup-modal-actions .btn:hover,
     #tab-signup .option-pill:hover .pill-label { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); text-decoration: none; }
   }
   @media (max-width: 620px) {
+    .spotup-modal-actions .btn { padding-inline: 8px; }
     .app .meal-state.member-action, .app .claim-line .member-action { min-width: 98px; padding-inline: 12px; }
     .app .meal-state.available:has(small) { flex-direction: column; }
     .meal-state.available small { margin: 0; }
@@ -928,7 +928,7 @@
   <div id="tab-moose" class="section" hidden>
     <div id="mooseLoading" style="text-align:center;padding:32px;color:var(--text-dim);" aria-live="polite">
       <div class="spinner"></div>
-      <div style="margin-top:10px;font-family:'Crimson Pro',serif;font-size:14px;font-style:italic;">Loading&hellip;</div>
+      <div style="margin-top:10px;font-family:var(--serif);font-size:14px;">Loading&hellip;</div>
     </div>
     <div id="mooseContent" style="display:none;">
       <div class="moose-toolbar">
@@ -985,7 +985,7 @@
               <input type="date" id="adminWeekSelect" style="flex:1;min-width:0;">
               <button type="button" class="btn btn-secondary week-nav-btn" onclick="shiftAdminWeek(7)" title="Next week" aria-label="Next week">&#8594;</button>
             </div>
-            <div id="adminWeekSelectRange" style="font-family:'Crimson Pro',serif;font-size:12px;font-style:italic;color:var(--text-dim);margin-top:4px;"></div>
+            <div id="adminWeekSelectRange" style="font-family:var(--serif);font-size:12px;color:var(--text-dim);margin-top:4px;"></div>
           </div>
           <div style="flex:1;min-width:180px;">
             <label class="field-label" for="freezeDate" style="font-size:10px;">Freeze override (Eastern time)</label>
@@ -994,7 +994,7 @@
           </div>
         </div>
 
-        <div id="adminWeekLoading" style="display:none;text-align:center;padding:24px;color:var(--text-dim);" aria-live="polite"><div class="spinner"></div><div style="margin-top:10px;font-family:'Crimson Pro',serif;font-size:14px;font-style:italic;">Loading week configuration&hellip;</div></div>
+        <div id="adminWeekLoading" style="display:none;text-align:center;padding:24px;color:var(--text-dim);" aria-live="polite"><div class="spinner"></div><div style="margin-top:10px;font-family:var(--serif);font-size:14px;">Loading week configuration&hellip;</div></div>
 
         <!-- Day cards (rendered by renderAdminWeekHTML) -->
         <div id="adminWeekSetup"></div>
@@ -1025,7 +1025,7 @@
               <span>Guests / person</span> <input type="number" id="guestLimitPerSignup" value="0" min="0" inputmode="numeric" onchange="saveCaps();markAdminWeekDirty();">
             </label>
           </div>
-          <div style="font-family:'Crimson Pro',serif;font-size:12px;color:var(--text-dim);font-style:italic;margin-top:6px;">Use 0 for no guest limit.</div>
+          <div style="font-family:var(--serif);font-size:12px;color:var(--text-dim);margin-top:6px;">Use 0 for no guest limit.</div>
         </div>
       </div>
 
@@ -1193,7 +1193,7 @@
 <div class="spotup-overlay" id="appConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle" style="z-index:1100;" onclick="if(event.target===this)resolveAppConfirm(false)">
   <div class="spotup-modal">
     <div class="spotup-modal-title" id="appConfirmTitle">Confirm</div>
-    <div class="spotup-modal-sub" id="appConfirmMessage" style="font-style:normal;color:var(--text);margin-bottom:4px;"></div>
+    <div class="spotup-modal-sub" id="appConfirmMessage" style="margin-bottom:4px;"></div>
     <div class="spotup-modal-actions">
       <button type="button" class="btn btn-secondary" id="appConfirmCancelBtn" onclick="resolveAppConfirm(false)">Cancel</button>
       <button type="button" class="btn btn-primary" id="appConfirmOkBtn" onclick="resolveAppConfirm(true)">Confirm</button>
@@ -2607,6 +2607,8 @@ function updateMealState(i) {
 
 function markMeal(i, refreshChoices = false) {
   const opts = dayOptions[i];
+  const label = document.getElementById('optionsLabel-' + i);
+  if (!opts || !label) return;
   // An individually edited meal can no longer be removed by another day's shortcut.
   delete opts.copiedFrom;
   const existing = getMyExistingSignup(i);
@@ -2622,8 +2624,9 @@ function markMeal(i, refreshChoices = false) {
     dayOptions[i] = opts;
   }
   updateMealState(i);
-  document.getElementById('resetMeal-' + i).hidden = !selectedDays.has(i);
-  document.getElementById('optionsLabel-' + i).textContent = mealOptionsLabel(i);
+  const discard = document.getElementById('resetMeal-' + i);
+  if (discard) discard.hidden = !selectedDays.has(i);
+  label.textContent = mealOptionsLabel(i);
   if (!refreshChoices) return;
   const choices = document.getElementById('choices-' + i);
   const focused = choices.querySelector('.time-chip:focus');
@@ -2869,7 +2872,7 @@ function addGuestInput(dayIdx) {
   const guests = normalizeGuestNames(dayOptions[dayIdx].guests);
   const guestLimit = getGuestLimitPerSignup(currentWeekData);
   if (guestLimit > 0 && guests.length >= guestLimit) {
-    showToast('Guest limit is ' + guestLimit + ' per meal signup', 'var(--orange)');
+    showToast('Guest limit is ' + guestLimit + ' per meal signup');
     return;
   }
   guests.push('');
@@ -3235,10 +3238,7 @@ function renderHorizontalView() {
     const times = getDayTimes(day);
     const maxTotal = times.reduce((s, t) => s + getCapForSlot(t, day), 0);
     const dayCount = viewHeadcount(i, sups);
-    const isFull = dayCount >= maxTotal;
-    const pct = dayCount / maxTotal;
-    const countColor = isFull ? 'var(--red)' : pct > 0.8 ? 'var(--orange)' : 'var(--action-text)';
-    const countBg = isFull ? '#A8383814' : pct > 0.8 ? '#A36B1F14' : 'var(--soft)';
+    const capacity = dayCount >= maxTotal ? ' full' : dayCount > 0.8 * maxTotal ? ' nearly-full' : '';
 
     html += '<div class="view-day-col">';
 
@@ -3250,7 +3250,7 @@ function renderHorizontalView() {
       '</div>' +
       '<div class="view-day-col-sub">' +
         '<div class="view-day-col-meal">' + escapeHtml(day.meal) + '</div>' +
-        '<span class="view-day-col-count" style="background:' + countBg + ';color:' + countColor + ';">' + dayCount + '&thinsp;/&thinsp;' + maxTotal + '</span>' +
+        '<span class="view-day-col-count' + capacity + '">' + dayCount + '&thinsp;/&thinsp;' + maxTotal + '</span>' +
       '</div>' +
       (day.menu ? `<button type="button" class="view-day-col-menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.classList.toggle('expanded'))">${escapeHtml(day.menu)}</button>` : '') +
     '</div>';
@@ -4032,7 +4032,7 @@ function renderAdminWeekHTML() {
           '</div>';
       });
     } else {
-      slotsHtml = '<div style="color:var(--text-dim);font-size:12px;font-style:italic;margin-bottom:8px;">Using default times for ' + escapeHtml(day.meal || 'Lunch') + '.</div>';
+      slotsHtml = '<div style="color:var(--text-dim);font-size:12px;margin-bottom:8px;">Using default times for ' + escapeHtml(day.meal || 'Lunch') + '.</div>';
     }
 
     const dateLabel = new Date(day.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -4042,7 +4042,7 @@ function renderAdminWeekHTML() {
         // Row 1: day name + meal type select + enabled toggle
         '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:' + (isEnabled ? '12' : '0') + 'px;">' +
           '<div style="flex:1;min-width:110px;">' +
-            '<span style="font-family:\'Cormorant Garamond\',serif;font-size:17px;font-weight:600;color:var(--text-bright);">' + escapeHtml(day.day) + '</span>' +
+            '<span style="font-family:var(--serif);font-size:17px;font-weight:600;color:var(--text-bright);">' + escapeHtml(day.day) + '</span>' +
             '<span style="font-size:12px;color:var(--text-dim);margin-left:6px;">' + dateLabel + '</span>' +
           '</div>' +
           (function() {
@@ -4404,7 +4404,7 @@ function renderFilteredMembers() {
     ? _allAdminMembers.filter(m => (m.email || '').toLowerCase().includes(q) || (m.name || '').toLowerCase().includes(q))
     : _allAdminMembers;
   if (filtered.length === 0) {
-    el.innerHTML = '<div style="color:var(--text-dim);font-size:13px;font-style:italic;padding:8px 0;">No members match &ldquo;' + escapeHtml(q) + '&rdquo;.</div>';
+    el.innerHTML = '<div style="color:var(--text-dim);font-size:13px;padding:8px 0;">No members match &ldquo;' + escapeHtml(q) + '&rdquo;.</div>';
     return;
   }
   el.innerHTML = filtered.map(m => {
@@ -4594,9 +4594,9 @@ async function loadAdminEvents() {
     if (upcoming.length > 0) {
       upcoming.forEach(evt => { html += _adminEventRowHtml(evt); });
     } else if (past.length === 0) {
-      html = '<div style="color:var(--text-dim);font-size:13px;padding:8px 0;font-style:italic;">No events yet. Use the form below to create one.</div>';
+      html = '<div style="color:var(--text-dim);font-size:13px;padding:8px 0;">No events yet. Use the form below to create one.</div>';
     } else {
-      html = '<div style="color:var(--text-dim);font-size:13px;padding:6px 0 10px;font-style:italic;">No upcoming events.</div>';
+      html = '<div style="color:var(--text-dim);font-size:13px;padding:6px 0 10px;">No upcoming events.</div>';
     }
     if (past.length > 0) {
       html += '<details class="moose-earlier" style="margin-bottom:8px;"><summary>Past events &middot; ' + past.length + '</summary>' +
@@ -4612,7 +4612,7 @@ function _adminEventRowHtml(evt) {
   return '<div id="adminEvtRow_' + evt.eventId + '" style="border:1px solid var(--border);border-radius:4px;padding:12px 16px;margin-bottom:8px;background:var(--surface);">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;">' +
       '<div style="min-width:0;">' +
-        '<strong style="font-family:\'Crimson Pro\',serif;font-size:15px;">' + escapeHtml(evt.title) + '</strong>' +
+        '<strong style="font-family:var(--serif);font-size:15px;">' + escapeHtml(evt.title) + '</strong>' +
         '<div style="font-size:12px;color:var(--text-dim);">' + dateStr + ' &middot; ' +
           (evt.interestOnly ? evt.interestCount + ' interested' : (evt.goingCount || 0) + (evt.capacity > 0 ? '/' + evt.capacity : '') + ' going' + (evt.interestCount ? ', ' + evt.interestCount + ' interested' : '')) + '</div>' +
       '</div>' +
@@ -4626,7 +4626,7 @@ function _adminEventRowHtml(evt) {
 
 function editAdminEvent(eventId) {
   const row = document.getElementById('adminEvtRow_' + eventId);
-  if (row) row.innerHTML = '<div style="display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:13px;font-style:italic;"><span class="spinner spinner-sm"></span> Loading event&hellip;</div>';
+  if (row) row.innerHTML = '<div style="display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:13px;"><span class="spinner spinner-sm"></span> Loading event&hellip;</div>';
   apiCall('getEvents').then(r => {
     const evt = (r.events || []).find(e => e.eventId === eventId);
     if (!evt) { loadAdminEvents(); return; }
@@ -4639,7 +4639,7 @@ function editAdminEvent(eventId) {
       ? _mooseYmd(fd) + 'T' + String(fd.getHours()).padStart(2, '0') + ':' + String(fd.getMinutes()).padStart(2, '0')
       : '';
     targetRow.innerHTML =
-      '<div style="font-family:\'Jost\',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Edit Event</div>' +
+      '<div style="font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Edit Event</div>' +
       '<div class="evt-form-row">' +
         '<div class="field" style="flex:2;"><label class="field-label" for="editEvtTitle_' + eventId + '">Title <span class="req">*</span></label>' +
           '<input type="text" id="editEvtTitle_' + eventId + '" value="' + escapeHtml(evt.title) + '"></div>' +
@@ -5241,7 +5241,7 @@ function _mooseMeHtml(ev, st, mine) {
     }
     const canWithdraw = !st.past && (!st.closed || !isGoing);
     if (!canWithdraw) {
-      if (!st.past) html += '<div class="moose-me-sub" style="margin-top:10px;font-style:italic;">Sign-ups are closed — ask an admin if your plans change.</div>';
+      if (!st.past) html += '<div class="moose-me-sub" style="margin-top:10px;">Sign-ups are closed — ask an admin if your plans change.</div>';
     } else if (_mooseConfirmRemove) {
       html += '<div class="moose-me-actions"><span class="moose-me-sub" style="margin:0;">' + (other ? 'Take ' + escapeHtml(other) + ' off this event?' : 'Take yourself off this event?') + '</span>' +
         '<button class="moose-link ml-danger" onclick="removeMooseSignup(\'' + id + '\')">' + (other ? 'Yes, remove' : 'Yes, remove me') + '</button>' +
@@ -5261,7 +5261,7 @@ function _mooseMeHtml(ev, st, mine) {
     return html + '</div>';
   }
 
-  if (st.past) return '<div class="moose-me"><div class="moose-me-sub" style="margin:0;font-style:italic;">This event has passed.</div></div>';
+  if (st.past) return '<div class="moose-me"><div class="moose-me-sub" style="margin:0;">This event has passed.</div></div>';
   if (st.closed) return '<div class="moose-me"><div class="moose-me-head">Sign-ups are closed</div><div class="moose-me-sub">Ask an admin if you still want to come.</div></div>';
 
   // Signup form (new, or changing an existing signup). Changing a signup keeps its
@@ -5321,7 +5321,7 @@ function _mooseMeHtml(ev, st, mine) {
   } else if (!mine) {
     html += '<button class="btn btn-primary" id="mooseIntBtn" onclick="submitMooseSignup(\'' + id + '\',\'interest\')">' + (ev.interestOnly ? 'I’m interested' : 'Mark interest') + '</button>';
   }
-  html += '</div><div id="mooseEvtErr" style="display:none;font-family:\'Crimson Pro\',serif;font-size:14px;color:var(--red);margin-top:8px;"></div>';
+  html += '</div><div id="mooseEvtErr" style="display:none;font-family:var(--serif);font-size:14px;color:var(--red);margin-top:8px;"></div>';
   if (mine && !isGoing) html += '<div style="margin-top:12px;"><button class="moose-link" onclick="_mooseEditing=false;renderMooseEventSheet()">Cancel</button></div>';
   html += '</div>';
 

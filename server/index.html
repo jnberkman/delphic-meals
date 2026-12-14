@@ -258,27 +258,25 @@
   .spotup-modal-actions .btn { flex: 1; font-size: 12px; padding: 11px 16px; }
     
 
-  /* Sign-In Overlay */
-  /* App loading overlay */
-  #appLoading { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity .35s; }
+  /* Loading and sign-in */
+  #appLoading { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); transition: opacity .3s; }
   #appLoading.fade-out { opacity: 0; pointer-events: none; }
-  .app-loading-logo { font-family:var(--serif); font-size: 38px; font-weight: 600; color: var(--text-bright); line-height: 1.1; text-align: center; }
-  .app-loading-sub { font-family:var(--ui); font-size: 13px; color: var(--text-dim); }
-  /* Sign-in overlay */
-  .signin-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; display: flex; align-items: safe center; justify-content: center; overflow-y: auto; }
-  .signin-modal { text-align: center; padding: 48px 40px; max-width: 400px; width: 90%; }
-  .signin-logo { font-family:var(--serif); font-size: 42px; font-weight: 600; color: var(--text-bright); margin-bottom: 12px; line-height: 1.1; }
-  .signin-sub { font-family:var(--ui); font-size: 15px; color: var(--text-dim); margin-bottom: 32px; line-height: 1.5; }
-  .signin-error { font-size: 13px; color: var(--red); margin-top: 16px; font-family:var(--ui); line-height: 1.5; }
-  .signin-gsi { display: flex; justify-content: center; }
-  .google-signin-btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #3c4043; border: 1px solid #dadce0; border-radius: 4px; padding: 10px 20px; font-family:var(--ui); font-size: 14px; font-weight: 500; cursor: pointer; transition: box-shadow .15s, border-color .15s; white-space: nowrap; }
-  .google-signin-btn:hover { border-color: #bdc1c6; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .google-signin-btn:active { background: #f8f9fa; }
-  /* In-app browser warning */
-  .inapp-warn { background: #FFF8E7; border: 1px solid #E8A000; border-radius: 6px; padding: 14px 16px; margin-bottom: 20px; text-align: left; }
-  .inapp-warn-title { font-family:var(--ui); font-size: 10px; font-weight: 700; color: #8B5E00; margin-bottom: 8px; }
-  .inapp-warn-body { font-family:var(--ui); font-size: 15px; color: var(--text); line-height: 1.6; }
-  .inapp-warn-steps { font-family:var(--ui); font-size: 12px; font-weight: 500; color: #5A3D00; background: #FFE88A; border-radius: 4px; padding: 8px 12px; margin-top: 10px; text-align: center; }
+  .app-loading-club { font-family: var(--serif); font-size: 28px; font-weight: 600; }
+  .signin-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: safe center; justify-content: center; overflow-y: auto; background: var(--bg); }
+  .signin { width: 100%; max-width: 420px; padding: 48px 24px; }
+  .signin-club { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.2; }
+  .signin-lede { margin: 8px 0 24px; font-size: 17px; }
+  .signin-note { margin-bottom: 16px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius); font-size: 15px; }
+  .btn-google { width: 100%; background: #fff; color: #1f1f1f; border-color: var(--rule-strong); }
+  .btn-google:hover { background: var(--sunk); }
+  .signin-dim { margin-top: 12px; font-size: 15px; color: var(--dim); }
+  .signin-error { margin-top: 12px; font-size: 15px; color: var(--danger); }
+  .signin-alt { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .inline-field { display: flex; gap: 8px; }
+  .inline-field input { flex: 1; min-width: 0; }
+  #requestAccessSection { margin-top: 24px; }
+  #requestAccessSection .signin-dim:first-child { margin: 0 0 16px; }
+  #requestAccessSection .btn { margin-top: 12px; }
 
   /* Admin inner nav */
   .admin-nav { display: flex; gap: 2px; margin-bottom: 20px; border-bottom: 2px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -446,43 +444,42 @@
 </head>
 <body>
 
-<!-- ========== SIGN-IN OVERLAY ========== -->
 <!-- App-level loading screen (shown until session check completes) -->
 <div id="appLoading">
-  <div class="app-loading-logo">Delphic Club<br>Meal Sign-Ups</div>
-  <div class="spinner spinner-lg"></div>
-  <div class="app-loading-sub">Loading&hellip;</div>
+  <div class="app-loading-club">Delphic Club</div>
+  <div class="spinner" role="img" aria-label="Loading"></div>
 </div>
 
+<!-- ========== SIGN-IN ========== -->
 <div class="signin-overlay" id="signinOverlay">
-  <div class="signin-modal">
-    <div class="signin-logo">Delphic Club<br>Meal Sign-Ups</div>
+  <div class="signin">
+    <h1 class="signin-club">Delphic Club</h1>
+    <p class="signin-lede">Sign in with the Google account on the member list.</p>
     <!-- In-app browser warning (shown by JS when needed) -->
-    <div id="inAppWarning" class="inapp-warn" style="display:none;">
-      <div class="inapp-warn-title">Google sign-in is not available here</div>
-      <div class="inapp-warn-body">This browser (GroupMe, etc.) blocks Google Sign-In. Please open the link in <strong>Safari</strong> or <strong>Chrome</strong>.</div>
-      <div class="inapp-warn-steps">Tap &nbsp;&#8943;&nbsp; or &nbsp;&#8942;&nbsp; → <strong>Open in Browser</strong></div>
+    <div id="inAppWarning" class="signin-note" style="display:none;">
+      Google sign-in does not work in this app&rsquo;s browser. Open this page in Safari or Chrome. Tap &#8943; or &#8942;, then Open in Browser.
     </div>
-    <div class="signin-sub">Sign in with your approved Google account<br>to access meal sign-ups</div>
     <div class="signin-gsi" id="signinGsi">
-      <button class="google-signin-btn" onclick="signInWithGoogle()">
+      <button type="button" class="btn btn-google" onclick="signInWithGoogle()">
         <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink:0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
         Sign in with Google
       </button>
     </div>
-    <div id="signinLoading" style="display:none;margin-top:14px;font-family:var(--ui);font-size:14px;color:var(--text-dim);">Verifying your account&#8230;</div>
-    <div style="display:flex;align-items:center;gap:12px;margin:20px 0;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:11px;color:var(--text-dim);">or</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
-    <div style="display:flex;gap:8px;">
-      <input type="text" id="accessCodeInput" placeholder="Guest access code" style="flex:1;">
-      <button class="btn btn-secondary" style="width:auto;padding:13px 20px;" onclick="submitAccessCode()">Enter</button>
-    </div>
-    <div class="signin-error" id="signinError" style="display:none;"></div>
-    <div id="requestAccessSection" style="display:none;margin-top:16px;">
-      <div style="display:flex;align-items:center;gap:12px;margin:4px 0 16px;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:11px;color:var(--text-dim);">Request Access</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
-      <div style="font-size:13px;color:var(--text-dim);font-family:var(--ui);margin-bottom:12px;">Not a member yet? Submit a request and an admin will be notified.</div>
-      <input type="text" id="requestName" placeholder="Your full name" style="margin-bottom:8px;width:100%;box-sizing:border-box;">
-      <button class="btn btn-secondary" style="width:100%;" onclick="submitAccessRequest()">Request Access</button>
-      <div id="requestStatus" style="display:none;margin-top:12px;font-size:13px;font-family:var(--ui);"></div>
+    <p id="signinLoading" class="signin-dim" style="display:none;">Checking the member list&#8230;</p>
+    <p class="signin-error" id="signinError" role="alert" style="display:none;"></p>
+    <div class="signin-alt">
+      <label class="label" for="accessCodeInput">Guest code</label>
+      <div class="inline-field">
+        <input type="text" id="accessCodeInput" autocomplete="off" autocapitalize="off">
+        <button type="button" class="btn btn-secondary" onclick="submitAccessCode()">Enter</button>
+      </div>
+      <div id="requestAccessSection" style="display:none;">
+        <p class="signin-dim">Not on the list yet? Ask for access and an admin will review it.</p>
+        <label class="label" for="requestName">Your full name</label>
+        <input type="text" id="requestName" autocomplete="name">
+        <button type="button" class="btn btn-secondary btn-block" onclick="submitAccessRequest()">Request access</button>
+        <p id="requestStatus" class="signin-dim" style="display:none;"></p>
+      </div>
     </div>
   </div>
 </div>
@@ -1238,25 +1235,25 @@ async function handleGoogleSignIn(response) {
 async function submitAccessRequest() {
   const name = document.getElementById('requestName').value.trim();
   const statusEl = document.getElementById('requestStatus');
-  if (!name) { showToast('Enter your name', 'error'); return; }
+  if (!name) { showToast('Enter your full name.', 'error'); return; }
   try {
     const result = await apiCall('requestAccess', { email: pendingEmail, name });
     document.getElementById('requestAccessSection').style.display = 'none';
     document.getElementById('signinError').style.display = 'none';
     if (result.alreadyMember) {
       statusEl.style.color = 'var(--text-dim)';
-      statusEl.textContent = 'This email is already on the member list — try signing in again.';
+      statusEl.textContent = 'This email is already on the member list. Try signing in again.';
     } else if (result.alreadyPending) {
       statusEl.style.color = 'var(--text-dim)';
       statusEl.textContent = 'You already have a pending request. An admin will review it soon.';
     } else {
-      statusEl.style.color = 'var(--green)';
-      statusEl.textContent = 'Request sent! You\'ll receive an email when your account is approved.';
+      statusEl.style.color = 'var(--ink)';
+      statusEl.textContent = 'Request sent. You will get an email when an admin approves it.';
     }
     statusEl.style.display = 'block';
   } catch(e) {
     statusEl.style.color = 'var(--red)';
-    statusEl.textContent = 'Could not send request — try again.';
+    statusEl.textContent = 'Could not send the request. Try again.';
     statusEl.style.display = 'block';
   }
 }

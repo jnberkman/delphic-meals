@@ -1655,9 +1655,9 @@ let currentWeekData = null;
 // The one open inline editor (see editorFor), or null when no row is open.
 let editor = null;
 
+// Today at the club, in Eastern time, whatever the phone's time zone
 function todayISO() {
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
 
 function addDaysISO(iso, n) {
@@ -2278,10 +2278,12 @@ async function saveEditor() {
   if (!entries.length) return editorError('Sign-ups are closed for this day.');
 
   const savedGuests = editor.saved ? editor.saved.guests : [];
-  if (guests.length && guests.join('\n') !== savedGuests.join('\n')) {
+  // Ask only about plates this save adds; renaming or removing a guest costs nothing new
+  const added = guests.length - savedGuests.length;
+  if (added > 0) {
     const ok = await askConfirm({
-      title: 'Add ' + guests.length + (guests.length === 1 ? ' guest' : ' guests') + ' at $' + GUEST_PLATE_PRICE + ' each?',
-      body: 'You agree to pay $' + guestCost(guests.length) + ' to delphicclubtreasurer@gmail.com.',
+      title: 'Add ' + added + (added === 1 ? ' guest' : ' guests') + ' at $' + GUEST_PLATE_PRICE + ' each?',
+      body: 'You agree to pay $' + guestCost(added) + ' to delphicclubtreasurer@gmail.com.',
       confirmLabel: editor.saved ? 'Save changes' : 'Sign up'
     });
     if (!ok || !editor) return;

@@ -223,8 +223,7 @@
   .spotup-modal { width: min(440px, 100%); padding: 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 16px 48px rgba(31,29,26,.2); }
   .spotup-modal-title { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.3; }
   .spotup-modal-sub { margin: 4px 0 16px; font-size: 15px; color: var(--dim); }
-  .spotup-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 12px; }
-  .spotup-modal-actions .btn:first-child { margin-right: auto; }
+  .spotup-modal-actions { display: flex; flex-direction: column-reverse; gap: 8px; }
   .admin-day-card textarea { min-height: 48px; font-size: 13px; resize: vertical; margin-bottom: 0; }
 
   /* Member row */
@@ -1418,7 +1417,22 @@ function applyWeekCaps(week) {
   caps.guestLimitPerSignup = parseInt(week.caps.guestLimitPerSignup || 0, 10) || 0;
 }
 
+// Spot-ups can be switched off in admin settings; every signed-in start reads the switch.
+async function loadSpotUpSetting() {
+  try {
+    const res = await apiCall('getSettings');
+    const settings = res.settings || {};
+    setCache('settings', settings);
+    const on = settings.spotUpEnabled !== false && String(settings.spotUpEnabled).toUpperCase() !== 'FALSE';
+    if (on === spotUpEnabled) return;
+    spotUpEnabled = on;
+    if (currentWeekData) renderMeals();
+    if (rosterWeek) renderRoster();
+  } catch (e) {}
+}
+
 function refreshSignedInWeeks() {
+  loadSpotUpSetting();
   weekCacheTs = {};
   const weekInput = document.getElementById('weekSelect');
   if (weekInput && weekInput.value) loadWeekData();
@@ -1874,8 +1888,14 @@ function canExpand(v) {
   return (v.open && !v.full) || v.offered.length > 0;
 }
 
+// dayView for the Meals tab. With spot-ups switched off, offered spots go through the club chat.
+function mealsView(week, dayIdx, name, today) {
+  const v = dayView(week, dayIdx, name, today);
+  if (!spotUpEnabled) v.offered = [];
+  return v;
+}
 function viewFor(dayIdx) {
-  return currentWeekData ? dayView(currentWeekData, dayIdx, profile().name, todayISO()) : null;
+  return currentWeekData ? mealsView(currentWeekData, dayIdx, profile().name, todayISO()) : null;
 }
 
 function statusHtml(v) {
@@ -1928,7 +1948,7 @@ function renderMeals(message) {
   renderWeekBar('weekRange', 'weekToggle', week.monday);
   const p = profile();
   const today = todayISO();
-  const views = (week.config || []).map((d, i) => (d.enabled ? dayView(week, i, p.name, today) : null)).filter(Boolean);
+  const views = (week.config || []).map((d, i) => (d.enabled ? mealsView(week, i, p.name, today) : null)).filter(Boolean);
   if (editor && !views.some(v => v.idx === editor.dayIdx && canExpand(v))) editor = null;
 
   // Re-rendering replaces the inputs; keep focus and caret where the member left them
@@ -2742,7 +2762,8 @@ async function toggleServed(dayIdx, name, time, box) {
 function openAdminSwapModal(monday, dayIdx, name, time, spotStatus, origName) {
   const overlay = document.getElementById('spotupOverlay');
   document.getElementById('spotupModalTitle').textContent = 'Reassign ' + name + '’s spot';
-  document.getElementById('spotupModalSub').textContent = origName ? 'Originally ' + origName + '’s.' : rosterMeal(dayIdx) + ' at ' + time + '.';
+  document.getElementById('spotupModalSub').textContent = rosterMeal(dayIdx) + ' at ' + time +
+    (origName && !sameName(origName, name) ? ', originally ' + origName + '’s.' : '.');
   document.getElementById('spotupModalBody').innerHTML =
     '<div class="field">' +
       '<label class="field-label" for="adminSwapNameInput">New name</label>' +

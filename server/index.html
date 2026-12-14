@@ -855,6 +855,228 @@ const SCRIPT_URL = (window.location.hostname === 'localhost' || window.location.
   ? window.location.origin
   : 'https://meals.delphicclub.org';
 
+// <member-model>
+// The member week model: pure functions and constants, no DOM.
+// server/test/memberUi.test.js runs this block in a vm context.
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
+const DEFAULT_MEALS = ['Lunch','Lunch','Lunch','Dinner','Lunch'];
+const CATEGORIES = ['No Dietary Restrictions','Vegan','Vegetarian','Gluten-Free','Allergies','No Pork','No Beef'];
+// Lunch time slots: `time` is the stored signup value, `cap` the key in week caps.
+const LUNCH_SLOTS = [
+  { time: '11:30 AM', cap: 'slot1130', input: 'cap1130', label: '11:30 AM–12:00 PM', short: '11:30–12 PM' },
+  { time: '12:00 PM', cap: 'slot12',   input: 'cap12',   label: '12:00–12:30 PM',    short: '12–12:30 PM' },
+  { time: '12:30 PM', cap: 'slot1230', input: 'cap1230', label: '12:30–1:00 PM',     short: '12:30–1 PM' },
+  { time: '1:00 PM',  cap: 'slot1',    input: 'cap1',    label: '1:00–1:30 PM',      short: '1–1:30 PM' },
+  { time: '1:30 PM',  cap: 'slot130',  input: 'cap130',  label: '1:30–2:00 PM',      short: '1:30–2 PM' }
+];
+const DEFAULT_TIMES = { Lunch: LUNCH_SLOTS.map(sl => sl.time), Dinner: ['7:30 PM'], Brunch: ['12:00 PM'] };
+const GUEST_PLATE_PRICE = 20;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function lunchSlot(time) {
+  return LUNCH_SLOTS.find(sl => sl.time === time) || null;
+}
+
+// Display label for a slot time; non-lunch times (dinner, brunch, custom) show as-is.
+function slotLabel(time, day, short) {
+  const isLunch = !day || day.meal === 'Lunch' || day.functionsAs === 'Lunch';
+  const sl = isLunch ? lunchSlot(time) : null;
+  return sl ? (short ? sl.short : sl.label) : (time || '');
+}
+
+function normalizeGuestNames(guests) {
+  if (!guests) return [];
+  const list = Array.isArray(guests) ? guests : String(guests).split(',');
+  return list.map(g => String(g || '').trim()).filter(Boolean);
+}
+
+function signupPartySize(signup) {
+  return 1 + normalizeGuestNames(signup && signup.guests).length;
+}
+
+function signupGroupSize(signups) {
+  return (signups || []).reduce((total, signup) => total + signupPartySize(signup), 0);
+}
+
+function slotMatchesSignup(signup, slot) {
+  const t = ((signup && signup.time) || '').toString();
+  if (t.indexOf('1899') !== -1 || t.indexOf('GMT') !== -1) {
+    try {
+      const d = new Date(t); const h = d.getHours(); const m = d.getMinutes();
+      if (slot === '11:30 AM') return h === 11 && m === 30;
+      if (slot === '12:00 PM') return (h === 12 || h === 0) && m < 30;
+      if (slot === '12:30 PM') return (h === 12 || h === 0) && m >= 30;
+      if (slot === '1:00 PM') return (h === 13 || h === 1) && m < 30;
+      if (slot === '1:30 PM') return (h === 13 || h === 1) && m >= 30;
+      if (slot === '7:30 PM') return h === 19;
+    } catch(e) {}
+  }
+  return t === slot || t.includes(slot);
+}
+
+function isWeekFrozen(weekData) {
+  return !!(weekData && weekData.freezeAt && Date.now() >= Date.parse(weekData.freezeAt));
+}
+
+function isDayReopened(day) {
+  return !!(day && day.reopenSignups === true);
+}
+
+function isDayOpenForSignups(weekData, dayIdx) {
+  const day = weekData && weekData.config && weekData.config[dayIdx];
+  if (day && day.enabled === false) return false;
+  if (!isWeekFrozen(weekData)) return true;
+  return isDayReopened(day);
+}
+
+function getDayTimes(day) {
+  if (day.slots && day.slots.length > 0) {
+    const times = day.slots.map(s => s.time).filter(t => t && t.trim());
+    if (times.length > 0) return times;
+  }
+  var key = day.meal;
+  if (!DEFAULT_TIMES[key] && day.functionsAs) key = day.functionsAs;
+  return DEFAULT_TIMES[key] || ['12:00 PM'];
+}
+
+// Seats in one slot: a custom slot cap, else the week's lunch or dinner cap.
+function slotCap(day, time, weekCaps) {
+  const src = weekCaps || {};
+  const custom = day && day.slots ? day.slots.find(x => x.time === time) : null;
+  if (custom && custom.cap != null) return custom.cap;
+  const sl = lunchSlot(time);
+  if (sl) return src[sl.cap] || 35;
+  return src.dinner || 90;
+}
+
+function sameName(a, b) {
+  return !!a && !!b && String(a).toLowerCase().trim() === String(b).toLowerCase().trim();
+}
+
+// The member's own signup that day: their name on the row, whatever its spot-up state.
+function myMeal(week, dayIdx, name) {
+  const rows = (week && week.signups && week.signups[dayIdx]) || [];
+  return rows.find(s => sameName(s.name, name)) || null;
+}
+
+// Spots other members have offered that day, oldest first as the server lists them.
+function offeredSpots(week, dayIdx, name) {
+  const rows = (week && week.signups && week.signups[dayIdx]) || [];
+  return rows
+    .filter(s => s.spotUpStatus === 'spotup' && !sameName(s.name, name))
+    .map(s => ({ time: s.time, origName: s.name }));
+}
+
+// Everything a day row shows, derived from the week. `today` is YYYY-MM-DD.
+function dayView(week, dayIdx, name, today) {
+  const day = week.config[dayIdx];
+  const times = getDayTimes(day);
+  const rows = (week.signups && week.signups[dayIdx]) || [];
+  const seats = week.seats ? (week.seats[dayIdx] || {}) : null;
+  const taken = time => {
+    if (seats) return times.length === 1 ? Object.keys(seats).reduce((n, t) => n + (seats[t] || 0), 0) : (seats[time] || 0);
+    return signupGroupSize(times.length === 1 ? rows : rows.filter(s => slotMatchesSignup(s, time)));
+  };
+  const slots = times.map(time => {
+    const cap = slotCap(day, time, week.caps);
+    return { time, cap, left: Math.max(0, cap - taken(time)) };
+  });
+  const past = !!today && day.date < today;
+  return {
+    idx: dayIdx,
+    day,
+    times,
+    slots,
+    seatsLeft: slots.reduce((n, s) => n + s.left, 0),
+    full: slots.every(s => s.left <= 0),
+    past,
+    isToday: day.date === today,
+    open: !past && isDayOpenForSignups(week, dayIdx),
+    mine: myMeal(week, dayIdx, name),
+    offered: past ? [] : offeredSpots(week, dayIdx, name)
+  };
+}
+
+// A fresh inline editor for one day. `base` is the draft as opened, so isDirty can compare.
+function editorFor(week, dayIdx, profile) {
+  const times = getDayTimes(week.config[dayIdx]);
+  const mine = myMeal(week, dayIdx, profile.name);
+  const saved = mine ? {
+    time: times.find(t => slotMatchesSignup(mine, t)) || mine.time,
+    early: !!mine.early,
+    guests: normalizeGuestNames(mine.guests),
+    notes: mine.notes || ''
+  } : null;
+  const base = {
+    time: saved ? saved.time : (times.length === 1 ? times[0] : null),
+    early: saved ? saved.early : false,
+    accommodations: profile.allergies || '',
+    guests: saved ? saved.guests : []
+  };
+  return Object.assign({ dayIdx, saved, alsoDays: [], optionsOpen: false, error: '', base }, base, { guests: base.guests.slice() });
+}
+
+// Choosing the selected time again clears it.
+function chooseTime(editor, time) {
+  return Object.assign({}, editor, { time: editor.time === time ? null : time, error: '' });
+}
+
+function isDirty(editor) {
+  const b = editor.base;
+  return editor.time !== b.time ||
+    editor.early !== b.early ||
+    editor.accommodations.trim() !== b.accommodations.trim() ||
+    editor.guests.join('\n') !== b.guests.join('\n') ||
+    editor.alsoDays.length > 0;
+}
+
+// The time a repeat signup uses on another day: the same time, else that day's only time.
+function repeatTime(day, time) {
+  const times = getDayTimes(day);
+  if (time && times.indexOf(time) !== -1) return time;
+  return times.length === 1 ? times[0] : null;
+}
+
+// addSignups entries for the editor's day plus each repeat day that is open and not already mine.
+function editorEntries(editor, week, profile) {
+  const entries = [];
+  [editor.dayIdx].concat(editor.alsoDays).forEach(i => {
+    const day = week.config[i];
+    const main = i === editor.dayIdx;
+    if (!day || !isDayOpenForSignups(week, i)) return;
+    if (!main && myMeal(week, i, profile.name)) return;
+    const time = main ? editor.time : repeatTime(day, editor.time);
+    if (!time) return;
+    entries.push({
+      dayIndex: i, day: day.day, date: day.date, meal: day.meal, time,
+      name: profile.name, diet: profile.diet || 'No Dietary Restrictions',
+      allergies: editor.accommodations.trim(), early: !!editor.early,
+      notes: main && editor.saved ? editor.saved.notes : '',
+      guests: main ? normalizeGuestNames(editor.guests) : [],
+      gradGasman: !!profile.gradGasman
+    });
+  });
+  return entries;
+}
+
+function guestCost(n) {
+  return n * GUEST_PLATE_PRICE;
+}
+
+// "December 14–18", or "December 28–January 1" across a month.
+function weekRangeLabel(monday) {
+  const [y, m, d] = monday.split('-').map(Number);
+  const fri = new Date(Date.UTC(y, m - 1, d + 4));
+  const fm = fri.getUTCMonth();
+  return MONTHS[m - 1] + ' ' + d + '–' + (fm === m - 1 ? '' : MONTHS[fm] + ' ') + fri.getUTCDate();
+}
+// </member-model>
+
+// Seats in a slot under the caps the page last loaded
+function getCapForSlot(slot, dayConfig) {
+  return slotCap(dayConfig, slot, caps);
+}
+
 // =============================================
 //  AUTH
 // =============================================
@@ -1285,29 +1507,7 @@ function refreshSignedInWeeks() {
   if (viewInput && viewInput.value) loadViewData();
 }
 
-const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
-const DEFAULT_MEALS = ['Lunch','Lunch','Lunch','Dinner','Lunch'];
-const CATEGORIES = ['No Dietary Restrictions','Vegan','Vegetarian','Gluten-Free','Allergies','No Pork','No Beef'];
-// Lunch time slots: `time` is the stored signup value, `cap` the key in week caps.
-const LUNCH_SLOTS = [
-  { time: '11:30 AM', cap: 'slot1130', input: 'cap1130', label: '11:30 AM\u201312:00 PM', short: '11:30\u201312 PM' },
-  { time: '12:00 PM', cap: 'slot12',   input: 'cap12',   label: '12:00\u201312:30 PM',    short: '12\u201312:30 PM' },
-  { time: '12:30 PM', cap: 'slot1230', input: 'cap1230', label: '12:30\u20131:00 PM',     short: '12:30\u20131 PM' },
-  { time: '1:00 PM',  cap: 'slot1',    input: 'cap1',    label: '1:00\u20131:30 PM',      short: '1\u20131:30 PM' },
-  { time: '1:30 PM',  cap: 'slot130',  input: 'cap130',  label: '1:30\u20132:00 PM',      short: '1:30\u20132 PM' }
-];
-const DEFAULT_TIMES = { Lunch: LUNCH_SLOTS.map(sl => sl.time), Dinner: ['7:30 PM'], Brunch: ['12:00 PM'] };
 
-function lunchSlot(time) {
-  return LUNCH_SLOTS.find(sl => sl.time === time) || null;
-}
-
-// Display label for a slot time; non-lunch times (dinner, brunch, custom) show as-is.
-function slotLabel(time, day, short) {
-  const isLunch = !day || day.meal === 'Lunch' || day.functionsAs === 'Lunch';
-  const sl = isLunch ? lunchSlot(time) : null;
-  return sl ? (short ? sl.short : sl.label) : (time || '');
-}
 
 function applyLunchCaps(src) {
   LUNCH_SLOTS.forEach(sl => { caps[sl.cap] = (src && src[sl.cap]) || 35; });
@@ -1321,19 +1521,8 @@ function escapeHtml(str) {
   return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-function normalizeGuestNames(guests) {
-  if (!guests) return [];
-  const list = Array.isArray(guests) ? guests : String(guests).split(',');
-  return list.map(g => String(g || '').trim()).filter(Boolean);
-}
 
-function signupPartySize(signup) {
-  return 1 + normalizeGuestNames(signup && signup.guests).length;
-}
 
-function signupGroupSize(signups) {
-  return (signups || []).reduce((total, signup) => total + signupPartySize(signup), 0);
-}
 
 function getGuestLimitPerSignup(weekData) {
   const sourceCaps = (weekData && weekData.caps) || caps;
@@ -1345,25 +1534,7 @@ function getEntryGuestCount(entries) {
   return (entries || []).reduce((total, entry) => total + normalizeGuestNames(entry.guests).length, 0);
 }
 
-function slotMatchesSignup(signup, slot) {
-  const t = ((signup && signup.time) || '').toString();
-  if (t.indexOf('1899') !== -1 || t.indexOf('GMT') !== -1) {
-    try {
-      const d = new Date(t); const h = d.getHours(); const m = d.getMinutes();
-      if (slot === '11:30 AM') return h === 11 && m === 30;
-      if (slot === '12:00 PM') return (h === 12 || h === 0) && m < 30;
-      if (slot === '12:30 PM') return (h === 12 || h === 0) && m >= 30;
-      if (slot === '1:00 PM') return (h === 13 || h === 1) && m < 30;
-      if (slot === '1:30 PM') return (h === 13 || h === 1) && m >= 30;
-      if (slot === '7:30 PM') return h === 19;
-    } catch(e) {}
-  }
-  return t === slot || t.includes(slot);
-}
 
-function isWeekFrozen(weekData) {
-  return !!(weekData && weekData.freezeAt && Date.now() >= Date.parse(weekData.freezeAt));
-}
 
 function formatFreezeAt(iso) {
   const fd = new Date(iso);
@@ -1372,16 +1543,7 @@ function formatFreezeAt(iso) {
     + ' at ' + fd.toLocaleTimeString('en-US', Object.assign({ hour: 'numeric', minute: '2-digit' }, opts)) + ' ET';
 }
 
-function isDayReopened(day) {
-  return !!(day && day.reopenSignups === true);
-}
 
-function isDayOpenForSignups(weekData, dayIdx) {
-  const day = weekData && weekData.config && weekData.config[dayIdx];
-  if (day && day.enabled === false) return false;
-  if (!isWeekFrozen(weekData)) return true;
-  return isDayReopened(day);
-}
 
 let _scrollLockCount = 0;
 function lockScroll() { _scrollLockCount++; document.body.style.overflow = 'hidden'; }
@@ -1537,25 +1699,7 @@ function cancelMySignup(monday, dayIdx, name, time) {
   }, 3400);
 }
 
-function getDayTimes(day) {
-  if (day.slots && day.slots.length > 0) {
-    const times = day.slots.map(s => s.time).filter(t => t && t.trim());
-    if (times.length > 0) return times;
-  }
-  var key = day.meal;
-  if (!DEFAULT_TIMES[key] && day.functionsAs) key = day.functionsAs;
-  return DEFAULT_TIMES[key] || ['12:00 PM'];
-}
 
-function getCapForSlot(slot, dayConfig) {
-  if (dayConfig && dayConfig.slots) {
-    const s = dayConfig.slots.find(x => x.time === slot);
-    if (s && s.cap != null) return s.cap;
-  }
-  const sl = lunchSlot(slot);
-  if (sl) return caps[sl.cap];
-  return caps.dinner;
-}
 
 function saveCaps() {
   LUNCH_SLOTS.forEach(sl => { caps[sl.cap] = parseInt(document.getElementById(sl.input).value) || 35; });

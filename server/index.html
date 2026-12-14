@@ -200,25 +200,12 @@
   .setting-desc { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
   .setting-row input[type="number"] { width: 72px; text-align: center; font-size: 14px; }
 
-  .info-banner { background: #5B8DEF08; border: 1px solid #5B8DEF20; border-radius: 4px; padding: 14px 18px; font-family:var(--ui); font-size: 14px; color: #3B6BC4; margin-bottom: 20px; line-height: 1.5; }
-  .menu-display { background: var(--surface2); border-radius: 4px; padding: 12px 16px; margin-bottom: 16px; font-family:var(--ui); font-size: 14px; line-height: 1.6; color: var(--text-dim); border-left: 2px solid var(--accent-muted); }
-  .menu-display strong { color: var(--text-bright); }
+  .info-banner { margin-bottom: 16px; font-size: 15px; color: var(--dim); }
 
-  .signup-list { margin-top: 6px; }
-  .signup-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 3px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 5px; font-size: 13px; }
-  .signup-item .name { font-family:var(--ui); font-weight: 600; font-size: 15px; }
-  .signup-item .meta { color: var(--text-dim); font-size: 12px; }
-  .guest-section-label { font-size: 11px; font-weight: 600; color: var(--text-dim); margin: 10px 0 4px; }
-  .guest-display-item { display: flex; align-items: baseline; gap: 5px; padding: 7px 12px; border-radius: 3px; background: #5B8DEF08; border: 1px solid #5B8DEF20; margin-bottom: 5px; font-size: 13px; }
-  .guest-display-item .guest-name { font-family:var(--ui); font-weight: 600; font-size: 15px; color: var(--text-bright); }
-  .guest-display-item .guest-host { color: var(--text-dim); font-size: 12px; }
-  .remove-btn { background: none; border: none; color: var(--red); cursor: pointer; font-size: 16px; padding: 0 4px; opacity: .6; transition: opacity .2s; }
-  .remove-btn:hover { opacity: 1; }
+  .remove-btn { display: inline-flex; align-items: center; justify-content: center; min-width: var(--control); min-height: var(--control); background: none; border: 0; border-radius: var(--radius); color: var(--danger); font-size: 17px; cursor: pointer; }
+  .remove-btn:hover { background: var(--sunk); }
 
-  .tag { display: inline-block; padding: 2px 10px; border-radius: 2px; font-size: 10px; font-weight: 500; }
-  .tag-green { background: #3D7A4E12; color: var(--green); }
-  .tag-orange { background: #B07A2A12; color: var(--orange); }
-  .tag-red { background: #B1424212; color: var(--red); }
+  .tag { font-size: 13px; font-weight: 600; color: var(--dim); }
 
   .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--rule); border-top-color: var(--action); border-radius: 50%; animation: spin .6s linear infinite; }
   .spinner-sm { width: 14px; height: 14px; border-width: 2px; }
@@ -228,65 +215,16 @@
 
 
 
-  /* Spot Up styles */
-  .spotup-badge { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 9px; font-weight: 700; background: #E65100; color: #fff; margin-left: 6px; vertical-align: middle; }
-  .spotup-claimed-badge { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 9px; font-weight: 700; background: var(--green); color: #fff; margin-left: 6px; vertical-align: middle; }
-  .signup-item.spotup-item { border-color: #E6510040; background: #FFF3E0; border-left: 3px solid #E65100; }
-  .signup-item.claimed-item { border-color: #3D7A4E40; background: #E8F5E9; border-left: 3px solid var(--green); }
-  .spotup-claim-btn { background: #E65100; color: #fff; border: none; border-radius: 3px; padding: 6px 14px; font-family:var(--ui); font-size: 11px; font-weight: 500; cursor: pointer; transition: all .2s; }
-  .spotup-claim-btn:hover { background: #BF360C; }
-  .spotup-action-btn { background: none; border: 1px solid var(--border); border-radius: 3px; padding: 4px 10px; font-family:var(--ui); font-size: 10px; font-weight: 500; cursor: pointer; color: var(--text-dim); transition: all .2s; margin-left: 4px; }
-  .spotup-action-btn:hover { border-color: var(--accent-muted); color: var(--accent); }
-  .signup-item.can-spotup { cursor: pointer; transition: opacity .15s; }
-  .signup-item.can-spotup:hover { opacity: .8; }
 
-  /* Served / arrived tracking (admin only) */
-  .served-check { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; border: 1.5px solid var(--border); border-radius: 3px; cursor: pointer; flex-shrink: 0; margin-right: 10px; transition: all .2s; background: var(--surface); position: relative; }
-  .served-check:checked { background: var(--green); border-color: var(--green); }
-  .served-check:checked::after { content: ''; position: absolute; left: 3px; top: 0; width: 5px; height: 9px; border: 2px solid #fff; border-top: none; border-left: none; transform: rotate(45deg); }
-  .signup-item.served-item { opacity: .6; }
-  .signup-item.served-item .name { text-decoration: line-through; }
 
   /* Spot Up Modal */
-  .spotup-overlay { position: fixed; inset: 0; background: rgba(26,26,26,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
-  .spotup-overlay.show { opacity: 1; pointer-events: auto; }
-  .spotup-modal { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 32px 28px 28px; max-width: 380px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.08); transform: scale(.92) translateY(12px); transition: transform .4s cubic-bezier(.36,.66,.04,1); }
-  .spotup-overlay.show .spotup-modal { transform: scale(1) translateY(0); }
-  .spotup-modal-title { font-family:var(--serif); font-size: 22px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
-  .spotup-modal-sub { font-family:var(--ui); font-size: 14px; color: var(--text-dim); margin-bottom: 16px; }
-  .spotup-modal-actions { display: flex; gap: 8px; margin-top: 16px; }
-  .spotup-modal-actions .btn { flex: 1; font-size: 12px; padding: 11px 16px; }
-    
-
-  /* Loading and sign-in */
-  #appLoading { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); transition: opacity .3s; }
-  #appLoading.fade-out { opacity: 0; pointer-events: none; }
-  .app-loading-club { font-family: var(--serif); font-size: 28px; font-weight: 600; }
-  .signin-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: safe center; justify-content: center; overflow-y: auto; background: var(--bg); }
-  .signin { width: 100%; max-width: 420px; padding: 48px 24px; }
-  .signin-club { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.2; }
-  .signin-lede { margin: 8px 0 24px; font-size: 17px; }
-  .signin-note { margin-bottom: 16px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius); font-size: 15px; }
-  .btn-google { width: 100%; background: #fff; color: #1f1f1f; border-color: var(--rule-strong); }
-  .btn-google:hover { background: var(--sunk); }
-  .signin-dim { margin-top: 12px; font-size: 15px; color: var(--dim); }
-  .signin-error { margin-top: 12px; font-size: 15px; color: var(--danger); }
-  .signin-alt { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
-  .inline-field { display: flex; gap: 8px; }
-  .inline-field input { flex: 1; min-width: 0; }
-  #requestAccessSection { margin-top: 24px; }
-  #requestAccessSection .signin-dim:first-child { margin: 0 0 16px; }
-  #requestAccessSection .btn { margin-top: 12px; }
-
-  /* Admin inner nav */
-  .admin-nav { display: flex; gap: 2px; margin-bottom: 20px; border-bottom: 2px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .admin-nav-btn { background: none; border: none; font-family:var(--ui); font-size: 13px; font-weight: 500; color: var(--text-dim); cursor: pointer; padding: 9px 18px; border-radius: 4px 4px 0 0; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color .15s; white-space: nowrap; }
-  .admin-nav-btn:hover { color: var(--text); background: var(--surface2); }
-  .admin-nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-  /* Admin day card */
-  .admin-day-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; background: var(--surface2); transition: opacity .15s; }
-  .admin-day-card.disabled { opacity: .45; }
+  .spotup-overlay { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(31,29,26,.45); }
+  .spotup-overlay.show { display: flex; }
+  .spotup-modal { width: min(440px, 100%); padding: 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 16px 48px rgba(31,29,26,.2); }
+  .spotup-modal-title { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .spotup-modal-sub { margin: 4px 0 16px; font-size: 15px; color: var(--dim); }
+  .spotup-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 12px; }
+  .spotup-modal-actions .btn:first-child { margin-right: auto; }
   .admin-day-card textarea { min-height: 48px; font-size: 13px; resize: vertical; margin-bottom: 0; }
 
   /* Member row */
@@ -298,43 +236,50 @@
     .admin-nav-btn { padding: 8px 12px; font-size: 12px; }
   }
 
-  /* ── Desktop horizontal view (≥900px) ── */
+  /* Roster */
+  .roster-nav { margin: 8px 0 16px; }
+  .r-day { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .r-head { display: flex; flex-direction: column; gap: 2px; padding: 16px; }
+  .r-head .day-menu { display: block; overflow: visible; }
+  .r-slot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 16px 8px; border-top: 1px solid var(--rule); font-size: 15px; font-weight: 600; }
+  .r-count { font-weight: 400; color: var(--dim); white-space: nowrap; }
+  .r-list { list-style: none; }
+  .r-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: var(--control); padding: 8px 16px; border-top: 1px solid var(--rule); }
+  .r-row.is-mine { box-shadow: inset 3px 0 0 var(--action); }
+  .r-row.is-mine .r-name { font-weight: 600; }
+  .r-row.is-served .r-name { color: var(--dim); text-decoration: line-through; }
+  .r-text { display: flex; flex-direction: column; flex: 1 1 140px; min-width: 0; }
+  .r-name { font-size: 17px; overflow-wrap: anywhere; }
+  .r-meta { font-size: 15px; color: var(--dim); overflow-wrap: anywhere; }
+  .r-flag { color: var(--action); font-weight: 600; }
+  .r-acts { display: flex; align-items: center; justify-content: flex-end; gap: 4px 16px; margin-left: auto; }
+  .r-served { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--action); cursor: pointer; }
+  .r-remove { display: inline-flex; align-items: center; justify-content: center; width: var(--control); height: var(--control); margin-right: -12px; background: none; border: 0; border-radius: var(--radius); color: var(--dim); cursor: pointer; }
+  .r-remove:hover { color: var(--danger); background: var(--sunk); }
+  .r-group { padding: 12px 16px 4px; border-top: 1px solid var(--rule); font-size: 13px; font-weight: 600; color: var(--dim); }
+  .r-empty { padding: 0 16px 16px; font-size: 15px; color: var(--dim); }
+  .r-foot { margin-top: 16px; }
+  .r-add { padding: 0 16px 8px; border-top: 1px solid var(--rule); }
+  .r-add-form { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+  .r-add-actions { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 599px) {
+    .r-day { margin: 0 -16px; border-left: 0; border-right: 0; border-radius: 0; }
+  }
   @media (min-width: 900px) {
     .app.view-wide { max-width: min(calc(100vw - 48px), 1400px); }
-    .view-day-grid { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,.05); }
-    .view-day-col { flex: 1; min-width: 0; border-right: 1px solid var(--border); display: flex; flex-direction: column; }
-    .view-day-col:last-child { border-right: none; }
-    .view-day-col-header { padding: 13px 14px 11px; background: var(--surface2); border-bottom: 1px solid var(--border); }
-    .view-day-col-dayname { font-family:var(--serif); font-size: 17px; font-weight: 600; color: var(--text-bright); line-height: 1.1; }
-    .view-day-col-meal { font-size: 9px; font-weight: 500; color: var(--accent); margin-top: 2px; }
-    .view-day-col-date { font-size: 11px; color: var(--text-dim); margin-top: 3px; }
-    .view-day-col-count { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px; margin-top: 6px; }
-    .view-day-col-menu { font-family:var(--ui); font-size: 11px; color: var(--text-dim); margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .view-day-col-body { padding: 10px 12px; flex: 1; }
-    .view-col-slot-label { font-size: 9px; font-weight: 700; color: #5B8DEF; margin: 10px 0 4px; padding-bottom: 3px; border-bottom: 1px solid #5B8DEF28; }
-    .view-col-slot-label:first-child { margin-top: 0; }
-    .view-col-name { font-family:var(--ui); font-size: 14px; color: var(--text-bright); padding: 2px 0; line-height: 1.3; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .view-col-name .vn { min-width: 0; word-break: break-word; }
-    .view-col-name .vtag { font-family:var(--ui); font-size: 9px; font-weight: 600; color: var(--text-dim); flex-shrink: 0; white-space: nowrap; }
-    .view-col-name.vn-mine .vn { font-weight: 700; color: var(--accent); }
-    .view-col-name.vn-grad .vn { font-weight: 800; color: #8B6914; }
-    .view-col-name.vn-spotted .vn { text-decoration: line-through; opacity: .45; }
-    .view-col-name.vn-claimed .vn { color: var(--green); font-weight: 600; }
-    .view-col-name.vn-early { background: #E3F2FD; border-left: 2px solid #1E88E5; padding-left: 4px; border-radius: 2px; }
-    .view-col-served-cb { appearance: none; -webkit-appearance: none; width: 13px; height: 13px; border: 1.5px solid var(--border); border-radius: 2px; cursor: pointer; flex-shrink: 0; transition: all .15s; background: var(--surface); position: relative; }
-    .view-col-served-cb:checked { background: var(--green); border-color: var(--green); }
-    .view-col-served-cb:checked::after { content: ''; position: absolute; left: 2px; top: -1px; width: 4px; height: 7px; border: 2px solid #fff; border-top: none; border-left: none; transform: rotate(45deg); }
-    .view-col-name.vn-served .vn { text-decoration: line-through; opacity: .5; }
-    .view-col-no-sups { font-family:var(--ui); font-size: 13px; color: var(--text-dim); padding: 4px 0; }
-    .vn-entry-wrap { border-radius: 3px; margin: 1px 0; }
-    .vn-entry-wrap.vn-flagged { border: 1px solid #CE93D8; padding: 2px 5px 4px; margin: 2px 0 4px; background: #FDF8FF; }
-    .vn-entry-wrap.vn-clickable { cursor: pointer; }
-    .vn-entry-wrap.vn-clickable:hover { background: rgba(0,0,0,.05); }
-    .vn-entry-wrap.vn-flagged.vn-clickable:hover { background: #EEE0F5; }
-    .vn-admin-note { font-family:var(--ui); font-size: 9px; font-weight: 600; color: #4A148C; white-space: normal; word-break: break-word; }
-    .vn-admin-notes-text { font-family:var(--ui); font-size: 11px; color: var(--text-dim); margin: 1px 0 0; padding-left: 1px; }
-    .vn-compact-claim { font-family:var(--ui); font-size: 9px; font-weight: 600; color: var(--green); background: none; border: 1px solid var(--green); border-radius: 2px; padding: 1px 7px; cursor: pointer; display: inline-block; margin: 2px 0 1px; }
-    .vn-compact-claim:hover { background: var(--green); color: #fff; }
+    .roster-grid { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+    .roster-grid .r-day { background: none; border: 0; border-radius: 0; }
+    .roster-grid .r-day + .r-day { border-left: 1px solid var(--rule); }
+    .roster-grid .r-head { padding: 16px 12px; }
+    .roster-grid .r-slot, .roster-grid .r-row, .roster-grid .r-group, .roster-grid .r-empty, .roster-grid .r-add { padding-left: 12px; padding-right: 12px; }
+    .roster-grid .r-slot { flex-wrap: wrap; gap: 0 8px; }
+    .roster-grid .r-row { min-height: 40px; padding-top: 6px; padding-bottom: 6px; gap: 4px 8px; }
+    .roster-grid .r-name { font-size: 15px; }
+    .roster-grid .r-meta { font-size: 13px; }
+    .roster-grid .r-text { flex-basis: 96px; }
+    .roster-grid .r-acts { gap: 4px 12px; }
+    .roster-grid .r-remove { margin-right: -8px; }
   }
 
   /* ── Moose Tab ─────────────────────────────────────────────────────────── */
@@ -549,26 +494,15 @@
     <ul class="days" id="dayList" hidden></ul>
   </div>
 
-  <!-- ========== VIEW ========== -->
+  <!-- ========== ROSTER ========== -->
   <div id="tab-view" class="section">
-    <div id="spotUpInfoBanner" class="info-banner" style="display:none;margin-bottom:16px;">
-      <strong>Spot Up:</strong> Tap any name to offer that spot to others. Anyone can then claim it.
+    <div class="week-bar">
+      <h2 class="week-range" id="viewWeekRange"></h2>
+      <button type="button" class="btn btn-secondary" id="viewWeekToggle" onclick="toggleWeek('viewWeekSelect', loadViewData)">Next week</button>
     </div>
-    <div class="field">
-      <label class="field-label">Week of (Monday)</label>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button class="btn btn-secondary" style="width:auto;padding:10px 14px;font-size:16px;" onclick="shiftWeek('viewWeekSelect',-7,loadViewData)" title="Previous week">&#8592;</button>
-        <input type="date" id="viewWeekSelect" style="flex:1;">
-        <button class="btn btn-secondary" style="width:auto;padding:10px 14px;font-size:16px;" onclick="shiftWeek('viewWeekSelect',7,loadViewData)" title="Next week">&#8594;</button>
-      </div>
-      <div style="text-align:right;margin-top:4px;"><a href="#" onclick="document.getElementById('viewWeekSelect').value=getCurrentMonday();loadViewData();return false;" style="font-family:var(--ui);font-size:13px;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderBottomColor='var(--accent)'" onmouseout="this.style.borderBottomColor='transparent'">This week</a></div>
-    </div>
-    <div id="viewDayNav" style="display:none;margin-top:8px;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px 14px;">
-      <button id="viewPrevDay" class="btn btn-secondary" style="width:auto;padding:8px 14px;font-size:16px;" onclick="changeViewDay(-1)">&#8592;</button>
-      <div id="viewDayLabel" style="flex:1;text-align:center;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--text-bright);"></div>
-      <button id="viewNextDay" class="btn btn-secondary" style="width:auto;padding:8px 14px;font-size:16px;" onclick="changeViewDay(1)">&#8594;</button>
-    </div>
-    <div id="viewLoading" style="display:none;text-align:center;padding:24px;color:var(--text-dim);" aria-live="polite"><div class="spinner"></div><div style="margin-top:10px;font-family:var(--ui);font-size:14px;">Loading signups&hellip;</div></div>
+    <input type="hidden" id="viewWeekSelect">
+    <div class="seg roster-nav" id="viewDayNav" role="group" aria-label="Day" hidden></div>
+    <p class="loading" id="viewLoading" aria-live="polite" hidden><span class="spinner"></span> Loading the roster</p>
     <datalist id="adminAddMembersList"></datalist>
     <div id="viewContent"></div>
   </div>
@@ -742,7 +676,7 @@
         <div class="setting-row">
           <div class="setting-info">
             <div class="setting-name">Spot Ups</div>
-            <div class="setting-desc">Members can mark their spot as available and others can claim it. When off, "Put spot ups in chat" is shown instead.</div>
+            <div class="setting-desc">Members can offer their spot and others can claim it. When off, members are asked to post spots in the club chat.</div>
           </div>
           <label class="option-pill" style="margin:0;">
             <input type="checkbox" id="spotUpToggle" onchange="toggleSpotUp(this.checked)" checked>
@@ -815,10 +749,10 @@
   </div>
 </div>
 
-<!-- Spot Up Modal -->
+<!-- Admin reassign dialog (roster, when spot-ups are off) -->
 <div class="spotup-overlay" id="spotupOverlay" onclick="if(event.target===this)closeSpotUpModal()">
-  <div class="spotup-modal">
-    <div class="spotup-modal-title" id="spotupModalTitle">Spot Up</div>
+  <div class="spotup-modal" role="dialog" aria-modal="true" aria-labelledby="spotupModalTitle">
+    <h2 class="spotup-modal-title" id="spotupModalTitle"></h2>
     <div class="spotup-modal-sub" id="spotupModalSub"></div>
     <div id="spotupModalBody"></div>
     <div class="spotup-modal-actions" id="spotupModalActions"></div>
@@ -993,7 +927,8 @@ function dayView(week, dayIdx, name, today) {
   };
   const slots = times.map(time => {
     const cap = slotCap(day, time, week.caps);
-    return { time, cap, left: Math.max(0, cap - taken(time)) };
+    const n = taken(time);
+    return { time, cap, taken: n, left: Math.max(0, cap - n) };
   });
   const past = !!today && day.date < today;
   return {
@@ -1348,6 +1283,10 @@ let weekCache = {};    // monday => {config, signups}
 let weekCacheTs = {};  // monday => timestamp of last fetch
 let spotUpEnabled = true; // controlled by admin Settings toggle
 let _toastTimer = null;
+let viewMonday = '';      // the roster's week
+let rosterWeek = null;    // the roster's week data
+let viewDayIdx = 0;       // index into viewEnabledDays of the day shown on phones
+let viewEnabledDays = []; // [{ day, sups, configIdx }] for the week's enabled days
 
 (async function() {
   try {
@@ -1646,22 +1585,6 @@ document.querySelectorAll('.tab').forEach(t => {
       if (id === 'admin') { switchAdminPanel('week'); loadAccessRequests(); }
     }
   });
-});
-
-// Re-render view when crossing the 900px breakpoint
-window.matchMedia('(min-width: 900px)').addEventListener('change', () => {
-  const activeTab = document.querySelector('.tab.active');
-  if (!activeTab || activeTab.dataset.tab !== 'view') return;
-  if (viewEnabledDays && viewEnabledDays.length > 0) {
-    const nav = document.getElementById('viewDayNav');
-    if (window.matchMedia('(min-width: 900px)').matches) {
-      if (nav) nav.style.display = 'none';
-      renderHorizontalView();
-    } else {
-      if (nav) nav.style.display = 'flex';
-      renderViewDay(viewDayIdx);
-    }
-  }
 });
 
 // =============================================
@@ -2430,138 +2353,93 @@ function askConfirm(opts) {
 })();
 
 // =============================================
-//  VIEW TAB
+//  ROSTER TAB
 // =============================================
-// =============================================
-//  VIEW TAB (with Spot Up support)
-// =============================================
-let viewMonday = ''; // track current view week for spot-up calls
-let viewDayIdx = 0;
-let viewEnabledDays = [];
-let viewSeats = null; // public board counts, keyed by day, when names are withheld
+// Who is coming. Phones show one day with a day switcher; 900px and up shows every day
+// side by side. State (viewMonday, rosterWeek, viewDayIdx, viewEnabledDays) is declared
+// with the other startup state so early calls cannot hit the TDZ.
 
-function viewHeadcount(dayIdx, sups, slot) {
-  if (viewSeats) {
-    const byTime = viewSeats[dayIdx] || {};
-    if (slot != null) return byTime[slot] || 0;
-    return Object.keys(byTime).reduce((n, t) => n + (byTime[t] || 0), 0);
-  }
-  const rows = slot == null ? (sups || []) : (sups || []).filter(s => slotMatchesSignup(s, slot));
-  return signupGroupSize(rows);
+function isWideRoster() {
+  return window.matchMedia('(min-width: 900px)').matches;
 }
 
 function _applyViewData(data, preserveIdx) {
-  const nav = document.getElementById('viewDayNav');
-  if (data.caps) {
-    applyLunchCaps(data.caps);
-    caps.dinner = data.caps.dinner || 90;
-    caps.guestLimitPerSignup = parseInt(data.caps.guestLimitPerSignup || 0, 10) || 0;
-  }
-  viewSeats = data.roster === false ? (data.seats || {}) : null;
-  const config = data.config || [];
+  applyWeekCaps(data);
+  const shown = preserveIdx && viewEnabledDays[viewDayIdx] ? viewEnabledDays[viewDayIdx].day.date : '';
+  rosterWeek = data;
   const signups = data.signups || {};
-  const newEnabled = config
+  viewEnabledDays = (data.config || [])
     .map((day, i) => ({ day, sups: signups[i] || [], configIdx: i }))
     .filter(d => d.day.enabled);
+  const kept = shown ? viewEnabledDays.findIndex(d => d.day.date === shown) : -1;
+  viewDayIdx = kept >= 0 ? kept : rosterStartIdx();
+  renderRoster();
+}
 
-  if (newEnabled.length === 0) {
-    document.getElementById('viewContent').innerHTML = '<div class="info-banner">No meals configured for this week. Try selecting a different week.</div>';
-    nav.style.display = 'none';
-    viewEnabledDays = [];
-    return;
-  }
-
-  if (!preserveIdx || viewEnabledDays.length === 0) {
-    const now = new Date(); const dow = now.getDay();
-    let target = new Date(now);
-    if (dow === 0) target.setDate(now.getDate() + 1);
-    if (dow === 6) target.setDate(now.getDate() + 2);
-    const targetDate = target.toISOString().slice(0, 10);
-    let found = newEnabled.findIndex(d => d.day.date === targetDate);
-    viewDayIdx = found === -1 ? 0 : found;
-  } else {
-    viewDayIdx = Math.min(viewDayIdx, newEnabled.length - 1);
-  }
-
-  viewEnabledDays = newEnabled;
-
-  if (window.matchMedia('(min-width: 900px)').matches) {
-    nav.style.display = 'none';
-    renderHorizontalView();
-  } else {
-    nav.style.display = 'flex';
-    renderViewDay(viewDayIdx);
-  }
+// Today, or the next meal day; the last day once the week is over.
+function rosterStartIdx() {
+  const today = todayISO();
+  const k = viewEnabledDays.findIndex(d => d.day.date >= today);
+  return k >= 0 ? k : Math.max(0, viewEnabledDays.length - 1);
 }
 
 async function loadViewData(autoAdvance) {
-  const weekInput = document.getElementById('viewWeekSelect').value;
-  const nav = document.getElementById('viewDayNav');
-  if (!weekInput) {
-    document.getElementById('viewContent').innerHTML = '<div class="info-banner">Select a week above to view signups.</div>';
-    nav.style.display = 'none';
-    return;
-  }
-  const monday = getMonday(weekInput);
+  const weekInput = document.getElementById('viewWeekSelect');
+  if (!weekInput.value) weekInput.value = homeMonday();
+  const monday = getMonday(weekInput.value);
+  const loading = document.getElementById('viewLoading');
+  // Reloading the week on show keeps the day the member was looking at
+  const sameWeek = viewMonday === monday && !!rosterWeek;
   viewMonday = monday;
+  renderWeekBar('viewWeekRange', 'viewWeekToggle', monday);
 
   // Show cached data instantly when it matches this session
   const cached = storedWeek(monday);
   if (cached) {
-    _applyViewData(cached, false);
+    _applyViewData(cached, sameWeek);
   } else {
-    document.getElementById('viewLoading').style.display = 'block';
+    rosterWeek = null;
+    loading.hidden = false;
     document.getElementById('viewContent').innerHTML = '';
-    nav.style.display = 'none';
+    document.getElementById('viewDayNav').hidden = true;
   }
 
   // Skip background re-fetch if data was just fetched within 60 seconds
   if (weekCacheTs[monday] && Date.now() - weekCacheTs[monday] < 60000 && weekMatchesSession(weekCache[monday])) {
-    document.getElementById('viewLoading').style.display = 'none';
-    if (autoAdvance) {
-      const weekData = cached || weekCache[monday];
-      if (weekData && weekData.config.every(d => !d.enabled)) {
-        return advanceViewToNextActiveWeek(monday);
-      }
-    }
+    loading.hidden = true;
+    const weekData = cached || weekCache[monday];
+    if (autoAdvance && weekData && weekData.config.every(d => !d.enabled)) return advanceViewToNextActiveWeek(monday);
     return;
   }
 
-  // Fetch fresh data in background (stale-while-revalidate)
   let freshData = null;
   try {
     const data = await apiCall('getWeek', { monday });
-    if (!rememberWeek(monday, data)) {
-      document.getElementById('viewLoading').style.display = 'none';
-      return;
-    }
+    if (!rememberWeek(monday, data)) { loading.hidden = true; return; }
+    if (viewMonday !== monday) return;
     freshData = data;
-    _applyViewData(data, !!cached); // preserve current day index if cache was shown
+    _applyViewData(data, sameWeek || !!cached);
   } catch (e) {
-    if (!cached) _applyViewData(buildDefaultWeek(monday), false);
+    if (!cached && viewMonday === monday) _applyViewData(buildDefaultWeek(monday), false);
   }
-  document.getElementById('viewLoading').style.display = 'none';
+  if (viewMonday === monday) loading.hidden = true;
 
-  // If all meals are off this week, auto-advance to next week with meals
-  if (autoAdvance) {
-    const weekData = freshData || cached;
-    if (weekData && weekData.config.every(d => !d.enabled)) {
-      return advanceViewToNextActiveWeek(monday);
-    }
-  }
+  // If all meals are off this week, move on to the next week with meals
+  const weekData = freshData || cached;
+  if (autoAdvance && weekData && weekData.config.every(d => !d.enabled)) return advanceViewToNextActiveWeek(monday);
 }
 
 async function advanceViewToNextActiveWeek(fromMonday) {
-  const d = new Date(fromMonday + 'T12:00:00');
+  let monday = fromMonday;
   for (let i = 0; i < 4; i++) {
-    d.setDate(d.getDate() + 7);
-    const nextMonday = d.toISOString().slice(0, 10);
+    monday = addDaysISO(monday, 7);
     try {
-      const result = await apiCall('getWeek', { monday: nextMonday });
-      if (!rememberWeek(nextMonday, result)) continue;
+      const result = await apiCall('getWeek', { monday });
+      if (!rememberWeek(monday, result)) continue;
       if (result.config.some(day => day.enabled)) {
-        document.getElementById('viewWeekSelect').value = nextMonday;
-        viewMonday = nextMonday;
+        document.getElementById('viewWeekSelect').value = monday;
+        viewMonday = monday;
+        renderWeekBar('viewWeekRange', 'viewWeekToggle', monday);
         _applyViewData(result, false);
         return;
       }
@@ -2569,499 +2447,319 @@ async function advanceViewToNextActiveWeek(fromMonday) {
   }
 }
 
-function changeViewDay(delta) {
-  viewDayIdx = Math.max(0, Math.min(viewEnabledDays.length - 1, viewDayIdx + delta));
-  renderViewDay(viewDayIdx);
+function rosterContext() {
+  const isAdmin = !!(currentUser && currentUser.isAdmin);
+  return {
+    isAdmin,
+    me: profile().name,
+    today: todayISO(),
+    namesHidden: !!rosterWeek && rosterWeek.roster === false,
+    // Admins on a phone see each time grouped for the kitchen: early plates, then by diet
+    grouped: isAdmin && !isWideRoster()
+  };
 }
 
-function renderViewDay(idx) {
-  if (!viewEnabledDays || viewEnabledDays.length === 0) return;
-
-  const { day, sups, configIdx: i } = viewEnabledDays[idx];
-  const times = getDayTimes(day);
-  const maxTotal = times.reduce((s, t) => s + getCapForSlot(t, day), 0);
-  const dayCount = viewHeadcount(i, sups);
-
-  // Update nav prev/next state
-  const prevBtn = document.getElementById('viewPrevDay');
-  const nextBtn = document.getElementById('viewNextDay');
-  if (prevBtn) prevBtn.disabled = idx <= 0;
-  if (nextBtn) nextBtn.disabled = idx >= viewEnabledDays.length - 1;
-  const lbl = document.getElementById('viewDayLabel');
-  if (lbl) lbl.textContent = day.day + ' \u2014 ' + day.meal;
-
-  const myName = (currentUser && currentUser.name && !currentUser.guest)
-    ? currentUser.name.toLowerCase().trim() : '';
-  // Dinner spot-ups are only for members not already on that night's list (server enforces too)
-  const dinnerClaimBlocked = !!myName && !(currentUser && currentUser.isAdmin) && /dinner/i.test(day.functionsAs || day.meal || '') &&
-    sups.some(s => s.name && s.name.toLowerCase().trim() === myName);
-
-  let html = '<div class="card">';
-  html += '<div style="display:flex;justify-content:space-between;align-items:start;">' +
-    '<div>' +
-      '<div class="card-title">' + escapeHtml(day.day) + ' \u2014 ' + escapeHtml(day.meal) + '</div>' +
-      '<div class="card-sub">' + new Date(day.date + 'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}) + ' &middot; ' + dayCount + '/' + maxTotal + ' signed up</div>' +
-    '</div>' +
-    '<span class="tag ' + (dayCount >= maxTotal ? 'tag-red' : dayCount > maxTotal * 0.8 ? 'tag-orange' : 'tag-green') + '">' + (dayCount >= maxTotal ? 'FULL' : 'OPEN') + '</span>' +
-  '</div>';
-
-  if (day.menu) html += '<div class="menu-display"><strong>Menu:</strong> ' + escapeHtml(day.menu) + '</div>';
-
-  if (dayCount === 0) {
-    html += '<div style="color:var(--text-dim);font-size:13px;padding:12px 0;">No signups yet \u2014 be the first!</div>';
+function renderRoster() {
+  const content = document.getElementById('viewContent');
+  const nav = document.getElementById('viewDayNav');
+  if (!content || !nav || !rosterWeek) return;
+  renderWeekBar('viewWeekRange', 'viewWeekToggle', viewMonday);
+  if (!viewEnabledDays.length) {
+    nav.hidden = true;
+    content.innerHTML = '<p class="days-empty">No meals this week.</p>';
+    return;
+  }
+  const ctx = rosterContext();
+  if (isWideRoster()) {
+    nav.hidden = true;
+    content.innerHTML = '<div class="roster-grid" style="--days:' + viewEnabledDays.length + '">' +
+      viewEnabledDays.map(d => rosterDayHtml(d, ctx)).join('') + '</div>' + rosterFootHtml(ctx);
   } else {
-    times.forEach(slot => {
-      const label = slotLabel(slot, day);
-      const slotSups = times.length === 1 ? sups : sups.filter(s => slotMatchesSignup(s, slot));
-      const slotCap = getCapForSlot(slot, day);
-      const slotCount = viewHeadcount(i, sups, times.length === 1 ? null : slot);
+    nav.hidden = false;
+    nav.innerHTML = rosterNavHtml(ctx.today);
+    content.innerHTML = rosterDayHtml(viewEnabledDays[viewDayIdx], ctx) + rosterFootHtml(ctx);
+  }
+}
 
-      html += '<div style="margin-top:16px;padding:12px 16px;background:var(--surface2);border-radius:12px;border-left:3px solid #5B8DEF;">';
-      html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
-        '<span style="font-weight:700;font-size:15px;color:#5B8DEF;">' + label + '</span>' +
-        '<span style="font-size:12px;color:var(--text-dim);">' + slotCount + '/' + slotCap + ' signed up</span>' +
-      '</div>';
+function rosterNavHtml(today) {
+  return viewEnabledDays.map((d, k) =>
+    '<button type="button" class="seg-btn" aria-pressed="' + (k === viewDayIdx) + '" onclick="showRosterDay(' + k + ')">' +
+      '<span class="seg-main">' + escapeHtml(d.day.day.slice(0, 3)) + '</span>' +
+      '<span class="seg-sub">' + (d.day.date === today ? 'Today' : Number(d.day.date.slice(8))) + '</span>' +
+    '</button>'
+  ).join('');
+}
 
-      if (slotCount === 0) {
-        html += '<div style="color:var(--text-dim);font-size:13px;padding:4px 0;">No signups for this time.</div>';
-      } else if (slotSups.length === 0) {
-        html += '<div style="color:var(--text-dim);font-size:13px;padding:4px 0;">Sign in to see who\u2019s signed up.</div>';
-      } else {
-        // Own signup floats to top
-        const mySignups = myName ? slotSups.filter(s => s.name && s.name.toLowerCase().trim() === myName) : [];
-        const others = myName ? slotSups.filter(s => !s.name || s.name.toLowerCase().trim() !== myName) : slotSups;
+function showRosterDay(k) {
+  viewDayIdx = k;
+  renderRoster();
+  const btn = document.querySelectorAll('#viewDayNav .seg-btn')[k];
+  if (btn) btn.focus({ preventScroll: true });
+}
 
-        const viewIsAdmin = !!(currentUser && currentUser.isAdmin);
-        const earlyMembers = others.filter(s => s.early);
-        const nonEarlyMembers = others.filter(s => !s.early);
+function rosterFootHtml(ctx) {
+  return !spotUpEnabled && !ctx.isAdmin && !ctx.namesHidden
+    ? '<p class="freeze-line r-foot">If you can’t come, post your spot in the club chat.</p>'
+    : '';
+}
 
-        html += '<div class="signup-list">';
-        if (mySignups.length > 0) {
-          html += '<div style="font-size:11px;font-weight:600;color:var(--accent);margin:0 0 4px;">Your Spot</div>';
-          mySignups.forEach(s => { html += renderSignupItem(s, viewMonday, i, slot, dinnerClaimBlocked); });
-          if (others.length > 0) html += '<div style="height:1px;background:var(--border);margin:8px 0;"></div>';
-        }
-        if (earlyMembers.length > 0) {
-          html += '<div style="font-size:11px;font-weight:600;color:#1565C0;margin:8px 0 4px;">Early Plate</div>';
-          earlyMembers.forEach(s => { html += renderSignupItem(s, viewMonday, i, slot, dinnerClaimBlocked); });
-        }
-        if (viewIsAdmin) {
-          // Admins see signups grouped by dietary category
-          const grouped = {};
-          CATEGORIES.forEach(c => grouped[c] = []);
-          nonEarlyMembers.forEach(s => {
-            const cat = CATEGORIES.includes(s.diet) ? s.diet : 'No Dietary Restrictions';
-            grouped[cat].push(s);
-          });
-          CATEGORIES.forEach(cat => {
-            if (grouped[cat].length === 0) return;
-            let catColor = 'var(--text-dim)';
-            if (cat === 'Vegan') catColor = '#4CAF50';
-            if (cat === 'Vegetarian') catColor = '#8BC34A';
-            if (cat === 'Gluten-Free') catColor = '#E89B3E';
-            if (cat === 'No Pork' || cat === 'No Beef') catColor = '#AB47BC';
-            if (cat === 'Allergies') catColor = '#E05555';
-            html += '<div style="font-size:11px;font-weight:600;color:' + catColor + ';margin:8px 0 4px;">' + cat + '</div>';
-            grouped[cat].forEach(s => { html += renderSignupItem(s, viewMonday, i, slot, dinnerClaimBlocked); });
-          });
-        } else {
-          // Non-admins see a flat list without dietary grouping
-          nonEarlyMembers.forEach(s => { html += renderSignupItem(s, viewMonday, i, slot, dinnerClaimBlocked); });
-        }
-        html += renderGuestSection(slotSups);
-        html += '</div>';
+function rosterDayHtml(entry, ctx) {
+  const { day, sups, configIdx: i } = entry;
+  const v = dayView(rosterWeek, i, ctx.me, ctx.today);
+  const cap = v.slots.reduce((n, s) => n + s.cap, 0);
+  const taken = v.slots.reduce((n, s) => n + s.taken, 0);
+  const when = escapeHtml(day.meal) + ' &middot; ' + (v.isToday ? '<span class="today">Today</span>' : escapeHtml(longDate(day.date)));
+  let html = '<section class="r-day' + (v.past ? ' is-past' : '') + '" aria-labelledby="rDay-' + i + '">' +
+    '<div class="r-head">' +
+      '<h3 class="day-name" id="rDay-' + i + '" tabindex="-1">' + escapeHtml(day.day) + '</h3>' +
+      '<p class="day-when">' + when + '</p>' +
+      '<p class="day-when">' + taken + ' of ' + cap + ' seats taken</p>' +
+      (day.menu ? '<p class="day-menu">' + escapeHtml(day.menu) + '</p>' : '') +
+    '</div>';
+  v.slots.forEach(slot => {
+    const rows = v.times.length === 1 ? sups : sups.filter(s => slotMatchesSignup(s, slot.time));
+    html += '<h4 class="r-slot"><span>' + escapeHtml(slotLabel(slot.time, day)) + '</span>' +
+      '<span class="r-count">' + slot.taken + ' of ' + slot.cap + '</span></h4>';
+    if (ctx.namesHidden) return;
+    html += rows.length
+      ? '<ul class="r-list">' + rosterRowsHtml(rows, slot.time, v, ctx) + '</ul>'
+      : '<p class="r-empty">No one yet.</p>';
+  });
+  if (ctx.namesHidden) html += '<p class="r-empty">Sign in with a member account to see who is coming.</p>';
+  if (ctx.isAdmin) html += renderAdminAddNameBlock(viewMonday, i, v.times);
+  return html + '</section>';
+}
+
+function rosterRowsHtml(rows, time, v, ctx) {
+  const row = s => rosterRowHtml(s, time, v, ctx);
+  const mine = rows.filter(s => sameName(s.name, ctx.me));
+  const rest = rows.filter(s => !sameName(s.name, ctx.me));
+  const early = rest.filter(s => s.early);
+  const others = rest.filter(s => !s.early);
+  let html = mine.map(row).join('');
+  if (ctx.grouped) {
+    if (early.length) html += '<li class="r-group">Early plate</li>' + early.map(row).join('');
+    CATEGORIES.forEach(cat => {
+      const group = others.filter(s => (CATEGORIES.includes(s.diet) ? s.diet : CATEGORIES[0]) === cat);
+      if (group.length) html += '<li class="r-group">' + escapeHtml(cat) + '</li>' + group.map(row).join('');
+    });
+  } else {
+    html += early.concat(others).map(row).join('');
+  }
+  rows.forEach(s => {
+    normalizeGuestNames(s.guests).forEach(g => {
+      html += '<li class="r-row"><span class="r-text"><span class="r-name">' + escapeHtml(g) + '</span>' +
+        '<span class="r-meta">Guest of ' + escapeHtml(s.name) + '</span></span></li>';
+    });
+  });
+  return html;
+}
+
+function rosterAct(act, label, data, opts) {
+  const o = opts || {};
+  const attrs = Object.keys(data).map(k => ' data-' + k + '="' + escapeHtml(String(data[k])) + '"').join('');
+  return '<button type="button" class="' + (o.cls || 'link') + '" data-act="' + act + '"' + attrs +
+    (o.aria ? ' aria-label="' + escapeHtml(o.aria) + '"' : '') + '>' + label + '</button>';
+}
+
+function rosterRowHtml(s, slotTime, v, ctx) {
+  const status = s.spotUpStatus || '';
+  const time = s.time || slotTime;
+  const orig = s.spotUpOrigName || s.name;
+  const isMine = sameName(s.name, ctx.me);
+  const served = s.servedStatus === 'served';
+  const ref = { day: v.idx, name: s.name, time };
+
+  const meta = [];
+  if (status === 'spotup') meta.push('<span class="r-flag">Offered</span>');
+  if (status === 'claimed' && s.spotUpOrigName) meta.push('<span class="r-flag">Claimed from ' + escapeHtml(s.spotUpOrigName) + '</span>');
+  if (s.early) meta.push('Early plate');
+  if (s.gradGasman === true || s.gradGasman === 'true' || s.gradGasman === 'TRUE') meta.push('Grad Gasman');
+  if (ctx.isAdmin && !ctx.grouped && CATEGORIES.includes(s.diet) && s.diet !== CATEGORIES[0]) meta.push(escapeHtml(s.diet));
+  if (ctx.isAdmin && s.allergies) meta.push('Allergies: ' + escapeHtml(s.allergies));
+  if ((ctx.isAdmin || isMine) && s.notes) meta.push(escapeHtml(s.notes));
+
+  // Dinner spot-ups are for members not already on that night's list (the server enforces it too)
+  const dinner = /dinner/i.test(v.day.functionsAs || v.day.meal || '');
+  const claimBlocked = !ctx.isAdmin && dinner && !!v.mine;
+  const acts = [];
+  if (spotUpEnabled && !v.past) {
+    if (!status && (isMine || ctx.isAdmin)) {
+      acts.push(rosterAct('offer', 'Offer', ref, { aria: isMine ? 'Offer my spot' : 'Offer ' + s.name + '’s spot' }));
+    }
+    if (status === 'spotup') {
+      if (sameName(orig, ctx.me)) acts.push(rosterAct('keep', 'Keep my spot', ref));
+      else {
+        if (!claimBlocked) acts.push(rosterAct('claim', 'Claim', ref, { cls: 'btn btn-secondary', aria: 'Claim ' + s.name + '’s spot' }));
+        if (ctx.isAdmin) acts.push(rosterAct('keep', 'Cancel offer', ref, { aria: 'Cancel offer of ' + s.name + '’s spot' }));
       }
-      html += '</div>';
-    });
-  }
-  if (!spotUpEnabled) {
-    html += '<div style="margin-top:18px;padding:12px 16px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);text-align:center;font-family:var(--ui);font-size:15px;color:var(--text-dim);">Put spot ups in chat</div>';
-  }
-  if (currentUser && currentUser.isAdmin) {
-    html += renderAdminAddNameBlock(viewMonday, i, times);
-  }
-  html += '</div>';
-  document.getElementById('viewContent').innerHTML = html;
-}
-
-function renderHorizontalView() {
-  if (!viewEnabledDays || viewEnabledDays.length === 0) return;
-  const myName = (currentUser && currentUser.name && !currentUser.guest)
-    ? currentUser.name.toLowerCase().trim() : '';
-  const isAdmin = !!(currentUser && currentUser.isAdmin);
-
-  let html = '<div class="view-day-grid">';
-
-  viewEnabledDays.forEach(({ day, sups, configIdx: i }) => {
-    const times = getDayTimes(day);
-    const maxTotal = times.reduce((s, t) => s + getCapForSlot(t, day), 0);
-    const dayCount = viewHeadcount(i, sups);
-    const isFull = dayCount >= maxTotal;
-    const pct = dayCount / maxTotal;
-    const countColor = isFull ? 'var(--red)' : pct > 0.8 ? 'var(--orange)' : 'var(--green)';
-    const countBg = isFull ? '#B1424212' : pct > 0.8 ? '#B07A2A10' : '#3D7A4E10';
-
-    html += '<div class="view-day-col">';
-
-    // Column header
-    html += '<div class="view-day-col-header">' +
-      '<div class="view-day-col-dayname">' + escapeHtml(day.day) + '</div>' +
-      '<div class="view-day-col-meal">' + escapeHtml(day.meal) + '</div>' +
-      '<div class="view-day-col-date">' + new Date(day.date + 'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}) + '</div>' +
-      '<span class="view-day-col-count" style="background:' + countBg + ';color:' + countColor + ';">' + dayCount + '&thinsp;/&thinsp;' + maxTotal + '</span>' +
-      (day.menu ? '<div class="view-day-col-menu" title="' + escapeHtml(day.menu) + '">' + escapeHtml(day.menu) + '</div>' : '') +
-    '</div>';
-
-    // Dinner spot-ups are only for members not already on that night's list (server enforces too)
-    const dinnerClaimBlocked = !!myName && !isAdmin && /dinner/i.test(day.functionsAs || day.meal || '') &&
-      sups.some(s => s.name && s.name.toLowerCase().trim() === myName);
-
-    // Column body
-    html += '<div class="view-day-col-body">';
-    if (dayCount === 0) {
-      html += '<div class="view-col-no-sups">No signups yet.</div>';
-    } else {
-      times.forEach((slot, si) => {
-        const slotSups = times.length === 1 ? sups : sups.filter(s => slotMatchesSignup(s, slot));
-        const label = slotLabel(slot, day, true);
-        const slotCap = getCapForSlot(slot, day);
-        const slotCount = viewHeadcount(i, sups, times.length === 1 ? null : slot);
-        html += '<div class="view-col-slot-label">' + label + ' &middot; ' + slotCount + '/' + slotCap + '</div>';
-        if (slotCount === 0) {
-          html += '<div class="view-col-no-sups" style="padding:2px 0;">\u2014</div>';
-        } else if (slotSups.length === 0) {
-          html += '<div class="view-col-no-sups" style="padding:2px 0;">Sign in to see who\u2019s signed up.</div>';
-        }
-        const sortedSups = [...slotSups].sort((a, b) => (b.early ? 1 : 0) - (a.early ? 1 : 0));
-        sortedSups.forEach(s => { html += renderHorizontalName(s, viewMonday, i, slot, myName, isAdmin, dinnerClaimBlocked); });
-        html += renderHorizontalGuestRows(slotSups);
-      });
     }
-    html += '</div>'; // close body
-    if (isAdmin) {
-      html += '<div class="view-day-col-admin" style="padding:0 10px 8px;">' +
-        renderAdminAddNameBlock(viewMonday, i, times) +
-        '</div>';
+    if (status === 'claimed' && (ctx.isAdmin || sameName(s.spotUpClaimedBy || s.name, ctx.me))) {
+      acts.push(rosterAct('unclaim', 'Unclaim', { day: v.idx, name: s.name, orig, time }, { aria: 'Unclaim ' + orig + '’s spot' }));
     }
-    html += '</div>'; // close col
-  });
-
-  html += '</div>';
-  document.getElementById('viewContent').innerHTML = html;
-}
-
-function getGuestDisplayRows(signups) {
-  const rows = [];
-  (signups || []).forEach(s => {
-    normalizeGuestNames(s.guests).forEach(guest => {
-      rows.push({ guest, host: s.name || '' });
-    });
-  });
-  return rows;
-}
-
-function renderGuestSection(signups) {
-  const guests = getGuestDisplayRows(signups);
-  if (guests.length === 0) return '';
-
-  let html = '<div class="guest-section-label">Guests</div>';
-  guests.forEach(row => {
-    html += '<div class="guest-display-item">' +
-      '<span class="guest-name">' + escapeHtml(row.guest) + '</span>' +
-      '<span class="guest-host">(' + escapeHtml(row.host) + ')</span>' +
-    '</div>';
-  });
-  return html;
-}
-
-function renderHorizontalGuestRows(signups) {
-  const guests = getGuestDisplayRows(signups);
-  if (guests.length === 0) return '';
-
-  let html = '<div class="guest-section-label" style="margin-top:8px;">Guests</div>';
-  guests.forEach(row => {
-    html += '<div class="guest-display-item" style="padding:5px 8px;">' +
-      '<span class="guest-name" style="font-size:14px;">' + escapeHtml(row.guest) + '</span>' +
-      '<span class="guest-host">(' + escapeHtml(row.host) + ')</span>' +
-    '</div>';
-  });
-  return html;
-}
-
-function renderHorizontalName(s, monday, dayIdx, slot, myName, isAdmin, claimBlocked) {
-  const spotStatus = s.spotUpStatus || '';
-  const claimedBy = s.spotUpClaimedBy || '';
-  const origName = s.spotUpOrigName || '';
-  const isGrad = s.gradGasman === true || s.gradGasman === 'true' || s.gradGasman === 'TRUE';
-  const isMyRow = !!myName && s.name.toLowerCase().trim() === myName;
-  const isServed = s.servedStatus === 'served';
-
-  let displayName = s.name;
-  if (spotStatus === 'claimed' && claimedBy) displayName = claimedBy;
-
-  const canSpotUp = isAdmin || !myName || s.name.toLowerCase().trim() === myName;
-  const canCancelSpotUp = isAdmin || !myName || origName.toLowerCase().trim() === myName;
-  const canManageClaimed = isAdmin || !myName || claimedBy.toLowerCase().trim() === myName;
-
-  const safeName = s.name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-  const safeTime = (s.time || slot || '').replace(/'/g, "\\'");
-  const safeOrigName = origName.replace(/'/g, "\\'");
-
-  // Determine row click action
-  let rowClick = '';
-  if (!spotUpEnabled) {
-    if (isAdmin) rowClick = 'onclick="openAdminSwapModal(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\',\'' + (spotStatus || '') + '\',\'' + safeOrigName + '\')"';
-  } else if (spotStatus !== 'spotup' && spotStatus !== 'claimed' && canSpotUp) {
-    rowClick = 'onclick="openSpotUpModal(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')"';
   }
-  const isClickable = !!rowClick;
-
-  // Short diet tag — only visible to admins
-  const cat = CATEGORIES.includes(s.diet) ? s.diet : '';
-  const dietShort = isAdmin ? ({ 'Vegan': 'VE', 'Vegetarian': 'V', 'Gluten-Free': 'GF', 'No Pork': 'NP', 'No Beef': 'NB', 'Allergies': '\u26A0' }[cat] || '') : '';
-  const tags = [dietShort, s.early ? 'E' : '', isGrad ? 'GG' : ''].filter(Boolean).join('\u00A0');
-
-  // Diet color on name — only visible to admins
-  let nameColor = '';
-  if (isAdmin && !isMyRow && !isGrad) {
-    if (s.diet === 'Vegan') nameColor = 'color:#3D7A4E;';
-    else if (s.diet === 'Vegetarian') nameColor = 'color:#5A8A3D;';
+  if (ctx.isAdmin && !spotUpEnabled) {
+    acts.push(rosterAct('reassign', 'Reassign', { day: v.idx, name: s.name, time, status, orig: s.spotUpOrigName || '' }, { aria: 'Reassign ' + s.name + '’s spot' }));
+  }
+  if (ctx.isAdmin) {
+    acts.push(rosterAct('remove', '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg>', ref,
+      { cls: 'r-remove', aria: 'Remove ' + s.name }));
   }
 
-  let cls = 'view-col-name';
-  if (isMyRow) cls += ' vn-mine';
-  else if (isGrad) cls += ' vn-grad';
-  if (spotStatus === 'spotup') cls += ' vn-spotted';
-  else if (spotStatus === 'claimed') cls += ' vn-claimed';
-  if (s.early) cls += ' vn-early';
-  if (isServed) cls += ' vn-served';
-
-  const servedCb = isAdmin
-    ? '<input type="checkbox" class="view-col-served-cb"' + (isServed ? ' checked' : '') +
-      ' onclick="event.stopPropagation()"' +
-      ' onchange="toggleServed(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\',this.checked);this.closest(\'.view-col-name\').classList.toggle(\'vn-served\',this.checked)"' +
-      ' title="Mark as served">'
+  const served_ = ctx.isAdmin
+    ? '<input type="checkbox" class="r-served" title="Served" aria-label="Served: ' + escapeHtml(s.name) + '"' +
+        ' data-day="' + v.idx + '" data-name="' + escapeHtml(s.name) + '" data-time="' + escapeHtml(time) + '"' + (served ? ' checked' : '') + '>'
     : '';
-
-  const hasExtra = isAdmin && !!(s.allergies || s.notes);
-  const wrapCls = 'vn-entry-wrap' + (hasExtra ? ' vn-flagged' : '') + (isClickable ? ' vn-clickable' : '');
-
-  let html = '<div class="' + wrapCls + '" ' + rowClick + '>';
-  html += '<div class="' + cls + '" style="' + nameColor + '">';
-  html += servedCb;
-  html += '<span class="vn">' + escapeHtml(displayName) + '</span>';
-  if (tags) html += '<span class="vtag">' + tags + '</span>';
-  if (isAdmin && s.allergies) {
-    html += '<span class="vn-admin-note">\u26A0\uFE0F ' + escapeHtml(s.allergies) + '</span>';
-  }
-  // Admin remove button (inline with name)
-  if (isAdmin) {
-    html += '<button class="remove-btn" style="margin-left:auto;font-size:14px;flex-shrink:0;" title="Remove" onclick="event.stopPropagation();removeSignup(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')">&#215;</button>';
-  }
-  html += '</div>';
-
-  // Spot-up state: show compact action buttons
-  if (spotUpEnabled && spotStatus === 'spotup') {
-    html += '<div style="display:flex;gap:4px;align-items:center;margin-top:2px;">';
-    if (!claimBlocked || isMyRow) {
-      html += '<button class="spotup-action-btn" style="font-size:11px;padding:2px 6px;color:var(--green);border-color:var(--green);margin-left:0;" onclick="event.stopPropagation();openClaimModal(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')">Claim</button>';
-    }
-    if (canCancelSpotUp) {
-      html += '<button class="spotup-action-btn" style="font-size:11px;padding:2px 6px;" onclick="event.stopPropagation();cancelSpotUpAction(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')" title="Cancel spot up">Cancel</button>';
-    }
-    html += '</div>';
-  }
-
-  // Claimed state: show compact unclaim/re-spot buttons
-  if (spotUpEnabled && spotStatus === 'claimed' && (canManageClaimed || isAdmin)) {
-    html += '<div style="display:flex;gap:4px;align-items:center;margin-top:2px;">';
-    if (canManageClaimed) {
-      html += '<button class="spotup-action-btn" style="font-size:11px;padding:2px 6px;" onclick="event.stopPropagation();unclaimSpotUpAction(\'' + monday + '\',' + dayIdx + ',\'' + safeOrigName + '\',\'' + safeTime + '\')" title="Unclaim (revert to spot up)">Unclaim</button>';
-      html += '<button class="spotup-action-btn" style="font-size:11px;padding:2px 6px;" onclick="event.stopPropagation();reSpotUpAction(\'' + monday + '\',' + dayIdx + ',\'' + safeOrigName + '\',\'' + safeTime + '\')" title="Put this claimed spot back up">Re-Spot</button>';
-    }
-    html += '</div>';
-  }
-
-  if (isAdmin && s.notes) {
-    html += '<div class="vn-admin-notes-text">' + escapeHtml(s.notes) + '</div>';
-  }
-  html += '</div>';
-  return html;
+  return '<li class="r-row' + (isMine ? ' is-mine' : '') + (served ? ' is-served' : '') + '">' + served_ +
+    '<span class="r-text"><span class="r-name">' + escapeHtml(s.name) + (isMine ? '<span class="sr-only"> (you)</span>' : '') + '</span>' +
+      (meta.length ? '<span class="r-meta">' + meta.join(' &middot; ') + '</span>' : '') +
+    '</span>' +
+    (acts.length ? '<span class="r-acts">' + acts.join('') + '</span>' : '') +
+  '</li>';
 }
 
+(function wireRoster() {
+  const content = document.getElementById('viewContent');
+  if (!content) return;
+  content.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b || !content.contains(b)) return;
+    const d = b.dataset;
+    const day = Number(d.day);
+    if (d.act === 'offer') rosterOffer(day, d.name, d.time);
+    else if (d.act === 'claim') rosterClaim(day, d.name, d.time);
+    else if (d.act === 'keep') rosterKeep(day, d.name, d.time);
+    else if (d.act === 'unclaim') rosterUnclaim(day, d.orig, d.time);
+    else if (d.act === 'remove') rosterRemove(day, d.name, d.time);
+    else if (d.act === 'reassign') openAdminSwapModal(viewMonday, day, d.name, d.time, d.status, d.orig);
+  });
+  content.addEventListener('change', e => {
+    const box = e.target;
+    if (box.classList && box.classList.contains('r-served')) toggleServed(Number(box.dataset.day), box.dataset.name, box.dataset.time, box);
+  });
+  window.matchMedia('(min-width: 900px)').addEventListener('change', () => {
+    if (rosterWeek && document.getElementById('tab-view').classList.contains('active')) renderRoster();
+  });
+})();
 
-function renderSignupItem(s, monday, dayIdx, slot, claimBlocked) {
-  // Resolve identity + permissions
-  const isAdmin = !!(currentUser && currentUser.isAdmin);
-  // myName is set for any user with a known name (Google sign-in OR named open-access)
-  const myName = (currentUser && currentUser.name && !currentUser.guest)
-    ? currentUser.name.toLowerCase().trim() : '';
-
-  const spotStatus = s.spotUpStatus || '';
-  const origName = s.spotUpOrigName || '';
-  const claimedBy = s.spotUpClaimedBy || '';
-  const isGrad = s.gradGasman === true || s.gradGasman === 'true' || s.gradGasman === 'TRUE';
-  const safeName = s.name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-  const safeOrigName = origName.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-  const safeTime = (s.time || slot || '').replace(/'/g, "\\'");
-
-  // Permission flags — no known identity means actions are open (guest / anonymous open-access)
-  const canSpotUp = isAdmin || !myName || s.name.toLowerCase().trim() === myName;
-  const canCancelSpotUp = isAdmin || !myName || origName.toLowerCase().trim() === myName;
-  const canManageClaimed = isAdmin || !myName || claimedBy.toLowerCase().trim() === myName;
-
-  const isMyRow = !!myName && s.name.toLowerCase().trim() === myName;
-
-  let display = s.name;
-  let tags = [];
-  const cat = CATEGORIES.includes(s.diet) ? s.diet : 'No Dietary Restrictions';
-  // Diet tags only visible to admins or on own row
-  if ((isAdmin || isMyRow) && cat !== 'No Dietary Restrictions') tags.push(cat.toLowerCase());
-  // s.allergies intentionally not added to general tags — admin-only badge below
-  if (s.early) tags.push('early');
-  if (isGrad) tags.push('Grad Gasman');
-  if (tags.length > 0) display += ' (' + tags.join(', ') + ')';
-
-  // Allergy badge — visible to admin (all rows) or to the user on their own row
-  const allergyBadge = ((isAdmin || isMyRow) && s.allergies)
-    ? '<span style="display:inline-block;font-size:9px;font-weight:700;color:#4A148C;background:#F3E5F5;padding:1px 7px;border-radius:2px;border:1px solid #CE93D8;margin-left:6px;vertical-align:middle;">\u26A0 ' + escapeHtml(s.allergies) + '</span>'
-    : '';
-
-  // Early plate — light blue row for everyone
-  const earlyRowStyle = s.early ? 'background:#E3F2FD;border-color:#90CAF9;border-left:3px solid #1E88E5;' : '';
-
-  let nameColor = 'var(--text-bright)';
-  if ((isAdmin || isMyRow) && s.diet === 'Vegan') nameColor = '#3D7A4E';
-  if ((isAdmin || isMyRow) && s.diet === 'Vegetarian') nameColor = '#5A8A3D';
-  const gradStyle = isGrad ? 'background:#8B691412;border-color:#8B691430;' : '';
-  const gradNameStyle = isGrad ? 'font-weight:800;color:#8B6914;' : 'color:' + nameColor;
-
-  const isServed = s.servedStatus === 'served';
-  const servedCb = isAdmin
-    ? '<input type="checkbox" class="served-check"' + (isServed ? ' checked' : '') +
-      ' onclick="event.stopPropagation()"' +
-      ' onchange="toggleServed(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\',this.checked)"' +
-      ' title="Mark as served">'
-    : '';
-
-  // ── SPOT UPS DISABLED ──
-  // Regular users see a plain row. Admins get a click handler to manually swap spots.
-  if (!spotUpEnabled) {
-    const adminClick = isAdmin
-      ? 'onclick="openAdminSwapModal(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\',\'' + (spotStatus || '') + '\',\'' + safeOrigName + '\')"'
-      : '';
-    const adminClass = isAdmin ? 'can-spotup' : '';
-    // Render claimed rows to show the swap, but without user-facing buttons
-    let nameHtml = '<span class="name" style="' + gradNameStyle + '">' + escapeHtml(display) + '</span>' + allergyBadge;
-    let metaHtml = s.notes ? '<div class="meta">' + escapeHtml(s.notes) + '</div>' : '';
-    if (spotStatus === 'claimed') {
-      nameHtml = '<span class="name" style="color:var(--green);font-weight:700;">' + escapeHtml(s.name) + '</span><span class="spotup-claimed-badge">SWAPPED</span>' + allergyBadge;
-      metaHtml = '<div class="meta" style="color:var(--green);">Was: ' + escapeHtml(origName) + '</div>' + metaHtml;
-    } else if (spotStatus === 'spotup') {
-      nameHtml = '<span class="name" style="color:#E65100;text-decoration:line-through;opacity:.7;">' + escapeHtml(display) + '</span><span class="spotup-badge">SPOT UP</span>' + allergyBadge;
-      metaHtml = '<div class="meta" style="color:#E65100;">Pending admin reassignment</div>';
-    }
-    return '<div class="signup-item ' + adminClass + (isServed ? ' served-item' : '') + '" ' + adminClick + ' style="display:flex;align-items:center;' + gradStyle + earlyRowStyle + '">' +
-      servedCb +
-      '<div style="flex:1;">' + nameHtml + metaHtml + '</div>' +
-      (isAdmin ? '<button class="remove-btn" title="Remove" onclick="event.stopPropagation();removeSignup(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')">&#215;</button>' : '') +
-    '</div>';
-  }
-
-  // ── SPOT UPS ENABLED ──
-
-  // === SPOT UP AVAILABLE STATE ===
-  if (spotStatus === 'spotup') {
-    return '<div class="signup-item spotup-item">' +
-      '<div style="flex:1;">' +
-        '<div><span class="name" style="color:#E65100;text-decoration:line-through;opacity:.7;">' + display + '</span>' +
-        '<span class="spotup-badge">SPOT UP</span>' + allergyBadge + '</div>' +
-        '<div class="meta" style="color:#E65100;">This spot is available to claim</div>' +
-      '</div>' +
-      '<div style="display:flex;gap:4px;align-items:center;">' +
-        (claimBlocked && !isMyRow
-          ? '<span class="meta" style="color:var(--text-dim);" title="Dinner spot-ups are for members who missed sign-ups">You\'re already signed up</span>'
-          : '<button class="spotup-claim-btn" onclick="openClaimModal(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')">Claim</button>') +
-        (canCancelSpotUp ? '<button class="spotup-action-btn" onclick="event.stopPropagation();cancelSpotUpAction(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')" title="Cancel spot up">\u2715</button>' : '') +
-        (isAdmin ? '<button class="remove-btn" title="Remove" onclick="event.stopPropagation();removeSignup(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')">&#215;</button>' : '') +
-      '</div>' +
-    '</div>';
-  }
-
-  // === CLAIMED STATE ===
-  if (spotStatus === 'claimed') {
-    return '<div class="signup-item claimed-item' + (isServed ? ' served-item' : '') + '" style="display:flex;align-items:center;">' +
-      servedCb +
-      '<div style="flex:1;">' +
-        '<div><span class="name" style="color:var(--green);font-weight:700;">' + s.name + '</span>' +
-        '<span class="spotup-claimed-badge">CLAIMED</span>' + allergyBadge + '</div>' +
-        '<div class="meta" style="color:var(--green);">Was: ' + origName + '</div>' +
-        (s.notes ? '<div class="meta">' + s.notes + '</div>' : '') +
-      '</div>' +
-      (canManageClaimed || isAdmin ?
-        '<div style="display:flex;gap:4px;align-items:center;">' +
-          (canManageClaimed ? '<button class="spotup-action-btn" onclick="event.stopPropagation();unclaimSpotUpAction(\'' + monday + '\',' + dayIdx + ',\'' + safeOrigName + '\',\'' + safeTime + '\')" title="Unclaim (revert to spot up)">Unclaim</button>' : '') +
-          (canManageClaimed ? '<button class="spotup-action-btn" onclick="event.stopPropagation();reSpotUpAction(\'' + monday + '\',' + dayIdx + ',\'' + safeOrigName + '\',\'' + safeTime + '\')" title="Put this claimed spot back up">Re-Spot</button>' : '') +
-          (isAdmin ? '<button class="remove-btn" title="Remove" onclick="event.stopPropagation();removeSignup(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')">&#215;</button>' : '') +
-        '</div>' : '') +
-    '</div>';
-  }
-
-  // === NORMAL STATE — whole row clickable to spot up (if permitted) ===
-  const rowClick = canSpotUp
-    ? 'onclick="openSpotUpModal(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')"'
-    : '';
-  return '<div class="signup-item ' + (canSpotUp ? 'can-spotup' : '') + (isServed ? ' served-item' : '') + '" ' + rowClick + ' style="display:flex;align-items:center;' + gradStyle + earlyRowStyle + '">' +
-    servedCb +
-    '<div style="flex:1;">' +
-      '<span class="name" style="' + gradNameStyle + '">' + display + '</span>' + allergyBadge +
-      (s.notes ? '<div class="meta">' + s.notes + '</div>' : '') +
-    '</div>' +
-    (isAdmin ? '<button class="remove-btn" title="Remove" onclick="event.stopPropagation();removeSignup(\'' + monday + '\',' + dayIdx + ',\'' + safeName + '\',\'' + safeTime + '\')">&#215;</button>' : '') +
-  '</div>';
+function rosterMeal(dayIdx) {
+  const day = rosterWeek.config[dayIdx];
+  return day.day + ' ' + mealWord(day.meal);
 }
 
-// =============================================
-//  SPOT UP MODAL & ACTIONS
-// =============================================
-
-async function toggleServed(monday, dayIdx, name, time, served) {
+// Runs a roster action, then shows fresh data and puts focus back on the day.
+async function rosterCall(action, data, done) {
+  const monday = viewMonday;
   try {
-    await apiCall('markServed', { monday, dayIndex: dayIdx, name, time, served });
-    loadViewData();
-  } catch(e) {
-    showToast('Could not update served status', 'error');
+    await apiCall(action, Object.assign({ monday }, data));
+  } catch (e) { return; }
+  showToast(done);
+  delete weekCacheTs[monday];
+  await loadViewData();
+  const head = document.getElementById('rDay-' + data.dayIndex);
+  if (head && document.activeElement === document.body) head.focus({ preventScroll: true });
+}
+
+async function rosterOffer(dayIdx, name, time) {
+  const mine = sameName(name, profile().name);
+  const meal = rosterMeal(dayIdx);
+  const ok = await askConfirm({
+    title: mine ? 'Offer your ' + meal + ' spot?' : 'Offer ' + name + '’s ' + meal + ' spot?',
+    body: mine ? 'Another member can claim your ' + time + ' seat. Until then it stays yours.'
+      : 'Another member can claim the ' + time + ' seat. Until then it stays ' + name + '’s.',
+    confirmLabel: mine ? 'Offer my spot' : 'Offer spot'
+  });
+  if (!ok) return;
+  await rosterCall('spotUp', { dayIndex: dayIdx, name, time },
+    mine ? 'Your ' + rosterWeek.config[dayIdx].day + ' spot is offered.' : name + '’s ' + rosterWeek.config[dayIdx].day + ' spot is offered.');
+}
+
+async function rosterClaim(dayIdx, origName, time) {
+  const p = profile();
+  const isAdmin = !!(currentUser && currentUser.isAdmin);
+  const what = rosterMeal(dayIdx) + ' at ' + time;
+  const opts = { title: 'Claim ' + what + '?', confirmLabel: 'Claim spot' };
+  if (isAdmin) {
+    opts.body = origName + '’s spot goes to the name below.';
+    opts.field = { label: 'Name', value: p.name };
+  } else if (!p.name) {
+    opts.body = 'You take ' + origName + '’s spot.';
+    opts.field = { label: 'Your name', value: '' };
+  } else {
+    opts.body = 'You take ' + origName + '’s spot.';
+  }
+  const answer = await askConfirm(opts);
+  if (!answer) return;
+  const name = opts.field ? answer : p.name;
+  if (!p.name && !isAdmin) rememberTypedName(name);
+  await rosterCall('claimSpotUp', { dayIndex: dayIdx, originalName: origName, time, claimerName: name },
+    sameName(name, p.name) || !p.name ? 'Claimed ' + what + '.' : name + ' has ' + origName + '’s spot.');
+}
+
+async function rosterKeep(dayIdx, name, time) {
+  const day = rosterWeek.config[dayIdx].day;
+  await rosterCall('cancelSpotUp', { dayIndex: dayIdx, name, time },
+    sameName(name, profile().name) ? 'Your ' + day + ' spot is yours again.' : name + '’s ' + day + ' spot is no longer offered.');
+}
+
+async function rosterUnclaim(dayIdx, origName, time) {
+  const ok = await askConfirm({
+    title: 'Unclaim ' + rosterMeal(dayIdx) + ' at ' + time + '?',
+    body: 'The spot goes back on offer under ' + origName + '’s name.',
+    confirmLabel: 'Unclaim'
+  });
+  if (!ok) return;
+  await rosterCall('unclaimSpotUp', { dayIndex: dayIdx, originalName: origName, time },
+    'The spot is back on offer under ' + origName + '’s name.');
+}
+
+async function rosterRemove(dayIdx, name, time) {
+  const meal = rosterMeal(dayIdx);
+  const ok = await askConfirm({
+    title: 'Remove ' + name + ' from ' + meal + '?',
+    body: 'Their ' + time + ' seat opens for another member.',
+    confirmLabel: 'Remove', cancelLabel: 'Keep', danger: true
+  });
+  if (!ok) return;
+  await rosterCall('removeSignup', { dayIndex: dayIdx, name, time }, 'Removed ' + name + ' from ' + meal + '.');
+}
+
+async function toggleServed(dayIdx, name, time, box) {
+  const served = box.checked;
+  const row = box.closest('.r-row');
+  if (row) row.classList.toggle('is-served', served);
+  try {
+    await apiCall('markServed', { monday: viewMonday, dayIndex: dayIdx, name, time, served });
+    const s = ((rosterWeek && rosterWeek.signups && rosterWeek.signups[dayIdx]) || []).find(x => x.name === name && (x.time || time) === time);
+    if (s) s.servedStatus = served ? 'served' : '';
+  } catch (e) {
+    box.checked = !served;
+    if (row) row.classList.toggle('is-served', !served);
   }
 }
 
-function openSpotUpModal(monday, dayIdx, name, time) {
+// ── Admin manual swap (used when spot-ups are off) ──
+function openAdminSwapModal(monday, dayIdx, name, time, spotStatus, origName) {
   const overlay = document.getElementById('spotupOverlay');
-  document.getElementById('spotupModalTitle').textContent = 'Spot Up';
-  document.getElementById('spotupModalSub').textContent = 'Mark ' + name + "'s spot as available for someone else to claim?";
-  document.getElementById('spotupModalBody').innerHTML = '<div style="font-family:var(--ui);font-size:14px;color:var(--text-dim);line-height:1.5;padding:8px 0;">This will mark the spot as open. Anyone can then claim it by entering their name.</div>';
-  document.getElementById('spotupModalActions').innerHTML =
-    '<button class="btn btn-secondary" onclick="closeSpotUpModal()">Cancel</button>' +
-    '<button class="btn btn-primary" style="background:#E65100;" onclick="doSpotUp(\'' + monday + '\',' + dayIdx + ',\'' + name.replace(/'/g, "\\'") + '\',\'' + time.replace(/'/g, "\\'") + '\')">Spot Up</button>';
-  overlay.classList.add('show');
-  lockScroll();
-}
-
-function openClaimModal(monday, dayIdx, origName, time) {
-  const overlay = document.getElementById('spotupOverlay');
-  document.getElementById('spotupModalTitle').textContent = 'Claim This Spot';
-  document.getElementById('spotupModalSub').textContent = 'Take over ' + origName + "'s spot.";
-  const prefilledName = (currentUser && currentUser.name && !currentUser.openAccess && !currentUser.guest) ? currentUser.name : '';
+  document.getElementById('spotupModalTitle').textContent = 'Reassign ' + name + '’s spot';
+  document.getElementById('spotupModalSub').textContent = origName ? 'Originally ' + origName + '’s.' : rosterMeal(dayIdx) + ' at ' + time + '.';
   document.getElementById('spotupModalBody').innerHTML =
-    '<div class="field" style="margin-bottom:0;">' +
-      '<label class="field-label">Your Name <span class="req">*</span></label>' +
-      '<input type="text" id="claimNameInput" placeholder="Enter your full name" value="' + prefilledName + '">' +
+    '<div class="field">' +
+      '<label class="field-label" for="adminSwapNameInput">New name</label>' +
+      '<input type="text" id="adminSwapNameInput" list="adminAddMembersList" autocomplete="off">' +
     '</div>';
-  document.getElementById('spotupModalActions').innerHTML =
-    '<button class="btn btn-secondary" onclick="closeSpotUpModal()">Cancel</button>' +
-    '<button class="btn btn-primary" onclick="doClaimSpotUp(\'' + monday + '\',' + dayIdx + ',\'' + origName.replace(/'/g, "\\'") + '\',\'' + time.replace(/'/g, "\\'") + '\')">Claim Spot</button>';
+  const q = v => String(v || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+  let actionsHtml = '<button type="button" class="btn btn-secondary" onclick="closeSpotUpModal()">Cancel</button>';
+  if (spotStatus === 'claimed' || spotStatus === 'spotup') {
+    const restoreName = origName || name;
+    actionsHtml += '<button type="button" class="btn btn-secondary" onclick="doAdminRestore(\'' + monday + '\',' + dayIdx + ',\'' + q(name) + '\',\'' + q(time) + '\',\'' + q(restoreName) + '\',\'' + q(spotStatus) + '\')">Give back to ' + escapeHtml(restoreName) + '</button>';
+  }
+  actionsHtml += '<button type="button" class="btn btn-primary" onclick="doAdminSwap(\'' + monday + '\',' + dayIdx + ',\'' + q(name) + '\',\'' + q(time) + '\',\'' + q(spotStatus) + '\',\'' + q(origName) + '\')">Reassign</button>';
+  document.getElementById('spotupModalActions').innerHTML = actionsHtml;
   overlay.classList.add('show');
   lockScroll();
-  setTimeout(() => { const el = document.getElementById('claimNameInput'); if (el) el.focus(); }, 400);
+  ensureAdminMembersCache();
+  setTimeout(() => { const el = document.getElementById('adminSwapNameInput'); if (el) el.focus(); }, 50);
 }
 
 function closeSpotUpModal() {
@@ -3069,119 +2767,19 @@ function closeSpotUpModal() {
   unlockScroll();
 }
 
-async function doSpotUp(monday, dayIdx, name, time) {
-  closeSpotUpModal();
-  showToast('Marking spot up...');
-  try {
-    const result = await apiCall('spotUp', { monday, dayIndex: dayIdx, name, time });
-    if (result.status === 'ok') {
-      showToast(name + "'s spot is now up for grabs!");
-      delete weekCacheTs[monday];
-      await loadViewData();
-    }
-  } catch (e) {}
-}
-
-async function doClaimSpotUp(monday, dayIdx, origName, time) {
-  const nameInput = document.getElementById('claimNameInput');
-  const claimerName = nameInput ? nameInput.value.trim() : '';
-  if (!claimerName) { showToast('Please enter your name', 'error'); return; }
-  closeSpotUpModal();
-  showToast('Claiming spot...');
-  try {
-    const result = await apiCall('claimSpotUp', { monday, dayIndex: dayIdx, originalName: origName, time, claimerName });
-    if (result.status === 'ok') {
-      showToast(claimerName + ' claimed ' + origName + "'s spot!");
-      delete weekCacheTs[monday];
-      await loadViewData();
-    }
-  } catch (e) {}
-}
-
-async function unclaimSpotUpAction(monday, dayIdx, origName, time) {
-  if (!confirm('Unclaim this spot? It will go back to being a spot up under ' + origName + "'s name.")) return;
-  showToast('Unclaiming...');
-  try {
-    const result = await apiCall('unclaimSpotUp', { monday, dayIndex: dayIdx, originalName: origName, time });
-    if (result.status === 'ok') {
-      showToast('Spot unclaimed — back to spot up');
-      delete weekCacheTs[monday];
-      await loadViewData();
-    }
-  } catch (e) {}
-}
-
-async function reSpotUpAction(monday, dayIdx, origName, time) {
-  if (!confirm('Put this spot back up? The claimer will be removed and it goes back to ' + origName + "'s spot up.")) return;
-  showToast('Re-spotting up...');
-  try {
-    // First unclaim (reverts to spotup with original name)
-    const result = await apiCall('unclaimSpotUp', { monday, dayIndex: dayIdx, originalName: origName, time });
-    if (result.status === 'ok') {
-      showToast('Spot is back up under ' + origName);
-      delete weekCacheTs[monday];
-      await loadViewData();
-    }
-  } catch (e) {}
-}
-
-async function cancelSpotUpAction(monday, dayIdx, name, time) {
-  if (!confirm('Cancel spot up for ' + name + '? Their spot will go back to normal.')) return;
-  showToast('Cancelling...');
-  try {
-    const result = await apiCall('cancelSpotUp', { monday, dayIndex: dayIdx, name, time });
-    if (result.status === 'ok') {
-      showToast('Spot up cancelled');
-      await loadViewData();
-    }
-  } catch (e) {}
-}
-
-// ── Admin manual swap (used when spot-ups are disabled) ──
-function openAdminSwapModal(monday, dayIdx, name, time, spotStatus, origName) {
-  const overlay = document.getElementById('spotupOverlay');
-  document.getElementById('spotupModalTitle').textContent = 'Admin: Manage Spot';
-  document.getElementById('spotupModalSub').textContent = name + (origName ? ' (was: ' + origName + ')' : '');
-
-  let bodyHtml = '<div class="field" style="margin-bottom:8px;">' +
-    '<label class="field-label">Replace with name <span class="req">*</span></label>' +
-    '<input type="text" id="adminSwapNameInput" placeholder="Enter replacement name" style="margin-bottom:0;">' +
-  '</div>';
-  document.getElementById('spotupModalBody').innerHTML = bodyHtml;
-
-  let actionsHtml = '<button class="btn btn-secondary" onclick="closeSpotUpModal()">Cancel</button>';
-  actionsHtml += '<button class="btn btn-primary" style="background:#5B8DEF;" onclick="doAdminSwap(\'' + monday + '\',' + dayIdx + ',\'' + name.replace(/'/g, "\\'") + '\',\'' + time.replace(/'/g, "\\'") + '\',\'' + (spotStatus||'') + '\',\'' + (origName||'').replace(/'/g, "\\'") + '\')">Assign</button>';
-  if (spotStatus === 'claimed' || spotStatus === 'spotup') {
-    const restoreName = origName || name;
-    actionsHtml += '<button class="btn btn-secondary" style="margin-left:4px;" onclick="doAdminRestore(\'' + monday + '\',' + dayIdx + ',\'' + name.replace(/'/g, "\\'") + '\',\'' + time.replace(/'/g, "\\'") + '\',\'' + restoreName.replace(/'/g, "\\'") + '\',\'' + (spotStatus||'') + '\')">Restore to ' + restoreName + '</button>';
-  }
-  document.getElementById('spotupModalActions').innerHTML = actionsHtml;
-
-  overlay.classList.add('show');
-  lockScroll();
-  setTimeout(() => { const el = document.getElementById('adminSwapNameInput'); if (el) el.focus(); }, 200);
-}
-
 async function doAdminSwap(monday, dayIdx, currentName, time, spotStatus, origName) {
-  const newName = (document.getElementById('adminSwapNameInput') || {}).value || '';
-  if (!newName.trim()) { showToast('Enter a name', 'error'); return; }
+  const newName = ((document.getElementById('adminSwapNameInput') || {}).value || '').trim();
+  if (!newName) { showToast('Enter a name.', 'error'); return; }
   closeSpotUpModal();
-  showToast('Updating...');
   delete weekCacheTs[monday];
   try {
-    // If already claimed, unclaim first to get back to spotup state
-    if (spotStatus === 'claimed') {
-      await apiCall('unclaimSpotUp', { monday, dayIndex: dayIdx, originalName: origName || currentName, time });
-    }
-    // If normal signup, mark as spot up first
-    if (!spotStatus || spotStatus === '') {
-      await apiCall('spotUp', { monday, dayIndex: dayIdx, name: currentName, time });
-    }
-    // Now claim it under the new name
-    const nameForClaim = (spotStatus === 'claimed') ? (origName || currentName) : currentName;
-    const result = await apiCall('claimSpotUp', { monday, dayIndex: dayIdx, originalName: nameForClaim, time, claimerName: newName.trim() });
+    // A claimed spot goes back to offered first; a normal signup is offered, then claimed
+    if (spotStatus === 'claimed') await apiCall('unclaimSpotUp', { monday, dayIndex: dayIdx, originalName: origName || currentName, time });
+    if (!spotStatus) await apiCall('spotUp', { monday, dayIndex: dayIdx, name: currentName, time });
+    const nameForClaim = spotStatus === 'claimed' ? (origName || currentName) : currentName;
+    const result = await apiCall('claimSpotUp', { monday, dayIndex: dayIdx, originalName: nameForClaim, time, claimerName: newName });
     if (result.status === 'ok') {
-      showToast(currentName + "'s spot assigned to " + newName.trim());
+      showToast(currentName + '’s spot now belongs to ' + newName + '.');
       await loadViewData();
     }
   } catch (e) {}
@@ -3189,27 +2787,14 @@ async function doAdminSwap(monday, dayIdx, currentName, time, spotStatus, origNa
 
 async function doAdminRestore(monday, dayIdx, currentName, time, origName, spotStatus) {
   closeSpotUpModal();
-  showToast('Restoring...');
   delete weekCacheTs[monday];
   try {
-    if (spotStatus === 'claimed') {
-      await apiCall('unclaimSpotUp', { monday, dayIndex: dayIdx, originalName: origName, time });
-    }
-    // Cancel the spot-up to restore to normal signup for origName
+    if (spotStatus === 'claimed') await apiCall('unclaimSpotUp', { monday, dayIndex: dayIdx, originalName: origName, time });
     const result = await apiCall('cancelSpotUp', { monday, dayIndex: dayIdx, name: origName, time });
     if (result.status === 'ok') {
-      showToast("Restored to " + origName + "'s original spot");
+      showToast('The spot is ' + origName + '’s again.');
       await loadViewData();
     }
-  } catch (e) {}
-}
-
-async function removeSignup(monday, dayIdx, name, time) {
-  if (!confirm('Remove ' + name + ' from this day?')) return;
-  try {
-    await apiCall('removeSignup', { monday, dayIndex: dayIdx, name, time });
-    showToast('Removed');
-    loadViewData();
   } catch (e) {}
 }
 
@@ -3562,7 +3147,7 @@ async function toggleSpotUp(enabled) {
     const cur = getCache('settings') || {};
     setCache('settings', { ...cur, spotUpEnabled: enabled });
     spotUpEnabled = enabled;
-    showToast(enabled ? 'Spot ups enabled' : 'Spot ups disabled — members will see "Put spot ups in chat"');
+    showToast(enabled ? 'Spot ups are on.' : 'Spot ups are off. Members are asked to use the club chat.');
   } catch(e) {
     showToast('Failed to update setting', 'error');
   }
@@ -3686,45 +3271,38 @@ async function ensureAdminMembersCache() {
 }
 
 function renderAdminAddNameBlock(monday, dayIdx, dayTimes) {
-  const blockId = 'adminAdd_' + dayIdx;
-  const timeSelect = dayTimes.length > 1
-    ? '<select id="' + blockId + '_time" style="font-size:12px;padding:5px 24px 5px 8px;width:auto;">' +
+  const id = 'adminAdd_' + dayIdx;
+  const args = '\'' + monday + '\',' + dayIdx;
+  const time = dayTimes.length > 1
+    ? '<select id="' + id + '_time" aria-label="Time">' +
         dayTimes.map(t => '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>').join('') +
       '</select>'
-    : '<input type="hidden" id="' + blockId + '_time" value="' + escapeHtml(dayTimes[0] || '12:00 PM') + '">';
-
-  return '<div class="admin-add-block" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);">' +
-    '<button id="' + blockId + '_toggle" class="btn btn-secondary" style="font-size:12px;padding:6px 12px;width:auto;" ' +
-      'onclick="toggleAdminAddBlock(\'' + monday + '\',' + dayIdx + ')">+ Add name</button>' +
-    '<div id="' + blockId + '_form" style="display:none;align-items:center;gap:6px;flex-wrap:wrap;">' +
-      '<input type="text" id="' + blockId + '_name" list="adminAddMembersList" placeholder="Name" autocomplete="off" ' +
-        'style="font-size:13px;padding:6px 8px;flex:1;min-width:140px;" ' +
-        'onkeydown="if(event.key===\'Enter\'){event.preventDefault();submitAdminAddSignup(\'' + monday + '\',' + dayIdx + ');}">' +
-      timeSelect +
-      '<button class="btn btn-primary" style="font-size:12px;padding:6px 12px;width:auto;" ' +
-        'onclick="submitAdminAddSignup(\'' + monday + '\',' + dayIdx + ')">Add</button>' +
-      '<button class="btn btn-secondary" style="font-size:12px;padding:6px 10px;width:auto;" ' +
-        'onclick="toggleAdminAddBlock(\'' + monday + '\',' + dayIdx + ')" title="Cancel">&#x2715;</button>' +
+    : '<input type="hidden" id="' + id + '_time" value="' + escapeHtml(dayTimes[0] || '12:00 PM') + '">';
+  return '<div class="r-add">' +
+    '<button type="button" class="link" id="' + id + '_toggle" onclick="toggleAdminAddBlock(' + args + ')">Add a name</button>' +
+    '<div class="r-add-form" id="' + id + '_form" hidden>' +
+      '<input type="text" id="' + id + '_name" list="adminAddMembersList" autocomplete="off" aria-label="Name" placeholder="Name" ' +
+        'onkeydown="if(event.key===\'Enter\'){event.preventDefault();submitAdminAddSignup(' + args + ');}">' +
+      time +
+      '<div class="r-add-actions">' +
+        '<button type="button" class="link" onclick="toggleAdminAddBlock(' + args + ')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" onclick="submitAdminAddSignup(' + args + ')">Add</button>' +
+      '</div>' +
     '</div>' +
   '</div>';
 }
 
 async function toggleAdminAddBlock(monday, dayIdx) {
-  const blockId = 'adminAdd_' + dayIdx;
-  const form = document.getElementById(blockId + '_form');
-  const btn = document.getElementById(blockId + '_toggle');
+  const id = 'adminAdd_' + dayIdx;
+  const form = document.getElementById(id + '_form');
+  const btn = document.getElementById(id + '_toggle');
   if (!form) return;
-  const isOpen = form.style.display !== 'none';
-  if (isOpen) {
-    form.style.display = 'none';
-    if (btn) btn.style.display = '';
-  } else {
-    form.style.display = 'flex';
-    if (btn) btn.style.display = 'none';
-    await ensureAdminMembersCache();
-    const input = document.getElementById(blockId + '_name');
-    if (input) { input.value = ''; input.focus(); }
-  }
+  form.hidden = !form.hidden;
+  if (btn) btn.hidden = !form.hidden;
+  if (form.hidden) { if (btn) btn.focus(); return; }
+  const input = document.getElementById(id + '_name');
+  if (input) { input.value = ''; input.focus(); }
+  await ensureAdminMembersCache();
 }
 
 async function submitAdminAddSignup(monday, dayIdx) {
@@ -3733,7 +3311,7 @@ async function submitAdminAddSignup(monday, dayIdx) {
   const timeEl = document.getElementById(blockId + '_time');
   const name = (nameEl && nameEl.value || '').trim();
   const time = (timeEl && timeEl.value) || '12:00 PM';
-  if (!name) { showToast('Enter a name', 'error'); return; }
+  if (!name) { showToast('Enter a name.', 'error'); if (nameEl) nameEl.focus(); return; }
 
   try {
     const result = await apiCall('adminAddSignup', { monday, dayIndex: dayIdx, name, time });
@@ -3742,8 +3320,8 @@ async function submitAdminAddSignup(monday, dayIdx) {
       return;
     }
     const dayInfo = (viewEnabledDays || []).find(d => d.configIdx === dayIdx);
-    const label = dayInfo ? (dayInfo.day.day + ' ' + dayInfo.day.meal) : 'meal';
-    showToast('Added ' + name + ' to ' + label);
+    const label = dayInfo ? (dayInfo.day.day + ' ' + mealWord(dayInfo.day.meal)) : 'the meal';
+    showToast('Added ' + name + ' to ' + label + '.');
     delete weekCache[monday];
     delete weekCacheTs[monday];
     await loadViewData(false);

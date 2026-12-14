@@ -82,6 +82,7 @@
   .week-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
   .week-range { min-width: 0; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.25; }
   .week-bar .btn { flex-shrink: 0; }
+  .nowrap { white-space: nowrap; }
   .freeze-line { margin: 4px 0 16px; font-size: 15px; color: var(--dim); }
 
   /* Day list */
@@ -139,6 +140,12 @@
   .guest-row { display: flex; align-items: center; gap: 12px; }
   .guest-row input { flex: 1; min-width: 0; }
   .ed-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+  .ed-footer > .ed-error { flex-basis: 100%; margin-top: 0; }
+  @media (max-width: 359px) {
+    .editor { margin: 0 12px; }
+    .ed-footer { column-gap: 8px; }
+    .ed-footer .btn { padding: 0 12px; font-size: 16px; }
+  }
   .ed-claims { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
 
   /* Confirm dialog */
@@ -252,6 +259,8 @@
   .r-meta { font-size: 15px; color: var(--dim); overflow-wrap: anywhere; }
   .r-flag { color: var(--action); font-weight: 600; }
   .r-acts { display: flex; align-items: center; justify-content: flex-end; gap: 4px 16px; margin-left: auto; white-space: nowrap; }
+  .r-acts .link { min-width: var(--control); justify-content: center; }
+  .r-served-hit { display: inline-flex; align-items: center; justify-content: center; width: var(--control); height: var(--control); margin: -8px 0 -8px -13px; flex-shrink: 0; cursor: pointer; }
   .r-served { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--action); cursor: pointer; }
   .r-remove { display: inline-flex; align-items: center; justify-content: center; width: var(--control); height: var(--control); margin-right: -12px; background: none; border: 0; border-radius: var(--radius); color: var(--dim); cursor: pointer; }
   .r-remove:hover { color: var(--danger); background: var(--sunk); }
@@ -1684,9 +1693,17 @@ function toggleWeek(inputId, load) {
 
 function renderWeekBar(rangeId, toggleId, monday) {
   const range = document.getElementById(rangeId);
-  if (range) range.textContent = weekRangeLabel(monday);
+  // Keep "14–18" together; a range across months may still break after the dash
+  if (range) range.innerHTML = escapeHtml(weekRangeLabel(monday)).replace(/(\d+–\d+)/, '<span class="nowrap">$1</span>');
   const toggle = document.getElementById(toggleId);
-  if (toggle) toggle.textContent = monday === homeMonday() ? 'Next week' : 'This week';
+  if (toggle) {
+    const home = homeMonday();
+    const target = monday === home ? addDaysISO(home, 7) : home;
+    const now = getCurrentMonday();
+    toggle.textContent = target === now ? 'This week'
+      : target === addDaysISO(now, 7) ? 'Next week'
+      : 'Week of ' + new Date(target + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  }
 }
 
 function freezeLine(week) {
@@ -1755,6 +1772,8 @@ document.addEventListener('click', e => {
 
 function signOut() {
   clearPersistedSession();
+  // The next person on this browser must not inherit this name and diet
+  localStorage.removeItem('delphic_prefs');
   // Skip open access once so the sign-in screen shows
   sessionStorage.setItem('delphic_show_signin', '1');
   location.reload();
@@ -2014,6 +2033,7 @@ function editorHtml(v, p) {
     }
     if (v.open && (v.mine || !v.full)) {
       if (v.times.length > 1) html += pickerHtml(v);
+      else html += '<p class="ed-note">' + escapeHtml(v.day.meal + ' at ' + slotLabel(v.times[0], v.day)) + '</p>';
       html += '<div class="ed-action" id="edAction">' + actionHtml() + '</div>';
       html += optionsHtml(v);
     }
@@ -2028,7 +2048,7 @@ function mySpotHtml(v) {
       '<div><button type="button" class="btn btn-secondary" onclick="keepSpot()">Keep my spot</button></div>';
   }
   if (!spotUpEnabled) return '<p class="ed-note">Sign-ups closed. If you can’t come, post your spot in the club chat.</p>';
-  return '<p class="ed-note">Sign-ups closed. You can offer your spot to another member.</p>' +
+  return '<p class="ed-note">Sign-ups closed.</p>' +
     '<div><button type="button" class="btn btn-secondary" onclick="offerSpot()">Offer my spot</button></div>';
 }
 
@@ -2068,6 +2088,8 @@ function alsoChoices(v) {
     if (!other.open || other.mine || other.full) return null;
     const time = repeatTime(d, editor.time);
     if (editor.time && !time) return null;
+    const slot = time && other.slots.find(sl => sl.time === time);
+    if (slot && slot.left <= 0) return null;
     return { idx: i, label: d.day + (time ? ' ' + time : '') };
   }).filter(Boolean);
 }
@@ -2142,7 +2164,7 @@ function syncEditor() {
   const action = document.getElementById('edAction');
   if (action) action.innerHTML = actionHtml();
   const footer = document.getElementById('edFooter');
-  if (footer) footer.innerHTML = footerHtml(v);
+  if (footer) footer.innerHTML = (!action && editor.error ? '<p class="ed-error" role="alert">' + escapeHtml(editor.error) + '</p>' : '') + footerHtml(v);
   const set = document.getElementById('edOptSet');
   if (set) set.textContent = optionsSummary();
 }
@@ -2227,8 +2249,9 @@ function savedToast(entries, result, wasSaved) {
 }
 
 async function reloadAfter(monday, dayIdx) {
-  editor = null;
+  if (!editor || editor.dayIdx === dayIdx) editor = null;
   delete weekCacheTs[monday];
+  delete weekCache[monday];
   await loadWeekData();
   const head = document.getElementById('dayHead-' + dayIdx);
   if (head && document.activeElement === document.body) head.focus({ preventScroll: true });
@@ -2395,6 +2418,12 @@ function askConfirm(opts) {
   if (!dlg) return;
   // A click on the backdrop lands on the dialog itself; the form fills the box
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close('cancel'); });
+  const input = document.getElementById('askField');
+  if (input) input.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (input.value.trim()) dlg.close('ok');
+  });
   dlg.addEventListener('close', () => {
     const pending = _ask;
     _ask = null;
@@ -2629,7 +2658,7 @@ function rosterRowHtml(s, slotTime, v, ctx) {
   if (status === 'claimed' && s.spotUpOrigName) meta.push('<span class="r-flag">Claimed from ' + escapeHtml(s.spotUpOrigName) + '</span>');
   if (s.early) meta.push('Early plate');
   if (s.gradGasman === true || s.gradGasman === 'true' || s.gradGasman === 'TRUE') meta.push('Grad Gasman');
-  if (ctx.isAdmin && !ctx.grouped && CATEGORIES.includes(s.diet) && s.diet !== CATEGORIES[0]) meta.push(escapeHtml(s.diet));
+  if (ctx.isAdmin && (!ctx.grouped || s.early || isMine) && CATEGORIES.includes(s.diet) && s.diet !== CATEGORIES[0]) meta.push(escapeHtml(s.diet));
   if (ctx.isAdmin && s.allergies) meta.push('Allergies: ' + escapeHtml(s.allergies));
   if ((ctx.isAdmin || isMine) && s.notes) meta.push(escapeHtml(s.notes));
 
@@ -2661,8 +2690,8 @@ function rosterRowHtml(s, slotTime, v, ctx) {
   }
 
   const served_ = ctx.isAdmin
-    ? '<input type="checkbox" class="r-served" title="Served" aria-label="Served: ' + escapeHtml(s.name) + '"' +
-        ' data-day="' + v.idx + '" data-name="' + escapeHtml(s.name) + '" data-time="' + escapeHtml(time) + '"' + (served ? ' checked' : '') + '>'
+    ? '<label class="r-served-hit"><input type="checkbox" class="r-served" title="Served" aria-label="Served: ' + escapeHtml(s.name) + '"' +
+        ' data-day="' + v.idx + '" data-name="' + escapeHtml(s.name) + '" data-time="' + escapeHtml(time) + '"' + (served ? ' checked' : '') + '></label>'
     : '';
   return '<li class="r-row' + (isMine ? ' is-mine' : '') + (served ? ' is-served' : '') + '">' + served_ +
     '<span class="r-text"><span class="r-name">' + escapeHtml(s.name) + (isMine ? '<span class="sr-only"> (you)</span>' : '') + '</span>' +

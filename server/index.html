@@ -5,103 +5,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Delphic Meals</title>
 <link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.google.com">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Crimson+Pro:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Crimson+Pro:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
-    --bg: #F5F3EF;
-    --bg-deep: #EDEAE4;
-    --surface: #FFFFFF;
-    --surface2: #F8F7F4;
-    --surface3: #F0EDE8;
-    --border: #D4CFC6;
-    --border-light: #BFB9AD;
-    --text: #2C2C2C;
-    --text-bright: #1A1A1A;
-    --text-dim: #7A7468;
-    --accent: #8B6914;
-    --accent-muted: #A47E1E;
-    --accent-glow: #8B691408;
-    --accent-glow2: #8B691412;
-    --green: #3D7A4E;
-    --red: #B14242;
-    --orange: #B07A2A;
+    --serif: Georgia, "Times New Roman", serif;
+    --ui: "Gill Sans", "Gill Sans MT", Seravek, Calibri, sans-serif;
+    --bg: #faf8f2;
+    --surface: #fffefa;
+    --sunk: #f3efe5;
+    --ink: #1f1d1a;
+    --dim: #6b665d;
+    --rule: #e2ddd2;
+    --rule-strong: #8f8778;
+    --action: #28466b;
+    --action-hover: #1f395b;
+    --action-text: #faf8f2;
+    --danger: #9a3324;
+    --radius: 4px;
+    --control: 48px;
+
+    /* Older names still used by admin and Moose markup */
+    --bg-deep: var(--sunk);
+    --surface2: var(--sunk);
+    --surface3: var(--sunk);
+    --border: var(--rule);
+    --border-light: var(--rule-strong);
+    --text: var(--ink);
+    --text-bright: var(--ink);
+    --text-dim: var(--dim);
+    --accent: var(--action);
+    --accent-muted: var(--action);
+    --accent-glow: #28466b0d;
+    --accent-glow2: #28466b14;
+    --green: var(--action);
+    --red: var(--danger);
+    --orange: var(--ink);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Jost', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-  }
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background: radial-gradient(ellipse at 15% 10%, #8B691406 0%, transparent 50%),
-                radial-gradient(ellipse at 85% 90%, #D4CFC620 0%, transparent 50%);
-    pointer-events: none; z-index: 0;
-  }
-  .app { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 24px 16px 80px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--ui); font-size: 17px; line-height: 1.45; background: var(--bg); color: var(--ink); min-height: 100vh; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .app { max-width: 680px; margin: 0 auto; padding: 0 16px 96px; }
 
-  .header { text-align: center; padding: 48px 0 36px; margin-bottom: 32px; }
-  .header-rule { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-muted), transparent); margin: 0 auto 20px; }
-  .header-badge { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); padding: 6px 20px; border-radius: 2px; margin-bottom: 24px; }
-  .header h1 { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 600; letter-spacing: 0.5px; color: var(--text-bright); margin-bottom: 12px; line-height: 1.1; }
-  .header p { font-family: 'Crimson Pro', serif; color: var(--text-dim); font-size: 16px; line-height: 1.6; font-style: italic; max-width: 420px; margin: 0 auto; }
+  .header { text-align: center; padding: 32px 0 24px; }
+  .header h1 { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.2; }
+  .header p { color: var(--dim); font-size: 15px; max-width: 420px; margin: 8px auto 0; }
 
-  .tabs { display: flex; gap: 0; margin-bottom: 32px; border-bottom: 1px solid var(--border); }
-  .tab { flex: 1; padding: 14px 8px; text-align: center; cursor: pointer; font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); transition: all .25s; border: none; background: transparent; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .tab:hover { color: var(--text); }
-  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tabs { display: flex; gap: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
+  .tab { min-height: var(--control); padding: 0 2px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 17px; color: var(--dim); cursor: pointer; }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--action); border-bottom-color: var(--action); }
 
-  .section { display: none; animation: fadeUp .4s ease; }
+  .section { display: none; }
   .section.active { display: block; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-  .field { margin-bottom: 24px; }
-  .field-label { display: block; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; }
-  .field-label .req { color: var(--red); }
+  .field { margin-bottom: 16px; }
+  .field-label, .label { display: block; font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .field-label .req { color: var(--danger); }
 
-  input[type="text"], input[type="number"], input[type="date"], textarea, select {
-    width: 100%; padding: 13px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--text-bright); font-family: 'Crimson Pro', serif; font-size: 16px; transition: border-color .2s, box-shadow .2s; outline: none;
+  input[type="text"], input[type="number"], input[type="date"], input[type="datetime-local"], input[type="email"], textarea, select {
+    width: 100%; min-height: var(--control); padding: 0 12px; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius); color: var(--ink); font-size: 17px;
   }
-  input:focus, textarea:focus, select:focus { border-color: var(--accent-muted); box-shadow: 0 0 0 2px var(--accent-glow); }
-  textarea { resize: vertical; min-height: 72px; }
-  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%237A8599' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
-  select option { background: var(--surface); color: var(--text); }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--action); outline-offset: -1px; border-color: var(--action); }
+  input::placeholder, textarea::placeholder { color: var(--dim); opacity: 1; }
+  textarea { padding: 12px; min-height: 96px; resize: vertical; }
+  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236b665d' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
 
   .option-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-  .option-pill { position: relative; cursor: pointer; }
+  .option-pill { position: relative; display: inline-flex; cursor: pointer; }
   .option-pill input { position: absolute; opacity: 0; pointer-events: none; }
-  .option-pill .pill-label { display: inline-block; padding: 9px 16px; border-radius: 3px; border: 1px solid var(--border); background: var(--surface); font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 400; color: var(--text-dim); transition: all .2s; user-select: none; letter-spacing: .3px; }
-  .option-pill input:checked + .pill-label { border-color: var(--accent-muted); background: var(--accent-glow2); color: var(--accent); }
-  .option-pill:hover .pill-label { border-color: var(--border-light); color: var(--text); }
+  .option-pill .pill-label { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface); font-size: 15px; color: var(--ink); user-select: none; }
+  .option-pill input:checked + .pill-label { background: var(--action); border-color: var(--action); color: var(--action-text); }
+  .option-pill input:focus-visible + .pill-label { outline: 2px solid var(--action); outline-offset: 2px; }
 
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
-  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
-  .card-sub { font-family: 'Crimson Pro', serif; color: var(--text-dim); font-size: 14px; font-style: italic; margin-bottom: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+  .card-title { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .card-sub { color: var(--dim); font-size: 15px; margin-bottom: 16px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--control); padding: 0 20px; border: 1px solid transparent; border-radius: var(--radius); font-family: var(--ui); font-size: 17px; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
+  .btn-primary { background: var(--action); color: var(--action-text); }
+  .btn-primary:hover { background: var(--action-hover); }
+  .btn-secondary { background: transparent; color: var(--action); border-color: var(--rule-strong); }
+  .btn-secondary:hover { background: var(--sunk); }
+  .btn-block { width: 100%; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .link { display: inline-flex; align-items: center; min-height: var(--control); padding: 0; background: none; border: 0; font-size: 15px; color: var(--action); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .link-danger { color: var(--danger); }
 
   .day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px; margin-bottom: 24px; }
   .day-card { border: 1px solid var(--border); border-radius: 4px; padding: 16px 12px; cursor: pointer; transition: all .2s; background: var(--surface); text-align: center; min-width: 0; }
   .day-card:hover { border-color: var(--border-light); background: var(--surface2); }
   .day-card.selected { border-color: var(--accent-muted); background: var(--accent-glow2); }
   .day-card.full { border-color: var(--red); opacity: .4; cursor: not-allowed; }
-  .day-card .day-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 16px; color: var(--text-bright); margin-bottom: 1px; }
-  .day-card .day-meal { font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+  .day-card .day-name { font-family:var(--serif); font-weight: 600; font-size: 16px; color: var(--text-bright); margin-bottom: 1px; }
+  .day-card .day-meal { font-size: 10px; font-weight: 500; color: var(--accent); }
   .day-card .day-date { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
-  .day-card .day-spots { font-size: 10px; font-weight: 500; letter-spacing: .5px; margin-top: 8px; padding: 3px 8px; border-radius: 2px; display: inline-block; }
+  .day-card .day-spots { font-size: 10px; font-weight: 500; margin-top: 8px; padding: 3px 8px; border-radius: 2px; display: inline-block; }
   .day-card .day-spots.open { background: #3D7A4E12; color: var(--green); }
   .day-card .day-spots.almost { background: #B07A2A12; color: var(--orange); }
   .day-card .day-spots.full-tag { background: #B1424212; color: var(--red); }
-  .day-card .day-menu-preview { font-family: 'Crimson Pro', serif; font-size: 11px; font-style: italic; color: var(--text-dim); margin-top: 6px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .day-card .day-menu-preview { font-family:var(--ui); font-size: 11px; color: var(--text-dim); margin-top: 6px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   #mySignupsSummary { overflow: hidden; max-width: 100%; }
-  .my-signups-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text-bright); }
+  .my-signups-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); font-family:var(--ui); font-size: 15px; color: var(--text-bright); }
   .my-signups-row:last-child { border-bottom: none; }
   .my-signups-row > span { flex: 1; min-width: 0; overflow-wrap: break-word; }
   .my-signups-cancel { flex-shrink: 0; background: none; border: none; cursor: pointer; color: var(--text-dim); font-size: 18px; padding: 0 2px; line-height: 1; transition: color .15s; }
@@ -113,60 +121,52 @@
   .time-chip:hover { border-color: var(--border-light); }
   .time-chip.selected { border-color: var(--accent-muted); background: var(--accent-glow2); }
   .time-chip.disabled { opacity: .35; cursor: not-allowed; pointer-events: none; }
-  .time-chip .time-label { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 16px; color: var(--text-bright); }
+  .time-chip .time-label { font-family:var(--serif); font-weight: 600; font-size: 16px; color: var(--text-bright); }
   .time-chip .time-spots { font-size: 11px; color: var(--text-dim); margin-top: 3px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 28px; border-radius: 3px; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all .2s; border: none; }
-  .btn-primary { background: var(--accent); color: var(--bg-deep); width: 100%; }
-  .btn-primary:hover { background: var(--accent-muted); }
-  .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .btn-secondary:hover { border-color: var(--border-light); background: var(--surface2); }
-  .btn:disabled { opacity: .35; cursor: not-allowed; }
-
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--green); color: #fff; padding: 12px 24px; border-radius: 3px; font-weight: 500; font-size: 13px; z-index: 999; transition: transform .4s cubic-bezier(.36,.66,.04,1); pointer-events: none; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
-  .toast.show { transform: translateX(-50%) translateY(0); pointer-events: auto; }
-  .toast-undo { background: none; border: 1px solid rgba(255,255,255,.5); color: #fff; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .5px; padding: 3px 10px; border-radius: 2px; cursor: pointer; margin-left: 14px; vertical-align: middle; transition: background .15s; }
-  .toast-undo:hover { background: rgba(255,255,255,.15); }
+  .toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translate(-50%, 160%); width: max-content; max-width: min(560px, calc(100vw - 32px)); padding: 12px 16px; border-radius: var(--radius); background: var(--ink); color: var(--bg); font-size: 15px; line-height: 1.4; z-index: 1100; visibility: hidden; transition: transform .2s ease, visibility 0s .2s; pointer-events: none; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform .2s ease; pointer-events: auto; }
+  .toast.toast-error { background: var(--danger); }
+  .toast-undo { margin-left: 12px; background: none; border: 0; color: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 
   .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
   .setting-row:last-child { border-bottom: none; }
   .setting-info { flex: 1; }
-  .setting-name { font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 15px; color: var(--text-bright); }
+  .setting-name { font-family:var(--ui); font-weight: 600; font-size: 15px; color: var(--text-bright); }
   .setting-desc { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
   .setting-row input[type="number"] { width: 72px; text-align: center; font-size: 14px; }
 
-  .info-banner { background: #5B8DEF08; border: 1px solid #5B8DEF20; border-radius: 4px; padding: 14px 18px; font-family: 'Crimson Pro', serif; font-size: 14px; color: #3B6BC4; margin-bottom: 20px; line-height: 1.5; }
-  .menu-display { background: var(--surface2); border-radius: 4px; padding: 12px 16px; margin-bottom: 16px; font-family: 'Crimson Pro', serif; font-size: 14px; line-height: 1.6; color: var(--text-dim); border-left: 2px solid var(--accent-muted); }
+  .info-banner { background: #5B8DEF08; border: 1px solid #5B8DEF20; border-radius: 4px; padding: 14px 18px; font-family:var(--ui); font-size: 14px; color: #3B6BC4; margin-bottom: 20px; line-height: 1.5; }
+  .menu-display { background: var(--surface2); border-radius: 4px; padding: 12px 16px; margin-bottom: 16px; font-family:var(--ui); font-size: 14px; line-height: 1.6; color: var(--text-dim); border-left: 2px solid var(--accent-muted); }
   .menu-display strong { color: var(--text-bright); }
 
   .signup-list { margin-top: 6px; }
   .signup-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 3px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 5px; font-size: 13px; }
-  .signup-item .name { font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 15px; }
+  .signup-item .name { font-family:var(--ui); font-weight: 600; font-size: 15px; }
   .signup-item .meta { color: var(--text-dim); font-size: 12px; }
   .guest-builder { margin-bottom: 10px; }
   .guest-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
   .guest-row input { flex: 1; min-width: 0; margin: 0; }
-  .guest-add-btn { margin-top: 6px; background: transparent; border: 1px dashed var(--border); color: var(--accent); border-radius: 3px; padding: 7px 10px; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .8px; text-transform: uppercase; cursor: pointer; }
+  .guest-add-btn { margin-top: 6px; background: transparent; border: 1px dashed var(--border); color: var(--accent); border-radius: 3px; padding: 7px 10px; font-family:var(--ui); font-size: 11px; font-weight: 500; cursor: pointer; }
   .guest-add-btn:hover { border-color: var(--accent-muted); background: var(--accent-glow2); }
   .guest-remove-btn { flex-shrink: 0; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--border); border-radius: 3px; color: var(--red); cursor: pointer; font-size: 16px; line-height: 1; }
   .guest-remove-btn:hover { border-color: var(--red); }
-  .guest-section-label { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin: 10px 0 4px; }
+  .guest-section-label { font-size: 11px; font-weight: 600; color: var(--text-dim); margin: 10px 0 4px; }
   .guest-display-item { display: flex; align-items: baseline; gap: 5px; padding: 7px 12px; border-radius: 3px; background: #5B8DEF08; border: 1px solid #5B8DEF20; margin-bottom: 5px; font-size: 13px; }
-  .guest-display-item .guest-name { font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 15px; color: var(--text-bright); }
+  .guest-display-item .guest-name { font-family:var(--ui); font-weight: 600; font-size: 15px; color: var(--text-bright); }
   .guest-display-item .guest-host { color: var(--text-dim); font-size: 12px; }
   .remove-btn { background: none; border: none; color: var(--red); cursor: pointer; font-size: 16px; padding: 0 4px; opacity: .6; transition: opacity .2s; }
   .remove-btn:hover { opacity: 1; }
 
-  .tag { display: inline-block; padding: 2px 10px; border-radius: 2px; font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 2px; font-size: 10px; font-weight: 500; }
   .tag-green { background: #3D7A4E12; color: var(--green); }
   .tag-orange { background: #B07A2A12; color: var(--orange); }
   .tag-red { background: #B1424212; color: var(--red); }
 
-  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(0,0,0,.15); border-top-color: var(--accent); border-radius: 50%; animation: spin .6s linear infinite; }
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--rule); border-top-color: var(--action); border-radius: 50%; animation: spin .6s linear infinite; }
   .spinner-sm { width: 14px; height: 14px; border-width: 2px; }
   .spinner-lg { width: 22px; height: 22px; border-width: 3px; }
-  .btn-primary .spinner { border-color: rgba(0,0,0,.18); border-top-color: rgba(0,0,0,.65); }
-  .btn-primary:disabled { opacity: .75; cursor: not-allowed; }
+  .btn-primary .spinner { border-color: #faf8f255; border-top-color: var(--action-text); }
   @keyframes spin { to { transform: rotate(360deg); } }
 
 
@@ -177,20 +177,20 @@
   .confirm-overlay.show .confirm-modal { transform: scale(1) translateY(0); }
   .confirm-logo { width: 100px; height: auto; margin: 0 auto 24px; display: block; opacity: .85; }
   .confirm-rule { width: 50px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-muted), transparent); margin: 0 auto 20px; }
-  .confirm-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--text-bright); margin-bottom: 8px; line-height: 1.2; }
-  .confirm-sub { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text-dim); font-style: italic; line-height: 1.5; margin-bottom: 6px; }
-  .confirm-days { font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin: 16px 0 24px; line-height: 1.8; }
-  .confirm-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 32px; border-radius: 3px; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all .2s; border: 1px solid var(--border); background: transparent; color: var(--text); }
+  .confirm-title { font-family:var(--serif); font-size: 26px; font-weight: 600; color: var(--text-bright); margin-bottom: 8px; line-height: 1.2; }
+  .confirm-sub { font-family:var(--ui); font-size: 15px; color: var(--text-dim); line-height: 1.5; margin-bottom: 6px; }
+  .confirm-days { font-family:var(--ui); font-size: 12px; font-weight: 500; color: var(--accent); margin: 16px 0 24px; line-height: 1.8; }
+  .confirm-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 32px; border-radius: 3px; font-family:var(--ui); font-size: 12px; font-weight: 500; cursor: pointer; transition: all .2s; border: 1px solid var(--border); background: transparent; color: var(--text); }
   .confirm-btn:hover { border-color: var(--accent-muted); color: var(--accent); background: var(--accent-glow2); }
 
   /* Spot Up styles */
-  .spotup-badge { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: #E65100; color: #fff; margin-left: 6px; vertical-align: middle; }
-  .spotup-claimed-badge { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: var(--green); color: #fff; margin-left: 6px; vertical-align: middle; }
+  .spotup-badge { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 9px; font-weight: 700; background: #E65100; color: #fff; margin-left: 6px; vertical-align: middle; }
+  .spotup-claimed-badge { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 9px; font-weight: 700; background: var(--green); color: #fff; margin-left: 6px; vertical-align: middle; }
   .signup-item.spotup-item { border-color: #E6510040; background: #FFF3E0; border-left: 3px solid #E65100; }
   .signup-item.claimed-item { border-color: #3D7A4E40; background: #E8F5E9; border-left: 3px solid var(--green); }
-  .spotup-claim-btn { background: #E65100; color: #fff; border: none; border-radius: 3px; padding: 6px 14px; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all .2s; }
+  .spotup-claim-btn { background: #E65100; color: #fff; border: none; border-radius: 3px; padding: 6px 14px; font-family:var(--ui); font-size: 11px; font-weight: 500; cursor: pointer; transition: all .2s; }
   .spotup-claim-btn:hover { background: #BF360C; }
-  .spotup-action-btn { background: none; border: 1px solid var(--border); border-radius: 3px; padding: 4px 10px; font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; color: var(--text-dim); transition: all .2s; margin-left: 4px; }
+  .spotup-action-btn { background: none; border: 1px solid var(--border); border-radius: 3px; padding: 4px 10px; font-family:var(--ui); font-size: 10px; font-weight: 500; cursor: pointer; color: var(--text-dim); transition: all .2s; margin-left: 4px; }
   .spotup-action-btn:hover { border-color: var(--accent-muted); color: var(--accent); }
   .signup-item.can-spotup { cursor: pointer; transition: opacity .15s; }
   .signup-item.can-spotup:hover { opacity: .8; }
@@ -207,8 +207,8 @@
   .spotup-overlay.show { opacity: 1; pointer-events: auto; }
   .spotup-modal { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 32px 28px 28px; max-width: 380px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.08); transform: scale(.92) translateY(12px); transition: transform .4s cubic-bezier(.36,.66,.04,1); }
   .spotup-overlay.show .spotup-modal { transform: scale(1) translateY(0); }
-  .spotup-modal-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
-  .spotup-modal-sub { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text-dim); font-style: italic; margin-bottom: 16px; }
+  .spotup-modal-title { font-family:var(--serif); font-size: 22px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+  .spotup-modal-sub { font-family:var(--ui); font-size: 14px; color: var(--text-dim); margin-bottom: 16px; }
   .spotup-modal-actions { display: flex; gap: 8px; margin-top: 16px; }
   .spotup-modal-actions .btn { flex: 1; font-size: 12px; padding: 11px 16px; }
     
@@ -217,27 +217,27 @@
   /* App loading overlay */
   #appLoading { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity .35s; }
   #appLoading.fade-out { opacity: 0; pointer-events: none; }
-  .app-loading-logo { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 600; color: var(--text-bright); line-height: 1.1; text-align: center; }
-  .app-loading-sub { font-family: 'Crimson Pro', serif; font-size: 13px; color: var(--text-dim); font-style: italic; }
+  .app-loading-logo { font-family:var(--serif); font-size: 38px; font-weight: 600; color: var(--text-bright); line-height: 1.1; text-align: center; }
+  .app-loading-sub { font-family:var(--ui); font-size: 13px; color: var(--text-dim); }
   /* Sign-in overlay */
   .signin-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; display: flex; align-items: safe center; justify-content: center; overflow-y: auto; }
   .signin-modal { text-align: center; padding: 48px 40px; max-width: 400px; width: 90%; }
-  .signin-logo { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 600; color: var(--text-bright); margin-bottom: 12px; line-height: 1.1; }
-  .signin-sub { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text-dim); font-style: italic; margin-bottom: 32px; line-height: 1.5; }
-  .signin-error { font-size: 13px; color: var(--red); margin-top: 16px; font-family: 'Crimson Pro', serif; line-height: 1.5; }
+  .signin-logo { font-family:var(--serif); font-size: 42px; font-weight: 600; color: var(--text-bright); margin-bottom: 12px; line-height: 1.1; }
+  .signin-sub { font-family:var(--ui); font-size: 15px; color: var(--text-dim); margin-bottom: 32px; line-height: 1.5; }
+  .signin-error { font-size: 13px; color: var(--red); margin-top: 16px; font-family:var(--ui); line-height: 1.5; }
   .signin-gsi { display: flex; justify-content: center; }
-  .google-signin-btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #3c4043; border: 1px solid #dadce0; border-radius: 4px; padding: 10px 20px; font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; letter-spacing: .25px; transition: box-shadow .15s, border-color .15s; white-space: nowrap; }
+  .google-signin-btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #3c4043; border: 1px solid #dadce0; border-radius: 4px; padding: 10px 20px; font-family:var(--ui); font-size: 14px; font-weight: 500; cursor: pointer; transition: box-shadow .15s, border-color .15s; white-space: nowrap; }
   .google-signin-btn:hover { border-color: #bdc1c6; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   .google-signin-btn:active { background: #f8f9fa; }
   /* In-app browser warning */
   .inapp-warn { background: #FFF8E7; border: 1px solid #E8A000; border-radius: 6px; padding: 14px 16px; margin-bottom: 20px; text-align: left; }
-  .inapp-warn-title { font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #8B5E00; margin-bottom: 8px; }
-  .inapp-warn-body { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text); line-height: 1.6; }
-  .inapp-warn-steps { font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; color: #5A3D00; background: #FFE88A; border-radius: 4px; padding: 8px 12px; margin-top: 10px; text-align: center; letter-spacing: .2px; }
+  .inapp-warn-title { font-family:var(--ui); font-size: 10px; font-weight: 700; color: #8B5E00; margin-bottom: 8px; }
+  .inapp-warn-body { font-family:var(--ui); font-size: 15px; color: var(--text); line-height: 1.6; }
+  .inapp-warn-steps { font-family:var(--ui); font-size: 12px; font-weight: 500; color: #5A3D00; background: #FFE88A; border-radius: 4px; padding: 8px 12px; margin-top: 10px; text-align: center; }
 
   /* Admin inner nav */
   .admin-nav { display: flex; gap: 2px; margin-bottom: 20px; border-bottom: 2px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .admin-nav-btn { background: none; border: none; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; color: var(--text-dim); cursor: pointer; padding: 9px 18px; border-radius: 4px 4px 0 0; letter-spacing: .3px; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color .15s; white-space: nowrap; }
+  .admin-nav-btn { background: none; border: none; font-family:var(--ui); font-size: 13px; font-weight: 500; color: var(--text-dim); cursor: pointer; padding: 9px 18px; border-radius: 4px 4px 0 0; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color .15s; white-space: nowrap; }
   .admin-nav-btn:hover { color: var(--text); background: var(--surface2); }
   .admin-nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -248,7 +248,7 @@
 
   /* Member row */
   .member-row { display: flex; align-items: center; padding: 10px 12px; border-radius: 4px; background: var(--surface2); border: 1px solid var(--border); margin-bottom: 6px; gap: 10px; }
-  .member-row .member-email { font-family: 'Crimson Pro', serif; font-size: 14px; font-weight: 600; color: var(--text-bright); }
+  .member-row .member-email { font-family:var(--ui); font-size: 14px; font-weight: 600; color: var(--text-bright); }
   .member-row .member-name { font-size: 12px; color: var(--text-dim); }
 
   @media (max-width: 520px) {
@@ -267,17 +267,17 @@
     .view-day-col { flex: 1; min-width: 0; border-right: 1px solid var(--border); display: flex; flex-direction: column; }
     .view-day-col:last-child { border-right: none; }
     .view-day-col-header { padding: 13px 14px 11px; background: var(--surface2); border-bottom: 1px solid var(--border); }
-    .view-day-col-dayname { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--text-bright); line-height: 1.1; }
-    .view-day-col-meal { font-size: 9px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-top: 2px; }
+    .view-day-col-dayname { font-family:var(--serif); font-size: 17px; font-weight: 600; color: var(--text-bright); line-height: 1.1; }
+    .view-day-col-meal { font-size: 9px; font-weight: 500; color: var(--accent); margin-top: 2px; }
     .view-day-col-date { font-size: 11px; color: var(--text-dim); margin-top: 3px; }
-    .view-day-col-count { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px; margin-top: 6px; letter-spacing: .3px; }
-    .view-day-col-menu { font-family: 'Crimson Pro', serif; font-size: 11px; font-style: italic; color: var(--text-dim); margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .view-day-col-count { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px; margin-top: 6px; }
+    .view-day-col-menu { font-family:var(--ui); font-size: 11px; color: var(--text-dim); margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .view-day-col-body { padding: 10px 12px; flex: 1; }
-    .view-col-slot-label { font-size: 9px; font-weight: 700; color: #5B8DEF; text-transform: uppercase; letter-spacing: .8px; margin: 10px 0 4px; padding-bottom: 3px; border-bottom: 1px solid #5B8DEF28; }
+    .view-col-slot-label { font-size: 9px; font-weight: 700; color: #5B8DEF; margin: 10px 0 4px; padding-bottom: 3px; border-bottom: 1px solid #5B8DEF28; }
     .view-col-slot-label:first-child { margin-top: 0; }
-    .view-col-name { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text-bright); padding: 2px 0; line-height: 1.3; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .view-col-name { font-family:var(--ui); font-size: 14px; color: var(--text-bright); padding: 2px 0; line-height: 1.3; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .view-col-name .vn { min-width: 0; word-break: break-word; }
-    .view-col-name .vtag { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 600; color: var(--text-dim); letter-spacing: .3px; flex-shrink: 0; white-space: nowrap; }
+    .view-col-name .vtag { font-family:var(--ui); font-size: 9px; font-weight: 600; color: var(--text-dim); flex-shrink: 0; white-space: nowrap; }
     .view-col-name.vn-mine .vn { font-weight: 700; color: var(--accent); }
     .view-col-name.vn-grad .vn { font-weight: 800; color: #8B6914; }
     .view-col-name.vn-spotted .vn { text-decoration: line-through; opacity: .45; }
@@ -287,24 +287,24 @@
     .view-col-served-cb:checked { background: var(--green); border-color: var(--green); }
     .view-col-served-cb:checked::after { content: ''; position: absolute; left: 2px; top: -1px; width: 4px; height: 7px; border: 2px solid #fff; border-top: none; border-left: none; transform: rotate(45deg); }
     .view-col-name.vn-served .vn { text-decoration: line-through; opacity: .5; }
-    .view-col-no-sups { font-family: 'Crimson Pro', serif; font-size: 13px; color: var(--text-dim); font-style: italic; padding: 4px 0; }
+    .view-col-no-sups { font-family:var(--ui); font-size: 13px; color: var(--text-dim); padding: 4px 0; }
     .vn-entry-wrap { border-radius: 3px; margin: 1px 0; }
     .vn-entry-wrap.vn-flagged { border: 1px solid #CE93D8; padding: 2px 5px 4px; margin: 2px 0 4px; background: #FDF8FF; }
     .vn-entry-wrap.vn-clickable { cursor: pointer; }
     .vn-entry-wrap.vn-clickable:hover { background: rgba(0,0,0,.05); }
     .vn-entry-wrap.vn-flagged.vn-clickable:hover { background: #EEE0F5; }
-    .vn-admin-note { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 600; color: #4A148C; white-space: normal; word-break: break-word; }
-    .vn-admin-notes-text { font-family: 'Crimson Pro', serif; font-size: 11px; font-style: italic; color: var(--text-dim); margin: 1px 0 0; padding-left: 1px; }
-    .vn-compact-claim { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 600; color: var(--green); background: none; border: 1px solid var(--green); border-radius: 2px; padding: 1px 7px; cursor: pointer; letter-spacing: .3px; display: inline-block; margin: 2px 0 1px; }
+    .vn-admin-note { font-family:var(--ui); font-size: 9px; font-weight: 600; color: #4A148C; white-space: normal; word-break: break-word; }
+    .vn-admin-notes-text { font-family:var(--ui); font-size: 11px; color: var(--text-dim); margin: 1px 0 0; padding-left: 1px; }
+    .vn-compact-claim { font-family:var(--ui); font-size: 9px; font-weight: 600; color: var(--green); background: none; border: 1px solid var(--green); border-radius: 2px; padding: 1px 7px; cursor: pointer; display: inline-block; margin: 2px 0 1px; }
     .vn-compact-claim:hover { background: var(--green); color: #fff; }
   }
 
   /* ── Moose Tab ─────────────────────────────────────────────────────────── */
-  .moose-sect-lbl { font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
+  .moose-sect-lbl { font-family:var(--ui); font-size: 10px; font-weight: 700; color: var(--text-dim); margin-bottom: 12px; }
   .moose-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
   .moose-toolbar .moose-sect-lbl { margin-bottom: 0; }
   .moose-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: var(--surface); }
-  .moose-seg button { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .5px; padding: 6px 12px; border: none; background: none; color: var(--text-dim); cursor: pointer; }
+  .moose-seg button { font-family:var(--ui); font-size: 11px; font-weight: 500; padding: 6px 12px; border: none; background: none; color: var(--text-dim); cursor: pointer; }
   .moose-seg button + button { border-left: 1px solid var(--border); }
   .moose-seg button.active { background: var(--accent-glow2); color: var(--accent); font-weight: 600; }
 
@@ -315,54 +315,54 @@
   .moose-row:hover { background: var(--surface2); }
   .moose-row.mr-past { opacity: .6; }
   .moose-date { flex-shrink: 0; width: 46px; text-align: center; border-left: 3px solid var(--cat, #5B8DEF); padding: 2px 0 2px 2px; }
-  .moose-date-mo { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); }
-  .moose-date-day { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; line-height: 1; color: var(--text-bright); font-variant-numeric: tabular-nums; }
+  .moose-date-mo { font-family:var(--ui); font-size: 9px; font-weight: 700; color: var(--text-dim); }
+  .moose-date-day { font-family:var(--serif); font-size: 26px; font-weight: 600; line-height: 1; color: var(--text-bright); font-variant-numeric: tabular-nums; }
   .moose-row-body { flex: 1; min-width: 0; }
   .moose-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .moose-row-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--text-bright); line-height: 1.2; min-width: 0; }
-  .moose-row-meta { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text-dim); margin-top: 2px; }
+  .moose-row-title { font-family:var(--serif); font-size: 19px; font-weight: 600; color: var(--text-bright); line-height: 1.2; min-width: 0; }
+  .moose-row-meta { font-family:var(--ui); font-size: 14px; color: var(--text-dim); margin-top: 2px; }
   .moose-row-foot { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-  .moose-kicker { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cat, #5B8DEF); }
-  .moose-count { font-family: 'Jost', sans-serif; font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .moose-kicker { font-family:var(--ui); font-size: 9px; font-weight: 700; color: var(--cat, #5B8DEF); }
+  .moose-count { font-family:var(--ui); font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
   .moose-count strong { font-weight: 600; color: var(--text); }
   .moose-count.mc-open strong { color: #3B6BC4; }
   .moose-faces { display: inline-flex; align-items: center; }
-  .moose-face { width: 22px; height: 22px; border-radius: 50%; background: var(--surface3); border: 2px solid var(--surface); color: var(--text-dim); font-family: 'Jost', sans-serif; font-size: 8px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-left: -6px; }
+  .moose-face { width: 22px; height: 22px; border-radius: 50%; background: var(--surface3); border: 2px solid var(--surface); color: var(--text-dim); font-family:var(--ui); font-size: 8px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-left: -6px; }
   .moose-face:first-child { margin-left: 0; }
   .moose-face.mf-me { background: var(--accent); color: #fff; }
   .moose-face.mf-more { background: none; border-color: transparent; width: auto; padding-left: 6px; font-size: 10px; font-weight: 500; }
-  .moose-chip { flex-shrink: 0; font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .3px; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .moose-chip { flex-shrink: 0; font-family:var(--ui); font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
   .moose-chip.ch-going { background: #3D7A4E14; color: var(--green); }
   .moose-chip.ch-int { background: #5B8DEF15; color: #3B6BC4; }
   .moose-chip.ch-warn { background: #B07A2A14; color: var(--orange); }
   .moose-chip.ch-full { background: #B1424212; color: var(--red); }
   .moose-chip.ch-muted { background: var(--surface3); color: var(--text-dim); }
   .moose-earlier { margin-bottom: 28px; }
-  .moose-earlier > summary { list-style: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; color: var(--text-dim); padding: 8px 2px; }
+  .moose-earlier > summary { list-style: none; cursor: pointer; font-family:var(--ui); font-size: 11px; font-weight: 500; color: var(--text-dim); padding: 8px 2px; }
   .moose-earlier > summary::-webkit-details-marker { display: none; }
   .moose-earlier > summary::before { content: '\25B8'; display: inline-block; margin-right: 6px; transition: transform .15s; }
   .moose-earlier[open] > summary::before { transform: rotate(90deg); }
   .moose-empty { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 28px 20px; text-align: center; margin-bottom: 12px; }
-  .moose-empty-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
-  .moose-empty-sub { font-family: 'Crimson Pro', serif; font-size: 15px; font-style: italic; color: var(--text-dim); }
-  .moose-link { font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .moose-empty-title { font-family:var(--serif); font-size: 20px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+  .moose-empty-sub { font-family:var(--ui); font-size: 15px; color: var(--text-dim); }
+  .moose-link { font-family:var(--ui); font-size: 12px; font-weight: 500; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .moose-link.ml-danger { color: var(--red); }
 
   /* Month calendar */
   .moose-cal-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin: 28px 0 8px; }
   .moose-cal-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: var(--surface2); border-bottom: 1px solid var(--border); }
-  .moose-cal-mlbl { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--text-bright); flex: 1; text-align: center; }
+  .moose-cal-mlbl { font-family:var(--serif); font-size: 20px; font-weight: 600; color: var(--text-bright); flex: 1; text-align: center; }
   .moose-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
-  .moose-cal-dow { padding: 6px 2px; text-align: center; font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); background: var(--surface2); border-bottom: 1px solid var(--border); }
+  .moose-cal-dow { padding: 6px 2px; text-align: center; font-family:var(--ui); font-size: 9px; font-weight: 700; color: var(--text-dim); background: var(--surface2); border-bottom: 1px solid var(--border); }
   .moose-cal-cell { padding: 5px 4px 5px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-height: 58px; box-sizing: border-box; overflow: hidden; min-width: 0; cursor: default; transition: background .12s; }
   .moose-cal-cell:nth-child(7n) { border-right: none; }
   .moose-cal-cell.mc-click { cursor: pointer; }
   .moose-cal-cell.mc-click:hover { background: var(--accent-glow); }
   .moose-cal-cell.mc-other { background: var(--surface2); opacity: .35; pointer-events: none; }
   .moose-cal-cell.mc-today .mc-num { background: var(--accent); color: #fff; border-radius: 50%; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
-  .moose-cal-cell .mc-num { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 600; color: var(--text); }
+  .moose-cal-cell .mc-num { font-family:var(--ui); font-size: 11px; font-weight: 600; color: var(--text); }
   .moose-cal-cell.mc-past .mc-num { color: var(--text-dim); font-weight: 400; }
-  .mc-pill { display: block; font-family: 'Jost', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: .2px; padding: 2px 5px; border-radius: 3px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: color-mix(in srgb, var(--cat, #5B8DEF) 12%, transparent); color: var(--cat, #5B8DEF); border: 1px solid color-mix(in srgb, var(--cat, #5B8DEF) 25%, transparent); }
+  .mc-pill { display: block; font-family:var(--ui); font-size: 8px; font-weight: 700; padding: 2px 5px; border-radius: 3px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: color-mix(in srgb, var(--cat, #5B8DEF) 12%, transparent); color: var(--cat, #5B8DEF); border: 1px solid color-mix(in srgb, var(--cat, #5B8DEF) 25%, transparent); }
   .mc-pill.mp-mine { background: var(--cat, #5B8DEF); color: #fff; }
   .mc-pill.mp-past { opacity: .45; }
 
@@ -372,33 +372,33 @@
   .moose-sheet { background: var(--bg); border-radius: 14px 14px 0 0; border: 1px solid var(--border); border-bottom: none; width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; padding: 10px 20px 36px; box-shadow: 0 -8px 40px rgba(0,0,0,.15); transform: translateY(20px); transition: transform .28s cubic-bezier(.36,.66,.04,1); }
   .moose-overlay.show .moose-sheet { transform: translateY(0); }
   .moose-handle { width: 36px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 16px; }
-  .moose-sheet-title { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 600; color: var(--text-bright); line-height: 1.15; margin: 4px 0 10px; }
-  .moose-sheet-sect { display: flex; align-items: center; justify-content: space-between; font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); margin: 22px 0 8px; }
-  .moose-facts { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text); line-height: 1.7; }
+  .moose-sheet-title { font-family:var(--serif); font-size: 25px; font-weight: 600; color: var(--text-bright); line-height: 1.15; margin: 4px 0 10px; }
+  .moose-sheet-sect { display: flex; align-items: center; justify-content: space-between; font-family:var(--ui); font-size: 9px; font-weight: 700; color: var(--text-dim); margin: 22px 0 8px; }
+  .moose-facts { font-family:var(--ui); font-size: 15px; color: var(--text); line-height: 1.7; }
   .moose-facts .mf-dim { color: var(--text-dim); }
-  .moose-desc { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text); line-height: 1.6; margin-top: 12px; white-space: pre-line; }
+  .moose-desc { font-family:var(--ui); font-size: 15px; color: var(--text); line-height: 1.6; margin-top: 12px; white-space: pre-line; }
   .moose-me { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-top: 18px; }
   .moose-me.mm-going { border-color: #3D7A4E40; background: #3D7A4E08; }
-  .moose-me-head { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--text-bright); }
+  .moose-me-head { font-family:var(--serif); font-size: 20px; font-weight: 600; color: var(--text-bright); }
   .moose-me.mm-going .moose-me-head { color: var(--green); }
-  .moose-me-sub { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text-dim); margin-top: 2px; }
+  .moose-me-sub { font-family:var(--ui); font-size: 14px; color: var(--text-dim); margin-top: 2px; }
   .moose-me-actions { display: flex; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
   .moose-btn-row { display: flex; gap: 10px; margin-top: 6px; }
   .moose-btn-row .btn { flex: 1; }
-  .moose-as { font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text); margin-bottom: 16px; }
+  .moose-as { font-family:var(--ui); font-size: 15px; color: var(--text); margin-bottom: 16px; }
   .moose-stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
   .moose-stepper button { width: 34px; height: 34px; border: none; background: none; font-size: 18px; color: var(--text); cursor: pointer; }
   .moose-stepper button:disabled { color: var(--border); cursor: default; }
-  .moose-stepper span { min-width: 24px; text-align: center; font-family: 'Jost', sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .moose-stepper span { min-width: 24px; text-align: center; font-family:var(--ui); font-weight: 600; font-variant-numeric: tabular-nums; }
   .moose-guest-input { margin-top: 8px; }
   .moose-names { display: flex; flex-wrap: wrap; gap: 6px; }
-  .moose-name { font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 3px 9px; }
+  .moose-name { font-family:var(--ui); font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 3px 9px; }
   .moose-name.mn-me { border-color: var(--accent-muted); color: var(--accent); font-weight: 600; }
-  .moose-name small { font-family: 'Jost', sans-serif; font-size: 10px; color: var(--text-dim); margin-left: 3px; }
-  .moose-roster-row { padding: 8px 0; border-bottom: 1px solid var(--border); font-family: 'Crimson Pro', serif; font-size: 15px; color: var(--text-bright); }
+  .moose-name small { font-family:var(--ui); font-size: 10px; color: var(--text-dim); margin-left: 3px; }
+  .moose-roster-row { padding: 8px 0; border-bottom: 1px solid var(--border); font-family:var(--ui); font-size: 15px; color: var(--text-bright); }
   .moose-roster-row:last-child { border-bottom: none; }
   .moose-roster-row .mr-detail { font-size: 13px; color: var(--text-dim); }
-  .moose-none { font-family: 'Crimson Pro', serif; font-size: 14px; font-style: italic; color: var(--text-dim); }
+  .moose-none { font-family:var(--ui); font-size: 14px; color: var(--text-dim); }
   #mooseEventOverlay { z-index: 501; }
   .evt-form-row { display: flex; gap: 10px; flex-wrap: wrap; }
   .evt-form-row > .field { flex: 1; min-width: 130px; margin-bottom: 10px; }
@@ -416,12 +416,10 @@
 
 <div class="signin-overlay" id="signinOverlay">
   <div class="signin-modal">
-    <div class="header-badge">Members Only</div>
     <div class="signin-logo">Delphic Club<br>Meal Sign-Ups</div>
-    <div class="header-rule" style="margin:16px auto 20px;"></div>
     <!-- In-app browser warning (shown by JS when needed) -->
     <div id="inAppWarning" class="inapp-warn" style="display:none;">
-      <div class="inapp-warn-title">⚠&nbsp; Google Sign-In Unavailable</div>
+      <div class="inapp-warn-title">Google sign-in is not available here</div>
       <div class="inapp-warn-body">This browser (GroupMe, etc.) blocks Google Sign-In. Please open the link in <strong>Safari</strong> or <strong>Chrome</strong>.</div>
       <div class="inapp-warn-steps">Tap &nbsp;&#8943;&nbsp; or &nbsp;&#8942;&nbsp; → <strong>Open in Browser</strong></div>
     </div>
@@ -432,28 +430,26 @@
         Sign in with Google
       </button>
     </div>
-    <div id="signinLoading" style="display:none;margin-top:14px;font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-dim);font-style:italic;">Verifying your account&#8230;</div>
-    <div style="display:flex;align-items:center;gap:12px;margin:20px 0;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:11px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;">or</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
+    <div id="signinLoading" style="display:none;margin-top:14px;font-family:var(--ui);font-size:14px;color:var(--text-dim);">Verifying your account&#8230;</div>
+    <div style="display:flex;align-items:center;gap:12px;margin:20px 0;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:11px;color:var(--text-dim);">or</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
     <div style="display:flex;gap:8px;">
       <input type="text" id="accessCodeInput" placeholder="Guest access code" style="flex:1;">
       <button class="btn btn-secondary" style="width:auto;padding:13px 20px;" onclick="submitAccessCode()">Enter</button>
     </div>
     <div class="signin-error" id="signinError" style="display:none;"></div>
     <div id="requestAccessSection" style="display:none;margin-top:16px;">
-      <div style="display:flex;align-items:center;gap:12px;margin:4px 0 16px;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:11px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;">Request Access</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
-      <div style="font-size:13px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic;margin-bottom:12px;">Not a member yet? Submit a request and an admin will be notified.</div>
+      <div style="display:flex;align-items:center;gap:12px;margin:4px 0 16px;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:11px;color:var(--text-dim);">Request Access</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
+      <div style="font-size:13px;color:var(--text-dim);font-family:var(--ui);margin-bottom:12px;">Not a member yet? Submit a request and an admin will be notified.</div>
       <input type="text" id="requestName" placeholder="Your full name" style="margin-bottom:8px;width:100%;box-sizing:border-box;">
       <button class="btn btn-secondary" style="width:100%;" onclick="submitAccessRequest()">Request Access</button>
-      <div id="requestStatus" style="display:none;margin-top:12px;font-size:13px;font-family:'Crimson Pro',serif;"></div>
+      <div id="requestStatus" style="display:none;margin-top:12px;font-size:13px;font-family:var(--ui);"></div>
     </div>
   </div>
 </div>
 
 <div class="app">
   <div class="header">
-    <div class="header-badge" id="seasonBadge"></div>
     <h1>Delphic Club<br>Meal Sign-Ups</h1>
-    <div class="header-rule"></div>
     <p>Sign up for weekly club lunches &amp; dinners. Please only sign up for meals you can attend.</p>
   </div>
 
@@ -461,7 +457,7 @@
     <button class="tab active" data-tab="signup">Sign Up</button>
     <button class="tab" data-tab="view">View Signups</button>
     <button class="tab" data-tab="moose" id="mooseTabBtn">Moose</button>
-    <button class="tab" data-tab="admin" id="adminTabBtn" style="display:none;">Admin <span id="adminTabBadge" style="display:none;background:var(--red);color:#fff;font-size:9px;font-weight:700;border-radius:8px;padding:1px 6px;margin-left:3px;vertical-align:middle;letter-spacing:.3px;"></span></button>
+    <button class="tab" data-tab="admin" id="adminTabBtn" style="display:none;">Admin <span id="adminTabBadge" style="display:none;background:var(--red);color:#fff;font-size:9px;font-weight:700;border-radius:8px;padding:1px 6px;margin-left:3px;vertical-align:middle;"></span></button>
   </div>
 
   <!-- ========== SIGN UP ========== -->
@@ -491,7 +487,7 @@
       <div class="field" style="margin-bottom:0;">
         <label class="option-pill">
           <input type="checkbox" id="gradGasman">
-          <span class="pill-label" style="font-weight:600;letter-spacing:.5px;">Grad Gasman</span>
+          <span class="pill-label" style="font-weight:600;">Grad Gasman</span>
         </label>
       </div>
     </div>
@@ -506,9 +502,9 @@
           <input type="date" id="weekSelect" style="flex:1;">
           <button class="btn btn-secondary" style="width:auto;padding:10px 14px;font-size:16px;" onclick="shiftWeek('weekSelect',7,loadWeekData)" title="Next week">&#8594;</button>
         </div>
-        <div style="text-align:right;margin-top:4px;"><a href="#" onclick="document.getElementById('weekSelect').value=getSignupMonday();loadWeekData();return false;" style="font-family:'Crimson Pro',serif;font-size:13px;font-style:italic;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderBottomColor='var(--accent)'" onmouseout="this.style.borderBottomColor='transparent'">This week</a></div>
+        <div style="text-align:right;margin-top:4px;"><a href="#" onclick="document.getElementById('weekSelect').value=getSignupMonday();loadWeekData();return false;" style="font-family:var(--ui);font-size:13px;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderBottomColor='var(--accent)'" onmouseout="this.style.borderBottomColor='transparent'">This week</a></div>
       </div>
-      <div id="loadingDays" style="display:none;text-align:center;padding:24px;color:var(--text-dim);" aria-live="polite"><div class="spinner"></div><div style="margin-top:10px;font-family:'Crimson Pro',serif;font-size:14px;font-style:italic;">Loading meals&hellip;</div></div>
+      <div id="loadingDays" style="display:none;text-align:center;padding:24px;color:var(--text-dim);" aria-live="polite"><div class="spinner"></div><div style="margin-top:10px;font-family:var(--ui);font-size:14px;">Loading meals&hellip;</div></div>
       <div id="mySignupsSummary"></div>
       <div id="dayCards" class="day-grid"></div>
     </div>
@@ -527,7 +523,7 @@
     </div>
 
     <button class="btn btn-primary" id="submitBtn" onclick="submitSignup()">Submit Sign-Up</button>
-    <div style="font-size:12px;color:var(--text-dim);margin-top:8px;font-family:'Crimson Pro',serif;font-style:italic;text-align:center;">To update your sign-ups, re-submit with all the days you want for this week.</div>
+    <div style="font-size:12px;color:var(--text-dim);margin-top:8px;font-family:var(--ui);text-align:center;">To update your sign-ups, re-submit with all the days you want for this week.</div>
   </div>
 
   <!-- ========== VIEW ========== -->
@@ -542,14 +538,14 @@
         <input type="date" id="viewWeekSelect" style="flex:1;">
         <button class="btn btn-secondary" style="width:auto;padding:10px 14px;font-size:16px;" onclick="shiftWeek('viewWeekSelect',7,loadViewData)" title="Next week">&#8594;</button>
       </div>
-      <div style="text-align:right;margin-top:4px;"><a href="#" onclick="document.getElementById('viewWeekSelect').value=getCurrentMonday();loadViewData();return false;" style="font-family:'Crimson Pro',serif;font-size:13px;font-style:italic;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderBottomColor='var(--accent)'" onmouseout="this.style.borderBottomColor='transparent'">This week</a></div>
+      <div style="text-align:right;margin-top:4px;"><a href="#" onclick="document.getElementById('viewWeekSelect').value=getCurrentMonday();loadViewData();return false;" style="font-family:var(--ui);font-size:13px;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderBottomColor='var(--accent)'" onmouseout="this.style.borderBottomColor='transparent'">This week</a></div>
     </div>
     <div id="viewDayNav" style="display:none;margin-top:8px;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px 14px;">
       <button id="viewPrevDay" class="btn btn-secondary" style="width:auto;padding:8px 14px;font-size:16px;" onclick="changeViewDay(-1)">&#8592;</button>
-      <div id="viewDayLabel" style="flex:1;text-align:center;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--text-bright);"></div>
+      <div id="viewDayLabel" style="flex:1;text-align:center;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--text-bright);"></div>
       <button id="viewNextDay" class="btn btn-secondary" style="width:auto;padding:8px 14px;font-size:16px;" onclick="changeViewDay(1)">&#8594;</button>
     </div>
-    <div id="viewLoading" style="display:none;text-align:center;padding:24px;color:var(--text-dim);" aria-live="polite"><div class="spinner"></div><div style="margin-top:10px;font-family:'Crimson Pro',serif;font-size:14px;font-style:italic;">Loading signups&hellip;</div></div>
+    <div id="viewLoading" style="display:none;text-align:center;padding:24px;color:var(--text-dim);" aria-live="polite"><div class="spinner"></div><div style="margin-top:10px;font-family:var(--ui);font-size:14px;">Loading signups&hellip;</div></div>
     <datalist id="adminAddMembersList"></datalist>
     <div id="viewContent"></div>
   </div>
@@ -558,7 +554,7 @@
   <div id="tab-moose" class="section">
     <div id="mooseLoading" style="text-align:center;padding:32px;color:var(--text-dim);">
       <div class="spinner"></div>
-      <div style="margin-top:10px;font-family:'Crimson Pro',serif;font-size:14px;font-style:italic;">Loading&hellip;</div>
+      <div style="margin-top:10px;font-family:var(--ui);font-size:14px;">Loading&hellip;</div>
     </div>
     <div id="mooseContent" style="display:none;">
       <div class="moose-toolbar">
@@ -628,7 +624,7 @@
 
         <!-- Default capacities -->
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
-          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:10px;">Default Slot Capacities</div>
+          <div style="font-size:11px;font-weight:600;color:var(--text-dim);margin-bottom:10px;">Default Slot Capacities</div>
           <div style="display:flex;gap:16px;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);">
               11:30 AM <input type="number" id="cap1130" value="35" min="1" style="width:72px;text-align:center;" onchange="saveCaps()">
@@ -652,7 +648,7 @@
               Guests per person <input type="number" id="guestLimitPerSignup" value="0" min="0" style="width:72px;text-align:center;" onchange="saveCaps()">
             </label>
           </div>
-          <div style="font-family:'Crimson Pro',serif;font-size:12px;color:var(--text-dim);font-style:italic;margin-top:6px;">Use 0 for no guest limit.</div>
+          <div style="font-family:var(--ui);font-size:12px;color:var(--text-dim);margin-top:6px;">Use 0 for no guest limit.</div>
         </div>
       </div>
     </div>
@@ -673,7 +669,7 @@
         <div class="card-sub">Everyone who can sign in with Google</div>
         <div id="membersList" style="margin-bottom:16px;"></div>
         <div style="border-top:1px solid var(--border);padding-top:16px;">
-          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:10px;">Add Member</div>
+          <div style="font-size:11px;font-weight:600;color:var(--text-dim);margin-bottom:10px;">Add Member</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
             <div style="flex:2;min-width:180px;">
               <label class="field-label" style="font-size:10px;">Email</label>
@@ -740,7 +736,7 @@
         <div class="card-sub">Create and manage one-off events with signups</div>
         <div id="adminEventsList" style="margin-bottom:8px;"></div>
         <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:4px;">
-          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:14px;">New Event</div>
+          <div style="font-size:11px;font-weight:600;color:var(--text-dim);margin-bottom:14px;">New Event</div>
           <div style="display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
             <div class="field" style="flex:2;min-width:180px;margin-bottom:0;">
               <label class="field-label" style="font-size:10px;">Title <span class="req">*</span></label>
@@ -1317,14 +1313,6 @@ function applyLunchCaps(src) {
   LUNCH_SLOTS.forEach(sl => { caps[sl.cap] = (src && src[sl.cap]) || 35; });
 }
 
-(function() {
-  const now = new Date();
-  const yr = now.getFullYear();
-  const startYear = now.getMonth() >= 8 ? yr : yr - 1; // Sep (8) starts new season
-  const el = document.getElementById('seasonBadge');
-  if (el) el.textContent = startYear + '\u2013' + (startYear + 1) + ' Season';
-})();
-
 // =============================================
 //  HELPERS
 // =============================================
@@ -1504,7 +1492,7 @@ function renderMySignupsSummary() {
   if (myEntries.length === 0) { el.innerHTML = ''; return; }
 
   let html = '<div style="box-sizing:border-box;width:100%;margin-bottom:20px;padding:16px 16px;background:var(--accent-glow2);border:1px solid #8B691430;border-radius:6px;">';
-  html += '<div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Your Sign-Ups This Week</div>';
+  html += '<div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:10px;">Your Sign-Ups This Week</div>';
   myEntries.forEach(({ day, dayIdx, name, time }) => {
     const safeTime = (time || '').replace(/'/g, "\\'");
     const safeName = name.replace(/'/g, "\\'");
@@ -1782,9 +1770,9 @@ function renderDayCards() {
       const msg = reopenedDays.length > 0
         ? 'Sign-ups for this week are closed, except for ' + reopenedDays.join(', ') + '.'
         : 'Sign-ups for this week are closed.';
-      html += '<div style="background:#B1424210;border:1px solid #B1424230;border-radius:4px;padding:14px 18px;font-family:\'Crimson Pro\',serif;font-size:14px;color:var(--red);margin-bottom:16px;line-height:1.5;">' + escapeHtml(msg) + '</div>';
+      html += '<div style="background:#B1424210;border:1px solid #B1424230;border-radius:4px;padding:14px 18px;font-family:var(--ui);font-size:14px;color:var(--red);margin-bottom:16px;line-height:1.5;">' + escapeHtml(msg) + '</div>';
     } else {
-      html += '<div style="background:#B07A2A10;border:1px solid #B07A2A25;border-radius:4px;padding:12px 16px;font-family:\'Crimson Pro\',serif;font-size:13px;color:var(--orange);margin-bottom:16px;font-style:italic;">Sign-ups close ' + escapeHtml(formatFreezeAt(currentWeekData.freezeAt)) + '</div>';
+      html += '<div style="background:#B07A2A10;border:1px solid #B07A2A25;border-radius:4px;padding:12px 16px;font-family:var(--ui);font-size:13px;color:var(--orange);margin-bottom:16px;">Sign-ups close ' + escapeHtml(formatFreezeAt(currentWeekData.freezeAt)) + '</div>';
     }
   }
 
@@ -1856,11 +1844,11 @@ function updateTimeSection() {
     const times = getDayTimes(day);
     const guestsAllowed = day.guestsAllowed || false;
     html += '<div style="margin-bottom:20px;padding:16px;background:var(--surface2);border-radius:4px;border:1px solid var(--border);">' +
-      '<div style="font-family:\'Cormorant Garamond\',serif;font-weight:600;font-size:18px;color:var(--text-bright);margin-bottom:12px;">' + escapeHtml(day.day) + ' — ' + escapeHtml(day.meal) + '</div>';
+      '<div style="font-family:var(--serif);font-weight:600;font-size:18px;color:var(--text-bright);margin-bottom:12px;">' + escapeHtml(day.day) + ' — ' + escapeHtml(day.meal) + '</div>';
     if (day.menu) html += '<div class="menu-display"><strong>Menu:</strong> ' + escapeHtml(day.menu) + '</div>';
 
     if (times.length > 1) {
-      html += '<div style="font-family:\'Jost\',sans-serif;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;">Time Slot <span style="color:var(--red);">*</span></div>';
+      html += '<div style="font-family:var(--ui);font-size:11px;font-weight:500;color:var(--text-dim);margin-bottom:8px;">Time Slot <span style="color:var(--red);">*</span></div>';
     }
     html += '<div class="time-row" style="margin-bottom:14px;">';
     times.forEach(t => {
@@ -1889,7 +1877,7 @@ function updateTimeSection() {
       const guests = normalizeGuestNames((dayOptions[i] || {}).guests);
       const guestLimit = getGuestLimitPerSignup(currentWeekData);
       html += '<div class="guest-builder">' +
-        '<label style="font-family:\'Jost\',sans-serif;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);">Guests ($20/pp)' + (guestLimit > 0 ? ' (max ' + guestLimit + ')' : '') + '</label>' +
+        '<label style="font-family:var(--ui);font-size:11px;font-weight:500;color:var(--text-dim);">Guests ($20/pp)' + (guestLimit > 0 ? ' (max ' + guestLimit + ')' : '') + '</label>' +
         '<div id="guestRows_' + i + '">' + renderGuestRowsHtml(i, guests) + '</div>' +
         '<button type="button" class="guest-add-btn" onclick="addGuestInput(' + i + ')">+ Add Guest</button>' +
       '</div>';
@@ -1898,7 +1886,7 @@ function updateTimeSection() {
     }
 
     html += '<div>' +
-      '<label style="font-family:\'Jost\',sans-serif;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);">Accommodations for ' + escapeHtml(day.day) + '</label>' +
+      '<label style="font-family:var(--ui);font-size:11px;font-weight:500;color:var(--text-dim);">Accommodations for ' + escapeHtml(day.day) + '</label>' +
       '<input type="text" id="accom_' + i + '" placeholder="e.g. no cheese, extra rice" style="margin-top:6px;" oninput="dayOptions[' + i + '] = dayOptions[' + i + '] || {}; dayOptions[' + i + '].accommodations = this.value;">' +
     '</div>';
 
@@ -2274,12 +2262,12 @@ function renderViewDay(idx) {
 
         html += '<div class="signup-list">';
         if (mySignups.length > 0) {
-          html += '<div style="font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin:0 0 4px;">Your Spot</div>';
+          html += '<div style="font-size:11px;font-weight:600;color:var(--accent);margin:0 0 4px;">Your Spot</div>';
           mySignups.forEach(s => { html += renderSignupItem(s, viewMonday, i, slot, dinnerClaimBlocked); });
           if (others.length > 0) html += '<div style="height:1px;background:var(--border);margin:8px 0;"></div>';
         }
         if (earlyMembers.length > 0) {
-          html += '<div style="font-size:11px;font-weight:600;color:#1565C0;text-transform:uppercase;letter-spacing:1px;margin:8px 0 4px;">Early Plate</div>';
+          html += '<div style="font-size:11px;font-weight:600;color:#1565C0;margin:8px 0 4px;">Early Plate</div>';
           earlyMembers.forEach(s => { html += renderSignupItem(s, viewMonday, i, slot, dinnerClaimBlocked); });
         }
         if (viewIsAdmin) {
@@ -2298,7 +2286,7 @@ function renderViewDay(idx) {
             if (cat === 'Gluten-Free') catColor = '#E89B3E';
             if (cat === 'No Pork' || cat === 'No Beef') catColor = '#AB47BC';
             if (cat === 'Allergies') catColor = '#E05555';
-            html += '<div style="font-size:11px;font-weight:600;color:' + catColor + ';text-transform:uppercase;letter-spacing:1px;margin:8px 0 4px;">' + cat + '</div>';
+            html += '<div style="font-size:11px;font-weight:600;color:' + catColor + ';margin:8px 0 4px;">' + cat + '</div>';
             grouped[cat].forEach(s => { html += renderSignupItem(s, viewMonday, i, slot, dinnerClaimBlocked); });
           });
         } else {
@@ -2312,7 +2300,7 @@ function renderViewDay(idx) {
     });
   }
   if (!spotUpEnabled) {
-    html += '<div style="margin-top:18px;padding:12px 16px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);text-align:center;font-family:\'Crimson Pro\',serif;font-size:15px;color:var(--text-dim);font-style:italic;">Put spot ups in chat</div>';
+    html += '<div style="margin-top:18px;padding:12px 16px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);text-align:center;font-family:var(--ui);font-size:15px;color:var(--text-dim);">Put spot ups in chat</div>';
   }
   if (currentUser && currentUser.isAdmin) {
     html += renderAdminAddNameBlock(viewMonday, i, times);
@@ -2561,7 +2549,7 @@ function renderSignupItem(s, monday, dayIdx, slot, claimBlocked) {
 
   // Allergy badge — visible to admin (all rows) or to the user on their own row
   const allergyBadge = ((isAdmin || isMyRow) && s.allergies)
-    ? '<span style="display:inline-block;font-size:9px;font-weight:700;color:#4A148C;background:#F3E5F5;padding:1px 7px;border-radius:2px;letter-spacing:.5px;border:1px solid #CE93D8;margin-left:6px;vertical-align:middle;">\u26A0 ' + escapeHtml(s.allergies) + '</span>'
+    ? '<span style="display:inline-block;font-size:9px;font-weight:700;color:#4A148C;background:#F3E5F5;padding:1px 7px;border-radius:2px;border:1px solid #CE93D8;margin-left:6px;vertical-align:middle;">\u26A0 ' + escapeHtml(s.allergies) + '</span>'
     : '';
 
   // Early plate — light blue row for everyone
@@ -2675,7 +2663,7 @@ function openSpotUpModal(monday, dayIdx, name, time) {
   const overlay = document.getElementById('spotupOverlay');
   document.getElementById('spotupModalTitle').textContent = 'Spot Up';
   document.getElementById('spotupModalSub').textContent = 'Mark ' + name + "'s spot as available for someone else to claim?";
-  document.getElementById('spotupModalBody').innerHTML = '<div style="font-family:\'Crimson Pro\',serif;font-size:14px;color:var(--text-dim);line-height:1.5;padding:8px 0;">This will mark the spot as open. Anyone can then claim it by entering their name.</div>';
+  document.getElementById('spotupModalBody').innerHTML = '<div style="font-family:var(--ui);font-size:14px;color:var(--text-dim);line-height:1.5;padding:8px 0;">This will mark the spot as open. Anyone can then claim it by entering their name.</div>';
   document.getElementById('spotupModalActions').innerHTML =
     '<button class="btn btn-secondary" onclick="closeSpotUpModal()">Cancel</button>' +
     '<button class="btn btn-primary" style="background:#E65100;" onclick="doSpotUp(\'' + monday + '\',' + dayIdx + ',\'' + name.replace(/'/g, "\\'") + '\',\'' + time.replace(/'/g, "\\'") + '\')">Spot Up</button>';
@@ -2958,7 +2946,7 @@ function renderAdminWeekHTML() {
           '</div>';
       });
     } else {
-      slotsHtml = '<div style="color:var(--text-dim);font-size:12px;font-style:italic;margin-bottom:8px;">Using default times for ' + escapeHtml(day.meal || 'Lunch') + '.</div>';
+      slotsHtml = '<div style="color:var(--text-dim);font-size:12px;margin-bottom:8px;">Using default times for ' + escapeHtml(day.meal || 'Lunch') + '.</div>';
     }
 
     const dateLabel = new Date(day.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -2968,7 +2956,7 @@ function renderAdminWeekHTML() {
         // Row 1: day name + meal type select + enabled toggle
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:' + (isEnabled ? '12' : '0') + 'px;">' +
           '<div style="flex:1;">' +
-            '<span style="font-family:\'Cormorant Garamond\',serif;font-size:17px;font-weight:600;color:var(--text-bright);">' + escapeHtml(day.day) + '</span>' +
+            '<span style="font-family:var(--serif);font-size:17px;font-weight:600;color:var(--text-bright);">' + escapeHtml(day.day) + '</span>' +
             '<span style="font-size:12px;color:var(--text-dim);margin-left:6px;">' + dateLabel + '</span>' +
           '</div>' +
           (function() {
@@ -3021,7 +3009,7 @@ function renderAdminWeekHTML() {
 
           // Slots panel (hidden unless custom slots exist)
           '<div id="adminSlotsPanel' + i + '" style="display:' + (slots.length > 0 ? 'block' : 'none') + ';margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">' +
-            '<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:8px;">Sign-up Time Slots</div>' +
+            '<div style="font-size:11px;font-weight:600;color:var(--text-dim);margin-bottom:8px;">Sign-up Time Slots</div>' +
             slotsHtml +
             '<div style="display:flex;align-items:center;gap:12px;margin-top:6px;">' +
               '<button onclick="addSlot(' + i + ')" class="btn btn-secondary" style="font-size:12px;padding:5px 12px;width:auto;">+ Add Slot</button>' +
@@ -3432,7 +3420,7 @@ async function loadAdminEvents() {
     const events = (result.events || []).sort((a, b) => new Date(a.date) - new Date(b.date));
     let html = '';
     events.forEach(evt => { html += _adminEventRowHtml(evt); });
-    if (events.length === 0) html = '<div style="color:var(--text-dim);font-size:13px;padding:8px 0;font-style:italic;">No events yet. Use the form below to create one.</div>';
+    if (events.length === 0) html = '<div style="color:var(--text-dim);font-size:13px;padding:8px 0;">No events yet. Use the form below to create one.</div>';
     document.getElementById('adminEventsList').innerHTML = html;
   } catch (e) {}
 }
@@ -3443,7 +3431,7 @@ function _adminEventRowHtml(evt) {
   return '<div id="adminEvtRow_' + evt.eventId + '" style="border:1px solid var(--border);border-radius:4px;padding:12px 16px;margin-bottom:8px;background:var(--surface);">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;">' +
       '<div style="min-width:0;">' +
-        '<strong style="font-family:\'Crimson Pro\',serif;font-size:15px;">' + escapeHtml(evt.title) + '</strong>' +
+        '<strong style="font-family:var(--ui);font-size:15px;">' + escapeHtml(evt.title) + '</strong>' +
         '<div style="font-size:12px;color:var(--text-dim);">' + dateStr + ' &middot; ' +
           (evt.interestOnly ? evt.interestCount + ' interested' : (evt.goingCount || 0) + (evt.capacity > 0 ? '/' + evt.capacity : '') + ' going' + (evt.interestCount ? ', ' + evt.interestCount + ' interested' : '')) + '</div>' +
       '</div>' +
@@ -3468,7 +3456,7 @@ function editAdminEvent(eventId) {
       ? _mooseYmd(fd) + 'T' + String(fd.getHours()).padStart(2, '0') + ':' + String(fd.getMinutes()).padStart(2, '0')
       : '';
     row.innerHTML =
-      '<div style="font-family:\'Jost\',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Edit Event</div>' +
+      '<div style="font-family:var(--ui);font-size:10px;font-weight:700;color:var(--accent);margin-bottom:12px;">Edit Event</div>' +
       '<div class="evt-form-row">' +
         '<div class="field" style="flex:2;"><label class="field-label">Title <span class="req">*</span></label>' +
           '<input type="text" id="editEvtTitle_' + eventId + '" value="' + escapeHtml(evt.title) + '"></div>' +
@@ -4035,7 +4023,7 @@ function _mooseMeHtml(ev, st, mine) {
     }
     const canWithdraw = !st.past && (!st.closed || !isGoing);
     if (!canWithdraw) {
-      if (!st.past) html += '<div class="moose-me-sub" style="margin-top:10px;font-style:italic;">Sign-ups are closed — ask an admin if your plans change.</div>';
+      if (!st.past) html += '<div class="moose-me-sub" style="margin-top:10px;">Sign-ups are closed — ask an admin if your plans change.</div>';
     } else if (_mooseConfirmRemove) {
       html += '<div class="moose-me-actions"><span class="moose-me-sub" style="margin:0;">' + (other ? 'Take ' + escapeHtml(other) + ' off this event?' : 'Take yourself off this event?') + '</span>' +
         '<button class="moose-link ml-danger" onclick="removeMooseSignup(\'' + id + '\')">' + (other ? 'Yes, remove' : 'Yes, remove me') + '</button>' +
@@ -4055,7 +4043,7 @@ function _mooseMeHtml(ev, st, mine) {
     return html + '</div>';
   }
 
-  if (st.past) return '<div class="moose-me"><div class="moose-me-sub" style="margin:0;font-style:italic;">This event has passed.</div></div>';
+  if (st.past) return '<div class="moose-me"><div class="moose-me-sub" style="margin:0;">This event has passed.</div></div>';
   if (st.closed) return '<div class="moose-me"><div class="moose-me-head">Sign-ups are closed</div><div class="moose-me-sub">Ask an admin if you still want to come.</div></div>';
 
   // Signup form (new, or changing an existing signup). Changing a signup keeps its
@@ -4102,7 +4090,7 @@ function _mooseMeHtml(ev, st, mine) {
       '<span id="mooseGuestN">0</span><button type="button" id="mooseGuestPlus" onclick="stepMooseGuests(1)" aria-label="More guests">+</button></div>' +
       '<div id="mooseGuestInputs" data-max="' + guestLimit + '" data-initial="' + escapeHtml(JSON.stringify(existing)) + '"></div></div>';
   }
-  html += '<div class="field" style="margin-bottom:16px;"><label class="field-label">Notes <span style="text-transform:none;letter-spacing:0;">(optional)</span></label>' +
+  html += '<div class="field" style="margin-bottom:16px;"><label class="field-label">Notes <span style="text-transform:none;">(optional)</span></label>' +
     '<textarea id="mooseEvtNotes" rows="2" placeholder="Anything the organizers should know">' + escapeHtml(mine && mine.notes ? mine.notes : '') + '</textarea></div>';
 
   html += '<div class="moose-btn-row">';
@@ -4115,7 +4103,7 @@ function _mooseMeHtml(ev, st, mine) {
   } else if (!mine) {
     html += '<button class="btn btn-primary" id="mooseIntBtn" onclick="submitMooseSignup(\'' + id + '\',\'interest\')">' + (ev.interestOnly ? 'I’m interested' : 'Mark interest') + '</button>';
   }
-  html += '</div><div id="mooseEvtErr" style="display:none;font-family:\'Crimson Pro\',serif;font-size:14px;color:var(--red);margin-top:8px;"></div>';
+  html += '</div><div id="mooseEvtErr" style="display:none;font-family:var(--ui);font-size:14px;color:var(--red);margin-top:8px;"></div>';
   if (mine && !isGoing) html += '<div style="margin-top:12px;"><button class="moose-link" onclick="_mooseEditing=false;renderMooseEventSheet()">Cancel</button></div>';
   html += '</div>';
 
@@ -4191,7 +4179,7 @@ function _mooseWhoHtml(ev) {
   if (!ev.interestOnly) {
     const seats = ev.goingCount || 0;
     html += '<div class="moose-sheet-sect"><span>Going · ' + seats + (ev.capacity > 0 ? ' of ' + ev.capacity : '') + '</span>' +
-      (isAdmin && going.length ? '<button class="moose-link" style="font-size:11px;letter-spacing:0;text-transform:none;" onclick="copyMooseNames(\'' + _mooseEsc(ev.eventId) + '\')">Copy names</button>' : '') + '</div>';
+      (isAdmin && going.length ? '<button class="moose-link" style="font-size:11px;text-transform:none;" onclick="copyMooseNames(\'' + _mooseEsc(ev.eventId) + '\')">Copy names</button>' : '') + '</div>';
     html += going.length ? list(going) : '<div class="moose-none">No one yet.</div>';
   }
   if (interested.length || ev.interestOnly) {

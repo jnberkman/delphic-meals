@@ -51,7 +51,7 @@
 
 
   .tabs { display: flex; gap: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
-  .tab { min-height: var(--control); padding: 0 2px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 17px; color: var(--dim); cursor: pointer; }
+  .tab { min-height: var(--control); min-width: var(--control); padding: 0 2px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 17px; color: var(--dim); cursor: pointer; }
   .tab:hover { color: var(--ink); }
   .tab.active { color: var(--action); border-bottom-color: var(--action); }
 
@@ -108,7 +108,7 @@
   @media (max-width: 599px) {
     .days { margin: 0 -16px; border-left: 0; border-right: 0; border-radius: 0; }
   }
-  @media (max-width: 399px) {
+  @media (max-width: 479px) {
     .day-status { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; text-align: left; }
   }
 
@@ -141,10 +141,14 @@
   .guest-row input { flex: 1; min-width: 0; }
   .ed-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
   .ed-footer > .ed-error { flex-basis: 100%; margin-top: 0; }
-  @media (max-width: 359px) {
+  /* "Discard changes" and "Claim Wed · 12:00 PM" share one row down to 320px, also in Arial-width fallbacks */
+  @media (max-width: 419px) {
     .editor { margin: 0 12px; }
     .ed-footer { column-gap: 8px; }
     .ed-footer .btn { padding: 0 12px; font-size: 16px; }
+  }
+  @media (max-width: 359px) {
+    .ed-footer .btn { padding: 0 10px; font-size: 15px; }
   }
   .ed-claims { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
 
@@ -465,15 +469,15 @@
         <label class="label" for="requestName">Your full name</label>
         <input type="text" id="requestName" autocomplete="name">
         <button type="button" class="btn btn-secondary btn-block" onclick="submitAccessRequest()">Request access</button>
-        <p id="requestStatus" class="signin-dim" style="display:none;"></p>
       </div>
+      <p id="requestStatus" class="signin-dim" style="display:none;"></p>
     </div>
   </div>
 </div>
 
 <div class="app">
   <header class="topbar">
-    <span class="club">Delphic Club</span>
+    <h1 class="club">Delphic Club</h1>
     <div class="account">
       <button type="button" class="account-btn" id="accountBtn" aria-expanded="false" aria-controls="accountMenu" onclick="toggleAccountMenu()">
         <span id="accountLabel">Account</span>
@@ -810,7 +814,7 @@
       <input type="text" id="askField" autocomplete="name">
     </div>
     <div class="ask-actions">
-      <button type="submit" class="btn btn-secondary" id="askCancel" value="cancel" formnovalidate>Cancel</button>
+      <button type="button" class="btn btn-secondary" id="askCancel" onclick="this.closest('dialog').close('cancel')">Cancel</button>
       <button type="submit" class="btn btn-primary" id="askOk" value="ok">OK</button>
     </div>
   </form>
@@ -1693,8 +1697,8 @@ function toggleWeek(inputId, load) {
 
 function renderWeekBar(rangeId, toggleId, monday) {
   const range = document.getElementById(rangeId);
-  // Keep "14–18" together; a range across months may still break after the dash
-  if (range) range.innerHTML = escapeHtml(weekRangeLabel(monday)).replace(/(\d+–\d+)/, '<span class="nowrap">$1</span>');
+  // Keep "December 14–18" and "January 1" together; a range across months may break after the dash
+  if (range) range.innerHTML = escapeHtml(weekRangeLabel(monday)).replace(/([A-Z][a-z]+ \d+(?:–\d+)?)/g, '<span class="nowrap">$1</span>');
   const toggle = document.getElementById(toggleId);
   if (toggle) {
     const home = homeMonday();
@@ -1702,7 +1706,7 @@ function renderWeekBar(rangeId, toggleId, monday) {
     const now = getCurrentMonday();
     toggle.textContent = target === now ? 'This week'
       : target === addDaysISO(now, 7) ? 'Next week'
-      : 'Week of ' + new Date(target + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+      : 'Week of ' + new Date(target + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
 }
 
@@ -2002,6 +2006,9 @@ function renderMeals(message) {
   const p = profile();
   const today = todayISO();
   const views = (week.config || []).map((d, i) => (d.enabled ? mealsView(week, i, p.name, today) : null)).filter(Boolean);
+  // A meal claimed, changed or cancelled elsewhere invalidates the draft opened on it
+  if (editor && (!views.some(v => v.idx === editor.dayIdx) ||
+      JSON.stringify(editorFor(week, editor.dayIdx, p).saved) !== JSON.stringify(editor.saved))) editor = null;
   if (editor && !views.some(v => v.idx === editor.dayIdx && canExpand(v))) editor = null;
 
   // Re-rendering replaces the inputs; keep focus and caret where the member left them
@@ -2418,12 +2425,6 @@ function askConfirm(opts) {
   if (!dlg) return;
   // A click on the backdrop lands on the dialog itself; the form fills the box
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close('cancel'); });
-  const input = document.getElementById('askField');
-  if (input) input.addEventListener('keydown', e => {
-    if (e.key !== 'Enter') return;
-    e.preventDefault();
-    if (input.value.trim()) dlg.close('ok');
-  });
   dlg.addEventListener('close', () => {
     const pending = _ask;
     _ask = null;

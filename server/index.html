@@ -251,7 +251,7 @@
   .r-name { font-size: 17px; overflow-wrap: anywhere; }
   .r-meta { font-size: 15px; color: var(--dim); overflow-wrap: anywhere; }
   .r-flag { color: var(--action); font-weight: 600; }
-  .r-acts { display: flex; align-items: center; justify-content: flex-end; gap: 4px 16px; margin-left: auto; }
+  .r-acts { display: flex; align-items: center; justify-content: flex-end; gap: 4px 16px; margin-left: auto; white-space: nowrap; }
   .r-served { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--action); cursor: pointer; }
   .r-remove { display: inline-flex; align-items: center; justify-content: center; width: var(--control); height: var(--control); margin-right: -12px; background: none; border: 0; border-radius: var(--radius); color: var(--dim); cursor: pointer; }
   .r-remove:hover { color: var(--danger); background: var(--sunk); }
@@ -278,7 +278,7 @@
     .roster-grid .r-meta { font-size: 13px; }
     .roster-grid .r-text { flex-basis: 96px; }
     .roster-grid .r-acts { gap: 4px 12px; }
-    .roster-grid .r-remove { margin-right: -8px; }
+    .roster-grid .r-remove { width: 40px; height: 40px; margin-right: -8px; }
   }
 
   /* ── Moose Tab ─────────────────────────────────────────────────────────── */
